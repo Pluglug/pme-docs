@@ -1,0 +1,484 @@
+(menu-map)=
+
+# Menu Map
+
+**Menu Map** では、普段押すキーからメニューを探し、作業中の Blender 画面で編集できます。よく使うボタンやブラシは、[キーに直接ドラッグ](#map-assign)して割り当てられます。
+
+```{versionadded} 2.4
+メニュー間のリンクや参照元を 1 枚の地図で確認・整理できる Menu Map を追加。
+```
+
+```{versionchanged} 2.5
+{kbd}`F3` や PME Interactive からの直接起動、**Key Palette**、**Sources** からのドラッグ＆ドロップ、**Extend** 編集など、このページで紹介している操作を追加。
+```
+
+```{raw} html
+:file: common/_menu_map_overview.html
+```
+
+```{raw} html
+<script defer src="../_static/menu-map-demos.js"></script>
+```
+
+(map-open)=
+
+## 開き方
+
+- **作業中の画面から**　{kbd}`F3` で **Menu Map** を検索して実行。よく使う場合はショートカットも割り当てられます。
+- **目の前のメニューやパネルから**　[PME Interactive](interactive_panels.md) または[キャプチャーメニュー](context_menu.md)で **Open Menu Map** を選択。
+- **PME エディターから**　**Menu Map** ボタンで、選択したメニューと[リンク先](#map-links)を表示。
+
+## Z から自分のパイを作る
+
+3D Viewport の Object Mode で、Blender 標準のシェーディングパイから **Wireframe** と **Solid** を取り出します。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1480" height="826"
+         poster="../_static/images/editors/menu-map/open-shading-poster.webp" src="../_static/images/editors/menu-map/open-shading.mp4"
+         aria-label="Z の Shading を左に開き、3D View の ＋ から Pie Menu を作る。Wireframe を左、Solid を右にドラッグする。"></video>
+  <figcaption>Z で開く新しいパイに、よく使う 2 項目を配置した例。 <a href="../_static/images/editors/menu-map/open-shading.mp4">MP4 · 9秒</a></figcaption>
+</figure>
+```
+
+1. 下の **Key Palette** で **Z** を選び、橙色の **Shading** の右端にある三本線をクリックします。
+
+   **今の Z をそのまま使うには**、ここで別のキーを選びます。左に開いた Shading は残ります。
+
+2. 選んだキーの **3D View** 枠で **＋** → **Pie Menu** を選び、新しいメニューの縮小図をクリックします。映像では **Z 3D View** です。
+3. 左の **Shading** から、パイの左の空きスロットに **Wireframe**、右に **Solid** をドラッグします。
+
+(map-assign)=
+
+## キーにドラッグして割り当てる
+
+下の **Key Palette** で、[灰色の印](#map-symbols)を探します。使いたいキーに項目をドラッグし、**Assign Hotkey** でキーとキーマップを確認して **OK** を押します。
+
+::::{tab-set}
+
+:::{tab-item} 照明
+3D Viewport を **Material Preview** にして **Scene World** をオフにします。左の **Header → Shading** で **Lighting** の **Rotation** を **J** にドラッグし、**Adjust with Mouse** を選びます。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/assign-rotation-poster.webp" src="../_static/images/editors/menu-map/assign-rotation.mp4"
+         aria-label="Rotation を J にドラッグ。Adjust with Mouse で登録し、J を押したまま照明を回す。"></video>
+  <figcaption>J を押したまま反射を見て、好きな角度でキーを離します。 <a href="../_static/images/editors/menu-map/assign-rotation.mp4">MP4 · 16秒</a></figcaption>
+</figure>
+```
+:::
+
+:::{tab-item} ブラシ
+Sculpt Mode で [G の Stack Key](#map-brushes) を展開します。**Clay**、**Clay Strips**、**Crease Polish** を、順に **J**、**K**、**L** の [Shift の頂点](#map-symbols)へドラッグします。1 本ずつ **New Stack Key** で確定します。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/stack-shortcuts-poster.webp" src="../_static/images/editors/menu-map/stack-shortcuts.mp4"
+         aria-label="G のブラシを J、K、L の Shift の頂点に順に置き、3 本の描き味を試す。"></video>
+  <figcaption>G の一覧にも 3 本が残ります。映像では各回の確認を省いています。 <a href="../_static/images/editors/menu-map/stack-shortcuts.mp4">MP4 · 15秒</a></figcaption>
+</figure>
+```
+:::
+
+:::{tab-item} Blender の操作
+Object Mode で **H** を選びます。キャンバスの橙色の **Hide Objects** を **V** にドラッグし、**New Stack Key** で確定します。操作と引数が最初のスロットに入ります。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/copy-binding-poster.webp" src="../_static/images/editors/menu-map/copy-binding.mp4"
+         aria-label="Object Mode の Hide Objects を H から V へドラッグし、Stack Key の作成を確定する。"></video>
+  <figcaption>V にも「隠す」が加わり、Blender の H はそのまま使えます。 <a href="../_static/images/editors/menu-map/copy-binding.mp4">MP4 · 5秒</a></figcaption>
+</figure>
+```
+:::
+::::
+
+:::{dropdown} ほかの項目をキーに置くとき
+- **PME メニューの見出し**を別のキーに置くと、登録先のキーマップを保って[キーを変更](#map-overlap)できます。複数のキーマップに登録したメニューでは、すべての登録でキーが変わります。
+- **Sources** の操作や、オンとオフを切り替える設定は [Stack Key](stack_key_editor.md) に入ります。割り当て先に Stack Key があれば、一覧から選んで末尾に追加できます。
+- 数値をマウスで調整できる場合は **Adjust with Mouse** か **Popup Dialog** を選べます。リストから値を選ぶ設定は **Popup Dialog** で開けます。
+:::
+
+(map-sources)=
+
+## 設定を取り込む
+
+左の **Sources** から、ボタンを 1 つずつ取り込んだり、見出しをつかんでパネルごと追加したりできます。
+
+(map-captured)=
+
+### 右クリックで 1 項目を取り込む
+
+**Object Properties → Viewport Display** の **Wireframe** を右クリックし、**Pie Menu Editor** を選びます。[キャプチャーメニュー](context_menu.md)の先頭に **Display Wire** と表示されます。
+
+**Open Menu Map** からパイを選び、左の **Captured** から右の空きスロットにドラッグします。例では {kbd}`V` でパイを開いて試します。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/capture-wire-poster.webp" src="../_static/images/editors/menu-map/capture-wire.mp4"
+         aria-label="Wireframe を右クリック。取得した Display Wire を右のスロットに配置し、V のパイからワイヤーを表示する。"></video>
+  <figcaption>取り込んだ項目はパイに置いた後も Captured に残ります。 <a href="../_static/images/editors/menu-map/capture-wire.mp4">MP4 · 17秒</a></figcaption>
+</figure>
+```
+
+{kbd}`Ctrl+Shift+P` で取得した操作も、**Captured** からスロットやキーにドラッグできます。
+
+メニューやパネルを開くボタンを取り込むと、左の **Sources** にその中身が表示されることがあります。開く操作自体を追加するには、左上の見出し **Captured** をクリックし、そこにある項目をドラッグします。
+
+(map-shading-panels)=
+
+### パネルを丸ごと並べる
+
+パネルの見出しを配置するには、**Settings → GPU Layout → General** の {ref}`Show Experimental Options <setting-show-unsupported-fpanel-ui>` をオンにします。
+
+3D Viewport を **Solid** にして、左の **Header** で **Shading** 行の右端にあるウィンドウアイコンを押します。**Lighting**、**Color**、**Options** の見出しを、[Vector Menu](vector_menu_editor.md) の右・左・下へ順にドラッグします。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1480" height="894"
+         poster="../_static/images/editors/menu-map/shading-panels-poster.webp" src="../_static/images/editors/menu-map/shading-panels.mp4"
+         aria-label="Shading の 3 つの見出しを Vector Menu に配置。V で開き、Lighting の球をクリックして MatCap 一覧から赤いメタリックを選ぶと、モデルの見た目が変わる。"></video>
+  <figcaption>Menu Map を閉じ、V で開いた例。Lighting で MatCap を選び、球をクリックするとサムネイルが並びます。 <a href="../_static/images/editors/menu-map/shading-panels.mp4">MP4 · 10秒</a></figcaption>
+</figure>
+```
+
+(map-floating-panels)=
+
+### フローティングパネルから設定を選ぶ
+
+別のエディターから取り出した Blender のパネルも、同じウィンドウに浮かべておくと **Floating Panels** に並びます。複数のパネルから、よく使う設定を 1 つのパイに集められます。
+
+1. **Object Properties** で **Transform**、**Visibility**、**Viewport Display** の{ref}`グリップまたは Open as Floating Panel ボタン <setting-fpanel-entry-appearance>` を順にクリックして、3D Viewport に並べます。
+2. 3D Viewport で Menu Map を開き、編集するパイを表示します。左上の **＋ → Floating Panels** から **Visibility** を選び、**Selectable** をパイにドラッグします。
+3. 同じ手順で **Viewport Display** を開き、**In Front** と **Wireframe** を加えます。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/floating-panels-poster.webp" src="../_static/images/editors/menu-map/floating-panels.mp4"
+         aria-label="3 枚のパネルを浮かべ、Visibility と Viewport Display から 3 項目を追加。V のパイでワイヤーを表示する。"></video>
+  <figcaption>パイでは Selectable が Disable Selection、Wireframe が Display Wire と表示されます。 <a href="../_static/images/editors/menu-map/floating-panels.mp4">MP4 · 42秒</a></figcaption>
+</figure>
+```
+
+(map-addon-menu)=
+
+### 既存のパイメニューから取り込む
+
+1. PME 上部の **Settings** の右にあるウィンドウアイコンで、{ref}`Interactive Panels <interactive-panels-enable>` をオンにします。
+2. Blender 標準のパイメニューやアドオンのパイメニューを開き、赤い **PME Interactive** ボタンをクリックします。
+3. **Open Menu Map** から取り込み先のメニューを選びます。左の **Sources** に開いたパイから、使いたい項目をスロットへドラッグします。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/addon-menu-poster.webp" src="../_static/images/editors/menu-map/addon-menu.mp4"
+         aria-label="MACHIN3tools のパイで赤い PME Interactive ボタンを押し、Viewport Shading に In Front を追加する。"></video>
+  <figcaption>MACHIN3tools の Shading and Overlays から、In Front（前面に表示）を追加した例。 <a href="../_static/images/editors/menu-map/addon-menu.mp4">MP4 · 11秒</a></figcaption>
+</figure>
+```
+
+:::{dropdown} 左上の ＋ から選べるもの
+**Add Source** には、同じウィンドウ内のエディターごとに、現在のモードで選べる取り込み元が並びます。
+
+- **Header**　メニュー、スナップ、オーバーレイ、シェーディングなど。
+- **Tool Settings / Active Tool**　選択中のツールの設定。
+- **Tools / Brushes**　ツールバーのツールや、スカルプト・ペイント用のブラシ。
+- **Floating Panels**　今表示している Blender のフローティングパネルやメニュー。
+
+**Sources** の上部で見出しをクリックすると取り込み元が切り替わります。各見出しの **×** で閉じます。
+
+- **中身を開く**　矢印でサブメニューを展開し、ウィンドウアイコンでパネルを開きます。
+- **選択肢を見る**　ヘッダーやメニューでは、**Mode** などの設定の右端にある格子のアイコンをクリックします。パネルでは、設定そのものか、ボタンの並びの左にあるグリップをクリックします。
+- **設定を取り込む**　値を 1 つドラッグすると、その値に切り替えるボタンができます。設定全体を取り込むには、**Show as Buttons** または **Show as Dropdown** をドラッグします。
+- **パネルごと取り込む**　対応するパネルの見出しをドラッグします。
+
+一覧の **✓** は、表示中のメニューで使っている項目の目印です。
+:::
+
+(map-arrange)=
+
+## メニューを並べて編集
+
+(map-brushes)=
+
+### G と M にブラシを振り分ける
+
+Sculpt Mode で **G** を選び、[Shift＋クリック](#map-multi-select)で **M** を追加します。各カード右上の斜めの矢印で両方を展開し、**Clay** を M から G へ移します。
+
+左の **＋ → Brushes** から G に **Clay Strips** を追加します。そのスロットを **K** の [Shift の頂点](#map-symbols)にドラッグし、**New Stack Key** で確定すると、直接呼び出せます。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/stack-brushes-ja-poster.webp" src="../_static/images/editors/menu-map/stack-brushes-ja.mp4"
+         aria-label="Clay を M から G に移し、Clay Strips を G と Shift＋K に追加。G の長押しでブラシを選び分ける。"></video>
+  <figcaption>Shift＋K で Clay Strips を使い、G の長押しで Clay、Crease Polish を選んで描きます。 <a href="../_static/images/editors/menu-map/stack-brushes-ja.mp4">MP4 · 31秒</a></figcaption>
+</figure>
+```
+
+:::{dropdown} この例の Stack Key を用意する
+- G と M の **Sculpt** 枠の **＋** から、それぞれ [Stack Key](stack_key_editor.md) を作ります。G に Draw、Crease Polish、Blob、M に Mask、Clay を入れます。Lasso Mask は **Tools** から追加します。
+- G は **Press** で {ref}`Show List on Hold <stack-advanced-settings>` をオンにします。長押し中にブラシを指し、キーを離すと選べます。
+- 短く押すたびに次へ進むには、**Remember Slot** をオンにし、**Advance On** で **Every Press** を選びます。
+:::
+
+(map-extend)=
+
+### ヘッダーのボタンをパイへ移す
+
+右上の **Extend** で、ヘッダーに追加したメニューを選びます。上段にそのメニュー、下段にホットキーで開くメニューが並びます。
+
+```{figure} /../../shared/_static/images/editors/menu-map/move-camera.webp
+:loading: lazy
+:alt: 上段の Quick Views の Camera を下段の V のパイの右上へ移す。ヘッダーには Frame All が残る。
+:width: 520px
+:align: center
+
+Camera を V のパイへ移し、ヘッダーには Frame All を残します。
+```
+
+:::{dropdown} Extend の一覧とピン留め
+```{figure} /../../shared/_static/images/editors/menu-map/extend.png
+:loading: lazy
+:alt: 右上の Extend で、Top Bar の Playback と 3D Viewport ヘッダーの Quick Views をピン留めした状態。
+:width: 100%
+
+上段は Top Bar の Playback と 3D Viewport の Quick Views。右端のピンで表示を外せます。
+```
+
+- 現在のエリアのメニュー、パネル、ヘッダーのほか、Blender 上部の **Top Bar** に追加したメニューも選べます。
+- ヘッダー用の Pop-up Dialog には、1 行目の右端の **＋** から横に追加します。
+- 同じメニューをヘッダーとキーの両方から開く場合、中身の変更は両方に反映されます。
+- 拡張先の登録・解除や表示順の変更は [PME Interactive とエディターの Extend 設定](interactive_panels.md)で行います。
+:::
+
+(map-edit)=
+
+### 別のメニューにつなぐ
+
+V のパイと F6 のメニューを並べます。**パイの空きスロットから**ドラッグを始めて、**別のメニューの名前**で離します。
+
+```{figure} /../../shared/_static/images/editors/menu-map/link-menu.webp
+:loading: lazy
+:alt: View Controls の右の空きスロットから、右にある View Axis の見出しまでドラッグしてリンクを作る。
+:width: 100%
+
+View Axis を、V のパイからも F6 からも開けるようになります。
+```
+
+| つかむもの | 離す場所 | 結果 |
+|---|---|---|
+| Sources の項目・橙色の登録 | 空きスロット | コピーして追加 |
+| 既存の項目 | 別の位置 | 移動。同じパイでは入れ替え |
+| 空きスロット | 別のメニュー名 | リンクを作成 |
+
+離す前なら {kbd}`Esc` または右クリックで取り消せます。確定後の移動は **逆向きにドラッグ**して戻します。
+
+(map-nested)=
+
+### Vector Menu に子メニューを作る
+
+[シェーディングの例](#map-shading-panels)で、**Lighting** を上に移し、右に **Overlays** を置きます。**Overlays** を右クリックして **New → Vector Menu** を選ぶと、元の項目が子メニューに移ります。
+
+左の **Header** から **Overlays** を開き、**Geometry**、**Guides**、**Objects** の見出しを子メニューの空きスロットにドラッグします。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/nested-overlays-poster.webp" src="../_static/images/editors/menu-map/nested-overlays.mp4"
+         aria-label="Overlays を子の Vector Menu にして 3 枚のパネルを配置。V を押したまま MatCap とワイヤーの濃さを変える。"></video>
+  <figcaption>V を押したまま Lighting で MatCap を選び、Overlays に移ってワイヤーの濃さを調整します。 <a href="../_static/images/editors/menu-map/nested-overlays.mp4">MP4 · 49秒</a></figcaption>
+</figure>
+```
+
+(map-key-palette)=
+
+## キーの選び方と記号
+
+(map-multi-select)=
+
+### Shift＋クリックで並べる
+
+**Key Palette** で **G** をクリックします。キーボードの {kbd}`Shift` を押したまま、**M** の文字、次に **G** の [Shift の頂点](#map-symbols)（この例では左上）をクリックします。
+
+```{figure} /../../shared/_static/images/editors/menu-map/select-keys.webp
+:loading: lazy
+:alt: Shift を押しながら M の文字と G の左上にある Shift の頂点をクリックすると、上のキャンバスに G、M、Shift＋G が並ぶ。
+:width: 100%
+
+G、M、Shift＋G の順にキャンバスに並びます。同じ場所をもう一度 Shift＋クリックすると、その列を外せます。
+```
+
+(map-symbols)=
+
+### 三角形の読み方
+
+右下の独立した点は修飾なしです。使いたい位置が灰色なら、今の表示範囲ではその組み合わせに登録がありません。**Keymap** をオンにすると、Blender の登録も含めて探せます。
+
+**頂点**は修飾キー 1 つ、**辺**は両端の 2 つ、**内側**は 3 つ全部を表します。
+
+```{raw} html
+:file: common/_menu_map_key.html
+```
+
+:::{dropdown} Key Palette とキーボードの Shift の違い
+- **Key Palette の Shift** をオンにして G をクリックすると、Shift＋G だけを表示します。Ctrl、Alt、OS も同じように選べます。
+- **キーボードの Shift** は複数選択に使います。文字の部分をクリックすると、Key Palette でオンにした修飾キーが使われます。何もオンにしていなければ修飾なしです。
+- キーの上をドラッグすると、通過したキーの割り当てが順に表示されます。
+:::
+
+(map-overlap)=
+
+### 重複を見つけてキーを移す
+
+キャンバスに **J** と **L** を並べ、L の **Views** の見出しを J の **Object Mode** 枠へドラッグします。J に 2 つのパイが重なり、右下の点が赤紫に変わります。
+
+**Views** を L の **Empty** の上で少し止め、開いた **Object Mode** 枠で離します。J の点が青に戻ります。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/overlap-poster.webp" src="../_static/images/editors/menu-map/overlap.mp4"
+         aria-label="Views を J に重ね、L の Empty を展開して Object Mode に戻す。下の小窓で J の点が青、赤紫、青と変わる。"></video>
+  <figcaption>小窓では J の選択を外したときの色を示しています。実行される操作は探索順や条件によって変わります。 <a href="../_static/images/editors/menu-map/overlap.mp4">MP4 · 13秒</a></figcaption>
+</figure>
+```
+
+(map-key-list)=
+
+### キーごとの割り当て一覧
+
+キーにポインターを置き、**右下に現れるボタン**を押すと、修飾キー付きの操作も一緒に表示されます。右上の角をドラッグすると一覧が広がります。
+
+```{raw} html
+<figure class="pme-overview pme-demo pme-demo--keys">
+  <video controls muted loop playsinline preload="none" width="1020" height="826"
+         poster="../_static/images/editors/menu-map/key-list-poster.webp" src="../_static/images/editors/menu-map/key-list.mp4"
+         aria-label="Z の右下から割り当て一覧を開き、右上の角をドラッグして 8 行に広げる。Shading の三本線を押し、左の Sources にパイを開く。"></video>
+  <figcaption>Z の一覧で Shading の三本線をクリックすると、左の Sources にパイの中身が開きます。 <a href="../_static/images/editors/menu-map/key-list.mp4">MP4 · 7秒</a></figcaption>
+</figure>
+```
+
+行を直接スロットへドラッグして取り込めます。**Others** には別の場所の登録が並びます。
+
+(map-contexts)=
+
+## 場所ごとの割り当て
+
+### グラフとチャンネル欄の X
+
+Graph Editor で **X** を選び、右の **Contexts** で **Graph Editor · Channels** をピン留めします。
+
+```{raw} html
+:file: common/_menu_map_route.html
+```
+
+縦の線は Blender がキーマップを調べる順番です。先の候補が入力を処理しなければ次へ進みます。実際に動く操作は選択状態やツールにもよるので、変更後はその場所でキーを試します。
+
+チャンネル欄だけにメニューを作るには、右の **Animation Channels** 枠の **＋** を使います。
+
+### オブジェクトとボーンの H
+
+オブジェクト用の「隠す」をポーズ用のパイに入れても、ボーンは隠れません。Pose Mode で **H** を選び、**Pose** 枠の橙色の **Hide Selected** を取り込みます。
+
+```{figure} /../../shared/_static/images/editors/menu-map/copy-hide.webp
+:loading: lazy
+:alt: Pose の Hide Selected を Bone Visibility の左の空きスロットにドラッグする。
+:width: 414px
+:align: center
+
+ボーン用の操作が追加されます。元のキーマップ登録も残ります。
+```
+
+:::{dropdown} 別のモードやエディターを並べる
+```{figure} /../../shared/_static/images/editors/menu-map/contexts.png
+:loading: lazy
+:alt: H の左列は Pose Mode の Hide Selected、右列はピン留めした Object Mode の Hide Objects。
+:width: 100%
+
+同じ H でも、左の Pose では pose.hide、右の Object Mode では object.hide_view_set が登録されています。メッシュの Edit Mode では mesh.hide です。
+```
+
+- **In This Window**　開いているエリアや領域の名前を押すと、縦の線を表示する場所が切り替わります。今の場所と並べるには、行にカーソルを載せて、右端に出るピンを押します。
+- **Other Contexts / Other Editors**　別のモードやエディターの行を押すと右に追加し、再度押すと外します。
+- **Show All**　登録のない場所も表示します。**Empty** を展開すると、登録先のキーマップを選べます。
+- **Blender +N**　今の列とピン留めを残し、ほかのキーマップの登録も右に並べます。**Current Context** で元に戻ります。
+
+青と橙の数字は PME と Blender の登録数です。Pie Menu や Vector Menu では小さな点が各方向の使用状況を示します。[キーマップの選び方](../reference/keymap_guide.md)も参照してください。
+:::
+
+### 折りたたまれたキーマップに移す
+
+移動先のキーマップが隠れているときは、メニューの見出しを **Empty** の上で少し止めます。展開された枠から登録先を選び、そこで離します。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/empty-keymap-poster.webp" src="../_static/images/editors/menu-map/empty-keymap.mp4"
+         aria-label="H の Visibility を J の Empty の上で止め、展開した Object Mode 枠にドロップする。"></video>
+  <figcaption>Visibility を H から J へ移した例。H には Blender の Hide Objects が残ります。 <a href="../_static/images/editors/menu-map/empty-keymap.mp4">MP4 · 5秒</a></figcaption>
+</figure>
+```
+
+(map-links)=
+
+## リンク先と呼び出し元
+
+キーの列でメニューの縮小図をクリックすると、子メニューへのリンクが矢印で表示されます。{kbd}`Backspace` で前の表示に戻ります。
+
+```{figure} /../../shared/_static/images/editors/menu-map/menu-links.png
+:loading: lazy
+:alt: 中央の View Controls から左の Visibility と右の View Axis に矢印が伸びる。View Axis には Front、Right、Top が並ぶ。
+:width: 100%
+
+中央の View Controls から、左の Visibility と右の [View Axis](#map-edit) を開けます。
+```
+
+呼び出し元を調べるときは、メニュー名を右クリックし、**Referenced by** の下に並ぶ参照元を選びます。
+
+:::{dropdown} 複数の親メニューや条件分岐を表示する
+PME の一覧で **Select Mode** を使い、複数選択して Menu Map を開きます。共通の子メニューには、それぞれの親から矢印が集まります。[Context Router](context_router_editor.md) では条件ごとの行き先をたどれます。
+:::
+
+(map-controls)=
+
+## 操作早見表
+
+| 操作 | 動作 |
+|---|---|
+| 中ボタン | ドラッグでキャンバスを移動。余白では左ボタンも可 |
+| ホイール | 拡大・縮小。展開したカード内ではその中だけを操作 |
+| {kbd}`Home` / **Fit** | 全体を画面に収める |
+| **Tips** / **Jumps** | 説明の表示 / 画面外への移動ラベルを切り替える |
+| **\* Save Preferences** | メニューを含む Blender の設定をすべて保存する。未保存の変更があるときだけ表示（日本語では「プリファレンスを保存」） |
+| {kbd}`Backspace` | 前の表示に戻る |
+| {kbd}`Esc` | Menu Map を閉じる。ドラッグ中はその操作だけ取り消す |
+| 右クリック | 項目の操作メニューを開く。余白では Menu Map を閉じる |
+
+:::{dropdown} 右クリックで編集・削除する
+- **スロット**　**Edit Slot** で編集。パイの 1 方向を空きに戻すには **Clear**、一覧から 1 項目を消すには **Remove Slot** を選びます。空きスロットからはサブメニューの作成やリンクもできます。
+- **メニュー名**　マウスのアイコンが付いた **Assign Hotkey** または **Edit Hotkey** でキーを設定します。有効・無効を切り替えたり、**Remove Menu** で参照元を確認してメニュー全体を削除したりできます。
+- **橙色の登録**　**Copy Python Command** で操作と引数をコピーします。
+:::
+
+:::{dropdown} 表示領域とキーボードを調整する
+- 左右の三角ボタンで開閉し、境界をドラッグして幅を変えます。**Key Palette** はタブで開閉し、上辺で大きさを変えます。
+- キーの割り当て一覧は上辺で高さ、角で縦横の大きさを調整できます。ホイール、2 本指スクロール、右のスクロールバーで行を送れます。
+- 展開したカードは右下の角でサイズを変更し、中ボタンドラッグで中身を動かせます。
+- **F1–12 / F13–24** で最上段を切り替えます。右端にはマウスボタンとホイールがあります。
+- 下端の **Keymap** で Blender の登録を表示・非表示にできます。**User Defined** は追加、**User Modified** は変更、**Add-on** はアドオンによる登録です。
+:::
+
+:::{dropdown} 編集画面・再開・取り消し
+- メニューのつながりを表示中に、スロットをクリックすると編集画面、メニュー名をクリックすると PME エディターが開きます。Preferences でスロットを編集した場合は **OK** または **Cancel** で地図に戻ります。
+- 左上の家のアイコンでホームに戻り、**Search Menus** で検索、**New Menu** で新規作成、**Resume** で直前の作業を再開できます。
+- 別のウィンドウを前面にすると閉じます。開いたままにするには {ref}`Keep Open When Window Is Inactive <setting-menu-map-keep-open>` をオンにします。同じ Blender セッションで同じエリアから開き直すと、直前の表示に戻れます。
+- 確定したメニュー間の移動は Blender の {kbd}`Ctrl+Z` では戻せません。移動先から元の位置へドラッグしてください。
+:::
+
+画面例は Blender 5.2 の標準キーマップに説明用の PME メニューを追加して撮影しました。既存のパイメニューから取り込む例では MACHIN3tools 1.14.1 を併用しています。

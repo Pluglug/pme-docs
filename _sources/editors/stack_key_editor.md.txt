@@ -1,0 +1,325 @@
+(stack-key-editor)=
+
+# Stack Key Editor
+
+**Stack Key** assigns several actions to one hotkey. Advance on each press, or reuse the previous action and switch candidates only with rapid repeated presses. A single-slot Stack Key can also bind a hotkey to a short piece of Python code.
+
+## Interface and editing workflow
+
+```{raw} html
+:file: common/_stack_key_editor_overview_map.html
+```
+
+1. {ref}`Name and basic controls <stack-basic-settings>`
+2. {ref}`Advanced settings <stack-advanced-settings>`
+3. {ref}`Keymap / Hotkey <stack-hotkey-settings>`
+4. {ref}`Cycling slots <stack-slots>`
+
+
+Select a Stack Key in the list, check its name and enabled state, then configure invocation and slots.
+See [Common Editor Elements](editor_common_elements.md) for lists, search, and tags;
+see {ref}`name <stack-basic-settings>`, {ref}`hotkeys <stack-hotkey-settings>`,
+{ref}`slots <stack-slots>`, and {ref}`advanced settings <stack-advanced-settings>` for each section.
+
+(stack-basic-settings)=
+
+## Name and basic controls
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 28;--crop-offset:-8.55614973%">
+<img src="../_static/images/editors/overview/stack-key-blender-5-2.png" width="663" height="374" alt="Tool Stack name and enabled state.">
+</div>
+<figcaption>Name and basic controls in this example.</figcaption>
+</figure>
+```
+
+Identify the configuration by its name and enabled state. For tags, renaming, references, and related controls,
+see {ref}`selected menu settings <overview-selected>`.
+This type has no menu preview button.
+
+(stack-hotkey-settings)=
+
+## Keymap / Hotkey
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 64;--crop-offset:-56.68449198%">
+<img src="../_static/images/editors/overview/stack-key-blender-5-2.png" width="663" height="374" alt="Tool Stack Keymap and Hotkey settings. This example uses Q.">
+</div>
+<figcaption>Keymap / Hotkey settings in this example.</figcaption>
+</figure>
+```
+
+Set where and how to invoke it. See the shared {ref}`Hotkey settings <hotkey-editor>` for input controls.
+
+(stack-slots)=
+
+## Slots
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 91;--crop-offset:-74.59893048%">
+<img src="../_static/images/editors/overview/stack-key-blender-5-2.png" width="663" height="374" alt="Tool Stack cycling slots, with three selection tools arranged in order.">
+</div>
+<figcaption>Cycling slots in this example.</figcaption>
+</figure>
+```
+
+Normal cycling uses enabled slots from top to bottom. **Every Press** advances on each press; **Quick Repeat** advances on rapid successive presses. After the last slot, it returns to the first.
+
+- Two slot types are available: **Command** and **Hotkey**.
+- Add, remove, reorder, and individually enable or disable slots.
+- Each slot has a display name, shown beside the cursor when the slot runs.
+- A Command slot can have a description. When the {ref}`Show List on Hold <stack-advanced-settings>` list is open, the highlighted slot's description appears beside the list. To hide descriptions for a Stack Key, turn off **Show Descriptions** under **Show List on Hold**.
+
+:::{dropdown} Description placement and wrapping
+- The description appears beside the list, vertically centered on the highlighted slot and aligned toward the list. It appears on the left, or on the right when {ref}`Slot Display <setting-overlay-stack-key-slot-display>` is **Right of Cursor**. If that side lacks space, it flips to the other side, and in a narrow editor it shrinks to fit.
+- Write `\n` for a line break. Lines that exceed the available width end with `…`, and lines that exceed the editor's height are omitted.
+- Python descriptions are evaluated each time the list opens, so keep them lightweight. If evaluation fails, no description is shown and the error is printed to the console (including a traceback when **Show Error Trace** is on).
+:::
+
+```{versionadded} 2.0.5
+Slots now support individual icons. The notification shown when a slot runs includes its name and icon.
+```
+
+(stack-shared-variables)=
+
+### Save on the first press, restore on the next
+
+**Press once to hide the floor grid; press again to restore it.** While continuing the same Stack Key, a slot can read values saved by the preceding slot. Releasing the key alone does not advance it.
+
+```{mermaid}
+:name: stack-value-memory
+:alt: The first press saves and hides the floor grid, then waits for another press. The second press restores the original state.
+
+flowchart LR
+    A["First press<br/>Save and hide"] --> B["Wait for next press"]
+    B --> C["Second press<br/>Restore state"]
+    classDef remember fill:#e8f1fb,stroke:#4878aa,color:#172b43;
+    classDef restore fill:#e8f5ed,stroke:#45805d,color:#183f28;
+    class A,B remember;
+    class C restore;
+```
+
+**1. First Command: save the original state, then hide**
+
+```python
+view = C.space_data; start_floor = view.overlay.show_floor; view.overlay.show_floor = False
+```
+
+**2. Next Command: restore the state if it was saved**
+
+```python
+if "start_floor" in globals(): view.overlay.show_floor = start_floor
+```
+
+Set Keymap to **3D View** and turn **Remember Slot / Undo Previous Command off**. Enable both slots and invoke the same Stack Key twice in a perspective 3D Viewport without another operation in between.
+
+`view` and `start_floor` are names you choose. `start_floor` could be `banana`, provided save and restore use the same name. The second `if` checks whether the starting value is known; running only the second slot cannot restore an unknown value.
+
+To pass values to another independent invocation or menu, use temporary shared storage {ref}`U (User Data) <scripting-user-data>`.
+
+:::{admonition} Shared scope and restoration requirements
+:class: note
+
+- **Lifetime**: Commands continuing the same cycle share a Python namespace. A new cycle resets it. With Remember Slot off, another Stack Key or Blender operator can affect whether the cycle resets.
+- **Individual calls**: calls with an explicit slot number, and single-slot Stack Keys, create a new namespace each time.
+- **Quick Repeat**: advancing within the timeout preserves sharing. Re-running the current slot after the timeout creates a new namespace.
+- **Remember Slot**: remembers only the slot position. Running another Stack Key resets the shared namespace.
+- **Target and names**: the saved 3D Viewport must remain open. Choose variable names other than PME's built-in names such as `C`, `E`, `menu`, and `slot`.
+- **Restoration**: switching to another operation without running the second slot leaves the changed value in place. Errors and cycle resets do not restore it automatically. Use [Sticky Key](sticky_key_editor.md) for press/release restoration, or [Modal Operator](modal_operator_editor.md) exit slots for confirm/cancel behavior.
+
+:::
+
+(stack-advanced-settings)=
+
+## Advanced settings
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 143;--crop-offset:-17.37967914%">
+<img src="../_static/images/editors/overview/stack-key-blender-5-2.png" width="663" height="374" alt="Tool Stack advanced settings: remembering the previous candidate and choosing when to advance.">
+</div>
+<figcaption>Advanced settings in this example.</figcaption>
+</figure>
+```
+
+Open these with the gear button. See the {ref}`shared advanced settings <editor-extra-settings>` for Description and Poll.
+
+:Remember Slot:
+  Remembers the last executed slot position. When off, a break in the sequence (such as running another Stack Key or Blender operator) restarts from the first slot. Not every input, such as a click, counts as another operation.
+
+  ```{versionchanged} 2.0.5
+  Renamed **Remember State** to **Remember Slot**.
+  ```
+
+:Advance On:
+  Chooses when to advance while **Remember Slot** is on.
+
+  - **Every Press**: advances to the next slot on every press.
+  - **Quick Repeat**: advances only on rapid repeated presses; a delayed press reruns the current slot. Useful when you want to keep reusing the last tool and switch only on a quick double-tap.
+
+  ```{versionadded} 2.0.5
+  Added **Advance On**. Existing Stack Key configurations keep behavior equivalent to **Every Press**.
+  ```
+
+:Repeat Timeout:
+  The maximum interval recognized as a repeated press when **Advance On** is **Quick Repeat**, in milliseconds. Minimum: 1 ms; default: 600 ms.
+
+:Show List on Hold:
+  ```{versionadded} 2.4.1
+  Added **Show List on Hold** and **Show Descriptions** to pick a slot directly from a hold list.
+  ```
+
+  Available when Hotkey Mode is **Press**. Holding the hotkey opens a list of enabled slots beside the cursor (after {ref}`Delay <setting-overlay-stack-key-list-delay>`). The current slot (the one this Stack Key ran last) aligns with the cursor and is marked with a small ring.
+
+  - **Run**: point to a slot and release the key, or left-click it while still holding the key (the slot runs when the mouse button is released).
+  - **Inspect only**: release the key without moving or scrolling to close the list without running anything.
+  - **Cancel**: release or click outside the list, press {kbd}`Esc`, or right-click. Hovering alone never runs a slot.
+  - **Scroll**: when there are more slots than {ref}`Rows <setting-overlay-stack-key-list-rows>`, scroll with the mouse wheel or two-finger trackpad gesture, or rest the cursor on the outer half of the first or last row.
+
+  On a short press, the slot runs when the key is **released** instead of when it is pressed. Picking a slot from the list updates history just like cycling to it normally, including **Remember Slot**, **Quick Repeat**, and **Undo Previous Command**.
+
+  :::{dropdown} Display details and mouse-button bindings
+  - **Position and appearance**: the list opens on the same side as the {ref}`Slot Display <setting-overlay-stack-key-slot-display>` rows (left, or right when set to **Right of Cursor**) without covering the cursor. Each slot has an accent color, and rows closer to the cursor are drawn larger. After you pick a slot, it stays filled with its accent color in place for a moment. If more slots exist beyond either end, the next row peeks out faded.
+  - **Hit area and other inputs**: you can still pick a slot when the cursor is slightly outside the list (to either side, or just above/below the ends). After a click, nothing else runs until the key is released. While the key is held or the list is open, other keys and mouse buttons (except left-clicking the list) are ignored, and holding does not auto-repeat the Stack Key.
+  - **Right mouse button hotkey**: releasing the right button runs the highlighted slot. Cancel with {kbd}`Esc` or a left-click outside the list.
+  - **Left mouse button hotkey**: releasing the left button runs the highlighted slot, so clicking rows is unavailable.
+  :::
+
+  :::{dropdown} When the list does not open
+  In these cases the list is bypassed and the Stack Key behaves as if **Show List on Hold** were off:
+
+  - Fewer than two slots are enabled.
+  - A Hold, Tweak, or Key Chords menu usable in the same context shares the key.
+  - The Stack Key is called from another menu or a script.
+  - The hotkey is bound to a mouse wheel.
+  :::
+
+:Show Descriptions:
+  Shown while **Show List on Hold** is on. Displays the highlighted slot's description beside the list (default: on). When off, no descriptions appear in this Stack Key's list and Python descriptions are not evaluated.
+
+:Undo Previous Command:
+  Undoes the previous result before running the next candidate while cycling. The first invocation and explicit-slot calls do not undo. This option does not merge multiple edits into one Undo step, so check the Undo history after testing.
+
+---
+
+## Slot display
+
+```{versionadded} 2.4.1
+Added the three-row cursor display while cycling, `Auto Icon`, and `Custom Color`.
+```
+
+During normal cycling, the slot that ran is shown beside the cursor with its icon, together with the previous and next slots. It is not shown for a single enabled slot, for an explicit-slot invocation, or after a slot is chosen from the Show List on Hold list (the list shows the chosen slot itself). The position is set by {ref}`Slot Display <setting-overlay-stack-key-slot-display>` in the Stack Key settings.
+
+A Command slot with **Auto Icon** on automatically shows the icon of the tool or brush asset its command activates, both in these rows and in the **Show List on Hold** list. For a tool-switching Stack Key, you do not need to assign icons manually. PME looks up the tool in the editor where the key was pressed; if none is found, it falls back to the slot's own icon. When **Slot Display** is set to **Overlay Settings**, only the slot's own icon is shown.
+
+Each slot gets an accent color based on its position in the Stack Key. To pick a color yourself for a Command slot, open its **≡** menu and turn on **Custom Color**. A color column appears in the slot list (matching the Vector Menu editor), and the chosen color is used in both the three-row display and the **Show List on Hold** list.
+
+---
+
+## Code and input fields
+
+Stack Key slots accept **Command** and **Hotkey**. Field controls are covered in the
+{ref}`shared Slot Editor <slot-editor>`; code guidance is in
+[Code Input and Execution](../reference/command_text.md) and
+[Code Examples](../reference/scripting_workflow.md).
+
+---
+
+(stack-patterns)=
+
+## Usage patterns and conditions to check
+
+### Cycle between two workspaces
+
+This example requires workspaces named `Layout` and `Scripting`. Use their actual names if you renamed them.
+
+Slot 1:
+
+```python
+C.window.workspace = D.workspaces['Layout']
+```
+
+Slot 2:
+
+```python
+C.window.workspace = D.workspaces['Scripting']
+```
+
+### One slot: Python code with a hotkey
+
+Write Python or an `open_menu()` call in one slot and assign a Stack Key hotkey.
+
+```python
+open_menu("My Pie Menu")
+```
+
+This can also switch brushes, but brush asset handling varies by Blender version and paint mode. Check the current brush-switching API and target before using older `D.brushes` assignment examples.
+
+### Choose a slot by modifier keys
+
+Give each slot the exact name returned by `event_mods(E)`. Use `None` for no modifiers and `Ctrl`, `Shift`, or `Ctrl+Shift` for those combinations. The helper joins modifiers with `+` in Ctrl, Shift, Alt, OSKey order.
+
+```python
+open_menu("My Stack Key", event_mods(E))
+```
+
+This example works from an invocation that supplies event `E`, such as a hotkey or button. Make sure the matching modifier slot names exist.
+
+### Choose a slot by context
+
+```python
+open_menu("My Stack Key", "Command 1") if C.mode == 'OBJECT' else open_menu("My Stack Key", "Command 2")
+```
+
+### Undo the previous action and rerun with different parameters
+
+This example requires Mesh Edit Mode with a loop already selected for region selection. Check selection and Undo behavior together.
+
+Enable Undo Previous Command to undo the last result before trying the next slot.
+
+Slot 1:
+
+```python
+bpy.ops.mesh.loop_to_region(select_bigger=False)
+```
+
+Slot 2:
+
+```python
+bpy.ops.mesh.loop_to_region(select_bigger=True)
+```
+
+---
+
+```{admonition} Related pages
+:class: seealso
+
+- [Common Editor Elements](editor_common_elements.md)
+- [Poll Method](../reference/poll_method.md)
+- [Choosing a Keymap](../reference/keymap_guide.md)
+```
+
+## Reference videos (original author's channel)
+
+From [roaoao's videos](../reference/original_author_videos.md). These show an older interface and workflow.
+
+:::{dropdown} Stack Keys in Blender
+
+<div class="video-container pme-reference-video">
+  <iframe src="https://www.youtube.com/embed/4wZKiyKE_P4" title="Stack Keys in Blender" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Stack Keys in Blender — Open on YouTube](https://www.youtube.com/watch?v=4wZKiyKE_P4)
+:::
+
+:::{dropdown} Blender Stack Key Tutorial by Jimmy Livefjord
+
+<div class="video-container pme-reference-video">
+  <iframe src="https://www.youtube.com/embed/-rknBwAPypk" title="Blender Stack Key Tutorial by Jimmy Livefjord" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Blender Stack Key Tutorial by Jimmy Livefjord — Open on YouTube](https://www.youtube.com/watch?v=-rknBwAPypk)
+:::

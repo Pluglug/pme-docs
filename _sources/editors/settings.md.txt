@@ -1,0 +1,1196 @@
+(settings)=
+
+# Settings
+
+**Settings** controls Pie Menu Editor as a whole. Open Pie Menu Editor under Edit > Preferences > Add-ons, then select **Settings** in the **Editor / Settings** tabs at the top.
+
+The thirteen tabs on the left are grouped by scope: the first six contain **global settings**, the next six contain **editor-specific defaults** (Pie Menu, Vector Menu, Regular Menu, Popup Dialog, Modal Operator, and Stack Key), and the last contains **developer settings**.
+
+---
+
+(settings-general)=
+
+## General
+
+General controls PME's interface, menu list width and row count, automatic backups and tags, and expert options. Defaults for individual editors are in the editor-specific tabs below.
+
+**Interface**
+
+(setting-n-panel-preferences)=
+
+### N-Panel Preferences
+
+Shows PME settings in the 3D Viewport's Sidebar (N-Panel). When enabled, a **PME** tab provides access to the main settings without opening the Preferences window.
+
+(setting-expand-slot-tools)=
+
+### Expand Slot Tools
+
+In editors with row-based slot lists (Pie Menu, Vector Menu, Regular Menu, Stack Key, Sticky Key, Macro Operator, Modal Operator, Side Panel, and Property), turns the actions inside each slot's rightmost menu into directly clickable icons.
+
+This changes only the editor toolbar layout, not slot contents or execution. Turning it off groups the actions back into the menu. It does not affect button-based editors such as Popup Dialog and Floating Panel.
+
+:::{image} /../../shared/_static/images/editors/common/slot_tools.png
+:class: img-shadow
+:alt: Expanded Slot Tools
+:width: 80%
+:align: center
+:::
+
+(setting-operator-editor)=
+
+### Operator Editor
+
+Uses the **Operator Properties Editor** in the Command tab, with controls comparable to Blender's Adjust Last Operation (formerly F6). When disabled, it falls back to Blender's generic input fields.
+
+(setting-multiline-command-editor)=
+
+### Multi-line Command Editor
+
+```{versionadded} 2.4
+Added multi-line editing on Blender 5.2 and later.
+```
+
+```{versionchanged} 2.5
+Enabled by default.
+```
+
+Enables multi-line editing for Command and Custom code, Context Router targets, scripted descriptions for Command slots, and {ref}`Property callbacks <property-callbacks>`. Requires Blender 5.2 or newer and is on by default. On older Blender versions, the setting is dimmed but can still be toggled; the existing single-line field is used regardless of its value.
+
+Importing JSON that adds or replaces a Command or Custom containing line breaks automatically enables this setting and displays an INFO message. This also enables the setting on Blender versions older than 5.2, where the field remains single-line.
+
+Press {kbd}`Shift+Enter` to insert a line break and {kbd}`Enter` to finish editing the field, then click **OK** to save the slot. In the Preferences window, you can also move the pointer outside the field and press {kbd}`Enter` to save. If the pointer stays over the field, Enter starts editing it again. Drag the field's bottom-right corner to change its height; longer text scrolls inside the field. PME popups, such as the popup editor and the slot editor opened from Menu Map, keep the single-line field even with this setting enabled and show a note below it. Open Preferences to edit multiple lines.
+
+(setting-recent-menu-targets)=
+
+### Recent Menu Targets
+
+```{versionadded} 2.0.4
+```
+
+Shows **recently invoked menus** as destinations when adding an item through the Widget Context Menu. Enabled by default.
+
+(setting-editor-link-buttons)=
+
+### Editor Link Buttons
+
+```{versionadded} 2.0.5
+```
+
+Shows a link button beside ordinary Menu slots in the Popup Dialog and Floating Panel editors, opening the referenced menu for editing. The same setting also appears in the [Popup Dialog tab](#setting-popup-editor-link-buttons).
+
+When disabled, you can still use **Go to Linked Menu** in the slot's operations menu. The link button inside a Panel Row is always shown. See {ref}`Popup Dialog link controls <popup-linked-menu>`.
+
+(setting-persist-tree-state)=
+
+### Persist Tree State
+
+Remembers expanded and collapsed groups in the menu tree after Blender closes.
+
+(setting-show-tree-group-counts)=
+
+### Show Tree Group Counts
+
+Shows how many menus belong to each group after filtering. For example, if two menus use Spacebar and both link to the same menu with no key assigned, the Spacebar heading shows **2**.
+
+Hover over the heading to see both counts in a tooltip, or click the heading to see them in the panel on the right. In this example, the fully expanded group has **4 rows** because the linked menu appears under each parent. Collapsing the group leaves both counts unchanged.
+
+(setting-list-width)=
+
+### List Width
+
+Width of the menu list on the left of the editor, as a percentage. Range: 1–80; default: 40.
+
+(setting-list-rows)=
+
+### List Rows
+
+Number of visible rows in the menu list. Range: 5–50; default: 10.
+
+(setting-pme-popup-width)=
+
+### PME Popup Width
+
+Width in pixels for PME's popup editor and the slot editor popup opened from Menu Map. Range: 400–1600; default: 800. Takes effect the next time a popup opens.
+
+(setting-search-keywords)=
+
+### Search Keywords
+
+Chooses what Search / Select matches in addition to menu names. You can select multiple options:
+
+- **Hotkey**: the assigned hotkey text, such as `Ctrl+Shift+A`.
+- **Extend Target**: the destination class ID for Extend Panel / Extend Menu, such as `VIEW3D_MT_object`.
+- **UID**: PME's internal UID string.
+
+Only Hotkey is enabled by default.
+
+**Menu Map**
+
+(setting-menu-map-keep-open)=
+
+### Keep Open When Window Is Inactive
+
+```{versionadded} 2.5
+```
+
+Keeps [Menu Map](menu_map.md) open when you bring another window to the front. While it stays open, Blender postpones auto-save, and saving the file from another window also saves the regions hidden by the map as hidden. Off by default.
+
+**Automation**
+
+(setting-auto-backup)=
+
+### Auto Backup
+
+Backs up all menus and tags when PME starts, when you disable PME, and when you quit Blender. No file is written if they match the latest backup. Edits you make in between are not in it: before a large change, create a backup yourself. Timestamped files go to the **Menu Backups** location under [Menu Backups / Logs](#setting-resources-save-locations), and the 20 newest are kept. To keep overwriting one file instead, use [Overwrite Backup File](#setting-overwrite-backup-file).
+
+Blender discards an add-on's preferences when you disable it. Enabling PME again in the same Blender session restores your menus and PME settings. If you quit Blender first while {guilabel}`Auto-Save Preferences` is on (Blender's default), they are gone the next time you enable PME. To bring the menus back from a backup:
+
+1. Enable PME and choose {guilabel}`Import` > {guilabel}`Replace if exists`.
+2. In the file browser, choose {guilabel}`Menu Backups`, open the subfolder for your Blender version, and select a file.
+
+The newest file can be a backup made after the menus were lost, containing only the default menu. In that case, select the one before it. PME settings outside menus and tags are not part of the backup.
+
+(setting-show-file-after-export)=
+
+### Show File After Export
+
+```{versionadded} 2.3
+Added selecting the exported file in the system file browser after export; enabled by default in 2.5.
+```
+
+After a menu export, PME selects the exported file in your system file browser. If file selection is unavailable, it opens the containing folder. On by default.
+
+(setting-auto-tag-new-menus)=
+
+### Auto-Tag New Menus
+
+In Tree Mode with Group by Tag, assigns the selected row's group tag to newly created menus. If a menu appears in several groups, only the tag of the group where you selected it is inherited. Selecting the `Untagged` group leaves new menus untagged.
+
+In other views, assigns the tag when the tag filter is enabled with exactly one tag, for example when viewing only menus tagged `Modeling`.
+
+(setting-scan-menus-on-startup)=
+
+### Scan Menus on Startup
+
+Automatically scans all menus after Blender starts to detect broken references, missing operators, and add-on entries for the [Dependencies](#settings-dependencies) tab. Click the magnifying glass button beside it to scan manually at any time.
+
+**Performance**
+
+(setting-cache-scripts)=
+
+### Cache Scripts
+
+Caches external Python scripts loaded by Custom / Command slots, reducing loading overhead when the same script runs repeatedly.
+
+**Expert**
+
+(setting-show-error-trace)=
+
+### Show Error Trace
+
+Shows traceback information when a slot's Python code raises an exception (Description / Poll / Custom / Command).
+
+(setting-persist-sidearea-tabs)=
+
+### Sidebar Tab Memory (Retired)
+
+PME 2.1 no longer displays or uses this legacy setting. Toggle Side Area does not separately read and restore Sidebar tab names, because accessing this Blender information directly can cause crashes. When **Preserve Side Area State** retains a supported editor's state, the visible panel may return as part of it. Sidebar visibility and the opened area's width or height are still remembered during the current Blender session. Existing settings can still be loaded.
+
+(setting-show-command-tab-undo)=
+
+### Show Command Tab Undo
+
+Shows the **Undo Previous Command** checkbox in the Command tab. See [Macro Operator Editor](./macro_operator_editor.md) and [Stack Key Editor](./stack_key_editor.md).
+
+(setting-preserve-side-area-space-state)=
+
+### Preserve Side Area State
+
+```{versionadded} 2.1
+```
+
+Restores an editor's working state when reopened after Toggle Side Area closes or switches it. Off by default.
+Supported state includes Outliner search and filters, the Properties context, and the Node Editor's node tree.
+File Browser / Asset Browser are excluded, and remembered state does not survive a Blender restart.
+
+:::{warning}
+This experimental feature may destabilize Blender, and restoration may not work in every Blender version.
+:::
+
+---
+
+(settings-resources)=
+
+## Resources
+
+:::{image} /../../shared/_static/images/editors/common/resources.png
+:alt: Resources settings: script directories, custom icon directories, menu backups, and logs
+:::
+
+Configure where PME finds scripts and custom icons, and where it writes menu backups and logs.
+Use **Script Directories** for scripts and **Custom Icon Directories** for custom icons. The bottom box contains **Menu Backups** and **Logs**.
+
+:::{versionchanged} 2.2.0
+Added multiple resource folders and separate menu backup and log destinations.
+These locations are saved in the [boot config file](../reference/boot_options.md).
+:::
+
+(setting-resources-root-directory)=
+
+### Script Directories
+
+Each row registers a folder containing scripts. Choose a folder with **+** to fill **Name** with its folder name.
+
+- **Name**: the display name in this list and in file browsers' **Quick Locations**. Changing it does not rename the directory.
+- **Path**: the registered location. Edit it directly using an absolute path or a path relative to the folder containing the running Blender executable (for example, `blender.exe` on Windows).
+
+PME uses every registered folder. Script references such as `scripts/tool.py` are relative to these folders. See [File Locations](../reference/file_locations.md) for the folder structure and default locations.
+
+When different files share the same script path or icon name, the top of the tab lists them with their paths. Script conflicts are also listed at the top of the [Dependencies](#settings-dependencies) tab. These scripts and icons are not used until the names are unique. Scripts in `scripts/autorun/`, `scripts/register/`, and `scripts/unregister/` are the exception: every copy runs, so they are not listed.
+Script conflicts are checked when you add, change, or remove a folder, not at startup. After restarting Blender, or after adding, renaming, or moving files outside Blender, use the refresh button to the left of **+** in Script Directories.
+
+(setting-resources-open-folder)=
+
+### Row Menu
+
+The menu at the right end of each row shows that folder's script count and provides these actions:
+
+- **Open Folder**: open the registered location in the operating system's file browser.
+- **Choose Folder…**: choose another location in the file browser.
+- **Create Subfolders**: create missing `scripts/` and `exports/` subfolders, preserving existing files.
+- **Remove Resource Folder**: remove the registration after confirmation. Files remain on disk, but slots that use its scripts no longer find them. Its icon folder stays registered. The last registration cannot be removed.
+
+(setting-resources-icon-folders)=
+
+### Custom Icon Directories
+
+Each row registers a folder whose PNG files are used as custom icons. PME reads the files directly inside it, not its subfolders.
+Add a folder with **+**, or edit **Path** directly. Paths use the same absolute and relative rules as resource folders.
+After adding or changing PNG files outside Blender, reload them with the refresh button to the left of **+** in Custom Icon Directories.
+
+The row menu shows the icon count and provides **Open Folder**, **Choose Folder…**, and **Remove Icon Folder**.
+The list can be empty; then only the bundled icons are available. Removing an icon folder keeps its files on disk.
+
+(setting-resources-save-locations)=
+
+### Menu Backups / Logs
+
+**Menu Backups** sets the destination for menu-setting backups. **Logs** sets the destination for diagnostic logs.
+Edit each path directly or choose a folder using the button at its right end.
+Destinations can be inside a resource folder or elsewhere. Changing the resource list does not change these output locations.
+
+Path changes are saved in the [boot config file](../reference/boot_options.md); **Save Preferences** is not required.
+Changing a location does not move existing files.
+
+Related: [File Locations](../reference/file_locations.md), [Custom Icons](./custom_icons.md)
+
+---
+
+(settings-dependencies)=
+
+## Dependencies
+
+```{versionadded} 2.5
+Added the Dependencies tab to inspect script files and external add-ons referenced by menus.
+```
+
+See what your menus need from outside PME: the script files they call, and the add-ons that provide their operators, panels, menus and properties.
+
+(setting-dependencies-scripts)=
+
+### Scripts
+
+Lists the files in your [Script Directories](#setting-resources-root-directory) and shows which slots call each one. Create, edit and remove script files here. See [Managing Scripts](../reference/script_management.rst) for the operations.
+
+When different files share the same script path, they are listed above this box as well as on the Resources tab.
+
+(setting-dependencies-addons)=
+
+### Add-ons
+
+The list shows which add-ons provide the operators and panels in your menus. If you expect an entry in an empty list, enable the add-on and click the refresh button at the top right.
+
+When you confirm a slot, and when PME scans the menus (after startup, after an import, and with the refresh button), it looks up which add-on registered each operator, panel, menu, Python module and property that a slot names. PME keeps this record with its settings and writes it into exported files and backups, so it can still name the add-on after the add-on is disabled or removed, and after you import the menus into another Blender.
+
+- **Name**: the add-on's name as PME last read it.
+- **State**: how Blender has the add-on now.
+  - **Enabled**: loaded and running.
+  - **Disabled**: installed but turned off.
+  - **Not installed**: no copy was found where Blender keeps add-ons.
+  - **Not enabled**: not enabled, and PME has not yet checked whether it is installed. This can show before the menus are scanned in the current session.
+  - **Enabled but not loaded**: turned on in Blender's Preferences, but not loaded (its files are missing, or it fails to load in this Blender version).
+  - **Installed in more than one place**: copies with the same package name exist in more than one location, so PME cannot tell which one the menus used.
+- **N not found**: shown on an enabled add-on when some recorded names are not registered now (for example, because a tool is switched off in the add-on's own preferences or was renamed in a newer version). Hover to see the names, or click to jump to the slots that use them.
+- **Show in Add-ons** (gear): opens Blender's Add-ons list with this add-on searched and expanded so you can enable it or change its preferences. This leaves PME settings; clear the Add-ons search field to see every add-on again. Hidden for add-ons that are not installed.
+- **Used by** (link): jumps to the slot that uses this add-on, or opens a list when there are several. Hover to see the recorded names.
+
+The refresh button at the top right of the box scans all menus again. A note above the list tells you when the menus have not been scanned in this session; the list then shows the saved record and can include add-ons that no menu uses any more.
+
+Keep these limits in mind when you read the list:
+
+- An add-on can still be used by a menu even if it does not appear here. PME can record an add-on only while it is enabled, so a row appears after you confirm a slot or PME scans the menus with that add-on enabled, or after you import menus whose file carries the record.
+- A name that a slot builds while it runs cannot be read, so it is not recorded.
+- Add-ons bundled with Blender are listed like any other add-on.
+- **Unknown provider** collects properties that an add-on or a script added to Blender when Blender cannot tell which one added them. Rows for Blender itself and for Pie Menu Editor appear only when one of their recorded names is not found.
+
+---
+
+(settings-hotkeys)=
+
+## Hotkeys
+
+Configures PME's own hotkeys and shared input timing: the PME and Widget Context Menu shortcuts, plus HOLD / CHORD / TWEAK time and distance thresholds.
+
+(setting-pme-hotkey)=
+
+### PME Hotkey
+
+Opens the {ref}`Capture Menu <capture-menu>` (Quick Capture). The default is {kbd}`Ctrl+Shift+P`, registered in Blender's **Screen Editing** keymap.
+
+Keep **Also Use Ctrl+Shift+\` (Grave Accent)** enabled (default: on) if you also want the previous shortcut ({kbd}`Ctrl+Shift+\``) to open Quick Capture.
+
+(setting-widget-context-menu-hotkey)=
+
+### Widget Context Menu
+
+Opens the context menu for UI elements captured through Interactive Panels, including buttons, properties, and panels. It provides actions such as adding the widget under the mouse to a PME menu or copying it.
+
+See [Interactive Panels and Extend Panel](./interactive_panels.md) for details.
+
+**Hotkey Modes**
+
+(setting-tweak-mode-threshold)=
+
+### Drag Thresholds
+
+These are Blender’s shared drag settings, also available in **Preferences → Input → Mouse**. They affect PME’s **Tweak** mode and Blender’s native drag gestures:
+
+- **Mouse Drag Threshold**: dragging while a mouse button is held.
+- **Tablet Drag Threshold**: dragging with a pen while a mouse button is held.
+- **Drag Threshold**: dragging while a keyboard key or another non-mouse button is held. This also applies when a pen or tablet button is mapped to a keyboard key.
+
+Blender’s UI scale adjusts these distances. Tweak starts when movement from the initial press exceeds the scaled threshold on either axis.
+
+```{versionchanged} 2.1.1
+Tweak now uses these input-specific settings and Blender’s UI scale. Previously, all Tweak shortcuts used the unscaled **Drag Threshold**, shown as **Tweak Mode Threshold**. Existing shortcuts adopt the new calculation, so their response distance can change. Saved settings are not rewritten.
+```
+
+(setting-hold-mode-timeout)=
+
+### Hold Mode Timeout
+
+Time after a key press before **HOLD mode** is recognized, in milliseconds. Range: 50–1000; default: 200.
+
+(setting-chord-mode-timeout)=
+
+### Chord Mode Timeout
+
+Time allowed for the next key after the first key in **CHORD mode**, in milliseconds. Range: 50–1000; default: 300.
+
+(setting-show-next-key-chord)=
+
+### Show Next Key Chord
+
+Shows a hint with the available next keys while entering a chord.
+
+(setting-experimental-modes)=
+
+### Native Click / Click Drag
+
+Shows Blender's native **Click / Click Drag** in the Hotkey Mode menu. Hidden by default. Menus already using Click / Click Drag still show these choices when this setting is OFF.
+
+If Press handles the input on the same key, Click may not trigger. See {ref}`When Click does not open <hotkey-mode-click-conflicts>`.
+
+Related: {ref}`Hotkey settings <hotkey-editor>`
+
+---
+
+(settings-overlay)=
+
+## Overlay
+
+Controls overlays shown while menus run, including Modal Operator controls and hints, and the Stack Key slot when {ref}`Slot Display <setting-overlay-stack-key-slot-display>` is Overlay Settings. Adjust font size, colors, position, and fade duration here.
+
+(setting-overlay-font-size)=
+
+### Font Size
+
+Overlay font size in pixels, used for Modal Operator labels and for the Stack Key slot name shown when Slot Display is Overlay Settings. Range: 10–50; default: 24.
+
+(setting-overlay-text-color)=
+
+### Text Color
+
+Main overlay text color, in RGBA. Used for the current Modal Operator mode and for the Stack Key slot name shown when Slot Display is Overlay Settings.
+
+(setting-overlay-secondary-color)=
+
+### Secondary
+
+Secondary text color, in RGBA. Used for Modal value displays and for Stack Key supporting text shown when Slot Display is Overlay Settings.
+
+(setting-overlay-background-color)=
+
+### Background
+
+Overlay background color, in RGBA. Used only when [Use Background](#setting-overlay-use-background) is enabled.
+
+(setting-overlay-use-background)=
+
+### Use Background
+
+Draws a background panel behind the text.
+
+(setting-overlay-use-shadow)=
+
+### Use Shadow
+
+Adds a drop shadow to the text. Enabled by default.
+
+(setting-overlay-alignment)=
+
+### Alignment
+
+Positions the overlay within the screen, such as top, center, or bottom.
+
+(setting-overlay-offset-x)=
+
+### Offset X
+
+Horizontal offset from the screen edge, in pixels.
+
+(setting-overlay-offset-y)=
+
+### Offset Y
+
+Vertical offset from the screen edge, in pixels.
+
+(setting-overlay-duration)=
+
+### Duration
+
+Overlay display duration in seconds. Range: 1–10; default: 2.
+
+---
+
+(settings-gpu-layout)=
+
+## GPU Layout
+
+:::{image} /../../shared/_static/images/editors/settings/gpu-layout.png
+:alt: GPU Layout settings in PME
+:loading: lazy
+:width: 25%
+:align: right
+:::
+
+Choose how [Floating Panels](floating_panel_editor.md) behave and how to open Blender panels and menus as floating windows. **General** also applies to [Vector Menus](vector_menu_editor.md).
+
+**General**
+
+(setting-show-unsupported-fpanel-ui)=
+
+### Show Experimental Options
+
+```{versionchanged} 2.5
+Renamed from **Show Unsupported FPANEL UI**.
+```
+
+Shows work-in-progress options for Floating Panels and Vector Menus. Enable it to {ref}`add a whole Blender panel in Menu Map <map-shading-panels>` or to use **Add as Button**, **Add as Popover** and **Add as Panel** for these menus in [Interactive Panels](interactive_panels.md). Some controls may be unavailable.
+
+(setting-show-unsupported-layout-notices)=
+
+### Show Unsupported Layout Notices
+
+```{versionadded} 2.5
+Hid unsupported layout rows by default and added this toggle to inspect them when needed.
+```
+
+Turn this on to see a red row wherever PME cannot draw part of a Floating Panel or Vector Menu. Off by default. Error messages stay visible either way.
+
+(setting-tooltip-max-width)=
+
+### Tooltip Max Width
+
+Long tooltips wrap at **600 pixels** by default, before interface scaling. Choose a width from 160 to 1200 pixels. A narrow editor can wrap the text sooner.
+
+**Floating Panels**
+
+```{versionadded} 2.5
+Added Minimize Animation, Window Keys, and Panel Toggles.
+```
+
+(setting-fpanel-minimize-animation)=
+
+### Minimize Animation
+
+A [Floating Panel](floating_panel_editor.md) shrinks into its button when minimized and grows back when restored. Turn this off for an instant switch.
+
+(setting-fpanel-window-keys)=
+
+### Window Keys
+
+With the pointer over a Floating Panel, use these keys to control its window. They are enabled by default. While typing or working outside the panel, the keys retain their usual functions.
+
+- Hold {kbd}`G` to move or {kbd}`S` to scale. Move the pointer and release the key to confirm. Right-click or press {kbd}`Esc` while holding the key to cancel.
+- Press {kbd}`M` to minimize, {kbd}`F` to fit the height to the contents, or {kbd}`X` to close the whole window, including any tabs shown in a column.
+
+Scaling follows Blender’s **Preferences → Navigation** zoom settings, just like {kbd}`Ctrl` + middle-drag. The top and the side farthest from the pointer stay in place. Start in the middle to keep the panel centered. Drag an edge to resize the window without scaling its contents.
+
+If a narrow title bar hides the buttons and tabs, drag the bar to move the panel, or right-click it for **Fit**, **Minimize** and **Close**.
+
+(setting-fpanel-panel-toggles)=
+
+### Panel Toggles
+
+Choose where the round panel buttons line up along the editor edge. The default is **Bottom**. Click a lit button to minimize its panel and click again to restore it. Drag across several buttons to switch them together.
+
+**Tabs**
+
+```{versionadded} 2.5
+Added Floating Panel Tabs, Tab Style, and Tab Drag.
+```
+
+(setting-fpanel-tabs)=
+
+### Floating Panel Tabs
+
+Open two Floating Panels in the same editor. Right-click one title bar and choose the **Add Tab** entry for the other panel. Use **Detach Tab** to separate them again. Tabs are enabled by default. Turning them off breaks up the group and leaves only the front panel open.
+
+(setting-fpanel-tab-style)=
+
+### Tab Style
+
+Choose how to switch between panels that share a window.
+
+:::::{grid} 1 1 3 3
+:gutter: 2
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/tabs.png
+:alt: The cube and camera icons sit beside the active Light tab across the top.
+:loading: lazy
+:width: 100%
+
+**Tabs** (default)
+
+Click a tab in the row across the title bar.
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/dropdown.png
+:alt: Clicking the arrow beside Light lists Mesh, Camera and Light.
+:loading: lazy
+:width: 100%
+
+**Dropdown**
+
+Click the arrow and choose a panel from the list.
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/side-strip.png
+:alt: Cube, camera and sun icons run down the left edge of the panel.
+:loading: lazy
+:width: 100%
+
+**Side Strip**
+
+Click a tab in the column along the left edge.
+:::
+::::
+:::::
+
+To change the style for one window, right-click its title bar and choose **Tabs** or **Side Strip**.
+
+(setting-fpanel-tab-drag)=
+
+### Tab Drag
+
+- **Arrange** (default): click to switch. Drag a tab to reorder it, pull it out, or move it to another window. Drag one title bar onto another window to group the panels.
+- **Switch**: press and slide across tabs to switch as you go. Hold {kbd}`Ctrl` while dragging to rearrange tabs or group windows.
+
+The mouse wheel switches tabs in either mode.
+
+**Blender UI (Beta)**
+
+```{versionadded} 2.5
+Added the grip/button entry for opening Blender panels and menus directly as Floating Panels.
+```
+
+(setting-fpanel-panel-entry)=
+
+### Show “Open as Floating Panel”
+
+Click the dotted grip in a Blender panel or menu to keep its controls open in a Floating Panel. If prompted, click the editor where you want it. This button is on by default. With [Interactive Panels](interactive_panels.md) active, choose **Open as Floating Panel** from **PME Interactive**.
+
+(setting-fpanel-entry-appearance)=
+
+### Appearance
+
+**Label** shows the icon and **Open as Floating Panel**. **Grip** (default) uses a short row of dots. Click either to open the same panel.
+
+(setting-fpanel-first-in-menus)=
+
+### First in Menus
+
+On by default. Turn it off to put the button last and keep Blender’s menu number shortcuts in their usual positions. This also moves the grip in floating submenus. The button in a Blender panel stays at the bottom.
+
+:::::{grid} 1 1 3 3
+:gutter: 2
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/label-first.png
+:alt: Open as Floating Panel appears above Location in the Clear menu.
+:loading: lazy
+:width: 100%
+
+**Label** · First
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/grip-first.png
+:alt: The dotted grip appears above Location.
+:loading: lazy
+:width: 100%
+
+**Grip** · First (default)
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/grip-last.png
+:alt: Turning off First in Menus moves the grip below Origin.
+:loading: lazy
+:width: 100%
+
+**Grip** · Last
+:::
+::::
+:::::
+
+**Debug (development and layout comparison)**
+
+Not needed for everyday editing. These options are used to compare layouts and test GPU rendering.
+
+(setting-sync-fpanel-to-dialog)=
+
+### Sync FPANEL to DIALOG
+
+Opens a Popup Dialog copy alongside the Floating Panel so you can compare their layouts.
+
+---
+
+(settings-pie)=
+
+## Pie Menu
+
+Controls Pie Menu appearance and defaults, including titles, restoring the mouse position, and extra slot spacing. Radius and threshold settings share Blender's standard input preferences and can be changed here as well.
+
+(setting-show-title)=
+
+### Show Title
+
+Shows the menu name above the Pie Menu. Enabled by default.
+
+(setting-restore-mouse-position)=
+
+### Restore Mouse Position
+
+Restores the mouse to its starting position after the Pie Menu hotkey is released. When disabled, the mouse remains in the direction of the selected slot.
+
+(setting-extra-pie-slot-gap-size)=
+
+### Extra Pie Slot Gap Size
+
+Spacing for the two extra slots **above** and **below** the pie's eight directions.
+
+(setting-animation-timeout)=
+
+### Animation Timeout (Blender)
+
+The animation duration when a Pie Menu opens. Shared with Blender's standard input preferences.
+
+(setting-initial-timeout)=
+
+### Initial Timeout (Blender)
+
+The delay between opening a Pie Menu and accepting input. Shared with Blender's standard input preferences.
+
+(setting-menu-radius)=
+
+### Menu Radius (Blender)
+
+Pie Menu radius, shared with Blender's standard input preferences. An individual menu's [Radius](./pie_menu_editor.md) setting overrides this value for that menu.
+
+(setting-menu-threshold)=
+
+### Menu Threshold (Blender)
+
+The slot selection threshold (gesture distance), shared with Blender's standard input preferences.
+
+(setting-menu-confirm)=
+
+### Menu Confirm (Blender)
+
+The gesture confirmation threshold, shared with Blender's standard input preferences.
+
+Related: [Pie Menu Editor](./pie_menu_editor.md)
+
+---
+
+(settings-vector-menu)=
+
+## Vector Menu
+
+```{versionadded} 2.1
+```
+
+These settings apply to all [Vector Menus](vector_menu_editor.md) the next time you open them.
+
+(setting-vector-menu-show-title)=
+
+### Show Title
+
+Shows the menu name at the center by default.
+
+(setting-vector-menu-display-scale)=
+
+### Display Scale
+
+```{versionadded} 2.4
+```
+
+Scales text, icons, spacing and submenus together the next time you open a menu. The default is **1.00** (100%). Choose **1.50** for 150%.
+
+(setting-vector-menu-panel-opacity)=
+
+### Panel Opacity
+
+```{versionadded} 2.5
+```
+
+Adjusts the opacity of panel backgrounds and expanded menu frames. The default is **94%**.
+
+(setting-vector-menu-maximum-slot-width)=
+
+### Maximum Slot Width
+
+```{versionadded} 2.2
+```
+
+If a long label ends in an ellipsis, raise the width limit. The default is **15 times the slot height**. Space between neighboring directions can still limit the width.
+
+:::::{grid} 1 1 2 2
+:gutter: 2
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/slot-width-5.png
+:alt: The right slot shortens Apply Rotation & Scale to Apply R…
+:loading: lazy
+:width: 100%
+
+**5** · Shortened label
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/slot-width-15.png
+:alt: The same slot now shows Apply Rotation & Scale in full.
+:loading: lazy
+:width: 100%
+
+**15** (default) · Full label
+:::
+::::
+:::::
+
+**Visual Mode Entry**
+
+(setting-vector-menu-hold-dwell)=
+
+### Hold Dwell (ms)
+
+Hold the hotkey and pause the pointer for **200 ms** by default to display the menu. The same delay applies when you pause on a child menu to enter it. [Hold Mode Timeout](#setting-hold-mode-timeout) controls the hotkey’s Hold mode separately.
+
+**Visual Navigation**
+
+(setting-vector-menu-visual-low-speed-path)=
+
+### Visual Low Speed Path (px)
+
+How far the pointer may move while pausing to enter a child menu. The default is **14 pixels**.
+
+**Gesture**
+
+(setting-vector-menu-min-mark-distance)=
+
+### Min Mark Distance
+
+How far you must move from the center to start a directional gesture. The default is **15**.
+
+(setting-vector-menu-notification-duration)=
+
+### Notification Duration (s)
+
+```{versionadded} 2.2.1
+```
+
+Gesture feedback lasts **0.70 seconds** by default, including fade-out. Set it to **0** to hide it.
+
+**Visual Selection**
+
+(setting-vector-menu-select-button)=
+
+### Select Button
+
+Choose the mouse button for selecting a visible item. The default is **Left Mouse**.
+
+**Enum Presentation**
+
+(setting-vector-menu-enum-strategy)=
+
+### Enum Strategy
+
+```{versionchanged} 2.5
+Changed the default to **Virtual Nest** (**Hover Menu** was renamed to **Slot Buttons** in 2.4).
+```
+
+**Virtual Nest** (default) opens a child level with one option per direction. **Slot Buttons** puts the choices inside the slot. In the slot’s **Enum Presentation**, use **Global** to follow this setting. Extra top and bottom slots always use **Slot Buttons**.
+
+---
+
+(settings-menu)=
+
+## Regular Menu
+
+Controls how Regular Menus (dropdowns) open by default, including whether hovering opens submenus and the delay before they appear.
+
+(setting-open-on-mouse-over)=
+
+### Open on Mouse Over (Blender)
+
+Opens submenus when the mouse hovers over their entries. Shared with Blender's standard input preferences.
+
+(setting-top-level)=
+
+### Top Level
+
+Delay before a top-level menu opens. Applies when [Open on Mouse Over](#setting-open-on-mouse-over) is enabled.
+
+(setting-sub-level)=
+
+### Sub Level
+
+Delay before a submenu opens. Applies when [Open on Mouse Over](#setting-open-on-mouse-over) is enabled.
+
+Related: [Regular Menu Editor](./regular_menu_editor.md)
+
+---
+
+(settings-popup)=
+
+## Popup Dialog
+
+Controls Popup Dialog defaults: spacer behavior, link buttons, the initial mode of new dialogs, and maximum Toolbar size.
+
+(setting-use-spacer-separator)=
+
+### Use 'Spacer' Separator by Default
+
+Treats empty slots as **Spacers** (flexible space) by default. When disabled, they become fixed-width separators.
+
+(setting-popup-editor-link-buttons)=
+
+### Editor Link Buttons
+
+```{versionadded} 2.0.5
+```
+
+The same setting as [Editor Link Buttons in General](#setting-editor-link-buttons).
+
+(setting-default-popup-mode)=
+
+### Default Mode
+
+Chooses **Pie Mode** or **Popup Mode** as the default for new Popup Dialogs.
+
+(setting-toolbars-max-width)=
+
+### Max Width (Toolbars)
+
+Maximum width of a vertical Toolbar, in pixels. Default: 60.
+
+(setting-toolbars-max-height)=
+
+### Max Height (Toolbars)
+
+Maximum height of a horizontal Toolbar, in pixels. Default: 60.
+
+Related: [Popup Dialog Editor](./popup_dialog_editor.md)
+
+---
+
+(settings-modal)=
+
+## Modal Operator
+
+Controls default mouse behavior and movement increments for each property type in Modal Operators. These defaults determine which direction and distance of movement changes a value. Override them for an individual Modal Operator in its advanced settings.
+
+(setting-mouse-movement-direction)=
+
+### Mouse Movement Direction
+
+Chooses which mouse movement changes values, such as vertical, horizontal, or distance. Applies to Modal Operators globally.
+
+(setting-mouse-threshold-int)=
+
+### Mouse Threshold (Int)
+
+Mouse movement in pixels required to **change an INT property by 1**. Lower values are more sensitive; higher values require more movement.
+
+(setting-mouse-threshold-float)=
+
+### Mouse Threshold (Float)
+
+Mouse movement for one step of a FLOAT property, based on that property's step value.
+
+(setting-mouse-threshold-bool)=
+
+### Mouse Threshold (Bool)
+
+Threshold for toggling BOOL properties. Enable the toggle on the left to use a threshold and edit the field.
+
+(setting-mouse-threshold-enum)=
+
+### Mouse Threshold (Enum)
+
+Threshold for switching ENUM items. Enable the toggle on the left to use a threshold and edit the field.
+
+(setting-modal-modern-display)=
+
+### Modern Display (Beta)
+
+```{versionadded} 2.4.1
+```
+
+Replaces the text table shown while a Modal Operator runs with a single status card (experimental; off by default). When enabled, the editor header stops showing confirm and cancel text.
+
+From top to bottom, the card displays:
+
+- **Menu name and active property**: the current value in large type and its position within its range.
+- **Slot rows**: keys (drawn with Blender status-bar mouse and key icons), slot name, and value. While a slot receives input, its keys appear pressed in the accent color.
+- **Modifiers and confirm/cancel keys**: when a mouse-driven numeric property is present, {kbd}`Shift` (Precision) and {kbd}`Ctrl` (Snap) also appear and light up while held.
+
+The three fields below place the card relative to the editor where the Modal Operator started (separate from the Overlay tab's Alignment and Offset):
+
+- **Alignment**: the corner or edge where the card appears (default: **Bottom Left**).
+- **Offset X** / **Offset Y**: distance from the editor edge, scaled by the interface scale (defaults: 60 and 40; the default Offset X clears the 3D Viewport toolbar).
+
+:::{dropdown} Value visuals and sizing details
+- When a slot reads a property directly, ranged numbers show a progress bar, Booleans show a checkbox, and Enums show the item name with dots. A slot with a Custom display value shows only that text.
+- {kbd}`Shift` and {kbd}`Ctrl` appear only when a mouse-driven numeric slot can use them (its own hotkey must not already use that modifier).
+- Colors and size follow the Blender theme and interface scale rather than the Overlay Font Size and colors.
+- If the starting editor is smaller than the card (such as a short Timeline), the card extends over neighboring editors while staying inside the window. If the card is taller than the window, it shows as many rows as fit plus a count of the rest.
+:::
+
+Related: [Modal Operator Editor](./modal_operator_editor.md)
+
+---
+
+(settings-stack-key)=
+
+## Stack Key
+
+```{versionadded} 2.4.1
+Added cursor-side slot display and Show List on Hold settings.
+```
+
+Settings for Stack Keys: how a running slot is displayed (**Display**) and how the {ref}`Show List on Hold <stack-advanced-settings>` list behaves (**Show List on Hold**). Values are stored alongside Overlay settings.
+
+(setting-overlay-stack-key-slot-display)=
+
+### Slot Display
+
+Where a Stack Key shows the slot it has just run.
+
+- **Left of Cursor** (default) / **Right of Cursor**: shows three rows beside the cursor (previous slot, current slot, and next slot). The rows follow the cursor and stay visible for {ref}`Display Time <setting-overlay-stack-key-display-time>` (with **Quick Repeat**, they stay until the repeat window closes, so pressing again while visible always advances).
+- **Overlay Settings**: shows only the slot that ran, using the Overlay tab's **Alignment**, **Offset**, and **Duration** (or until the repeat window closes with Quick Repeat).
+
+The previous and next rows simply show neighboring slots in list order; they do not predict which slot the next press will run.
+
+:::{dropdown} Appearance and behavior details for cursor-side rows
+- **Appearance and fade**: width is fixed to the Stack Key's longest slot name so it does not jump between presses. Colors use Blender's semi-transparent menu theme and each slot's accent color, with interface text sizing (not Overlay Font Size or colors). The active slot appears slightly larger in its accent color, and fades last after the frame and neighboring rows.
+- **Small editors and modal operators**: the rows follow the cursor within the originating window while avoiding headers and sidebars. If they do not fit when pressed, display falls back to **Overlay Settings**; while the cursor crosses an editor too small to fit them, they hide temporarily. While a modal operator is active, the rows stay in place.
+:::
+
+(setting-overlay-stack-key-display-time)=
+
+### Display Time
+
+How long the cursor-side rows stay visible after a Stack Key runs a slot, in milliseconds. Range: 300–5000; default: 500. With **Quick Repeat**, the rows stay until the repeat window closes instead.
+
+When **Slot Display** is **Overlay Settings**, the Overlay {ref}`Duration <setting-overlay-duration>` is used instead (though this value remains editable while {ref}`Sticky Key Display <setting-sticky-key-display>` is enabled because that card also dims after Display Time).
+
+(setting-overlay-stack-key-list-rows)=
+
+### Rows
+
+Maximum rows shown at once in the {ref}`Show List on Hold <stack-advanced-settings>` list. Range: 3–40; default: 12. If the editor under the cursor has less room, fewer rows appear; if fewer than two rows fit, the list is skipped and releasing the key runs the short-press slot.
+
+When more enabled slots exist than fit in the list, the next row peeks out faded at that end. Scroll one row at a time using either method:
+
+- **Wheel or trackpad**: scroll over the list with the mouse wheel or a two-finger trackpad gesture (trackpad scrolling follows your fingers like Menu Map and respects system scroll direction).
+- **Edge hover**: rest the pointer on the outer half of the first or last row (or just beyond it). The inner half does not scroll so you can still pick that row. After a wheel or trackpad scroll, edge scrolling waits until you move the pointer.
+
+(setting-overlay-stack-key-list-delay)=
+
+### Delay
+
+How long a Stack Key with Show List on Hold must be held before its list opens, in milliseconds. Range: 50–2000; default: 200. Releasing sooner counts as a short press. This is separate from {ref}`Hold Mode Timeout <setting-hold-mode-timeout>` for menus with Hold hotkey mode.
+
+(setting-overlay-stack-key-list-scroll-speed)=
+
+### Scroll Speed
+
+Rows per second the list scrolls while the pointer rests on the outer half of its first or last row. Range: 2–40; default: 10.
+
+---
+
+(settings-developer)=
+
+## Developer
+
+Settings for development and diagnostics, rather than everyday editing. Includes Boot Config, logging, development flags for backups and exports, experimental displays, and Keymap Doctor.
+
+**Boot Config**
+
+(setting-boot-config-open-folder)=
+
+### Open Boot Config Folder
+
+Opens the Boot Config folder in your operating system's file browser.
+
+(setting-enable-import-pme-alias)=
+
+### Enable import pme Alias
+
+Registers `sys.modules['pme']` so external scripts or add-ons can access PME's public API with `import pme`. Takes effect on the next startup.
+
+(setting-enable-init-log)=
+
+### Enable Init Log
+
+Records initialization diagnostics when the add-on starts. Takes effect on the next startup.
+
+(setting-use-bundled-loader-manifest)=
+
+### Use Bundled Loader Manifest
+
+Uses the bundled loader manifest for faster startup. If the manifest is missing or damaged, PME falls back to dynamic discovery. Takes effect on the next startup. Enabled by default.
+
+(setting-auto-save-candidate-on-startup)=
+
+### Auto-Save Candidate on Startup
+
+After a successful startup, saves the dynamically discovered module order as a candidate manifest beside `loader_manifest.json`. Used when maintaining loader manifests.
+
+**Logger**
+
+(setting-logger-open-folder)=
+
+### Open Log Folder
+
+Opens the log output folder in your operating system's file browser.
+
+(setting-logger-use-colors)=
+
+### Use Colors
+
+Colors console output. Enabled by default.
+
+(setting-logger-file-output)=
+
+### File Output (JSONL)
+
+Writes a JSONL log file for each session.
+
+(setting-logger-keep-last)=
+
+### Keep Last
+
+Number of recent log entries retained in the in-memory ring buffer. Range: 0–5000; default: 200.
+
+(setting-logger-categories)=
+
+### Logger Categories
+
+Controls enablement and Log Level for each category. By default, internal and development categories are off; only the user-facing `user_exec` category is on, capturing warnings and errors.
+
+(setting-logger-apply-level)=
+
+### Apply Level / Apply to All
+
+Applies the selected Log Level to **all categories**. Choose a level in the dropdown, then click `Apply to All`.
+
+**Backup**
+
+(setting-overwrite-backup-file)=
+
+### Overwrite Backup File
+
+Makes [Auto Backup](#setting-auto-backup) **overwrite a single file** instead of creating separate timestamped files.
+
+**Export**
+
+(setting-sort-exported-menus)=
+
+### Sort Exported Menus by Name
+
+Sorts exported menus by name. When disabled, export preserves PME's internal order.
+
+**Sticky Key**
+
+(setting-sticky-key-display)=
+
+### Sticky Key Display
+
+```{versionadded} 2.4.1
+```
+
+Displays an on-screen card showing the slots a Sticky Key runs, making press and release states visible during screen recordings or tutorials (experimental; off by default).
+
+- **On press**: a card showing the **On Press** slot name appears pressed in at the Overlay tab's {ref}`Alignment <setting-overlay-alignment>` and Offset X / Y in the active editor, with an indicator lit on its right while held.
+- **While held**: after the Stack Key {ref}`Display Time <setting-overlay-stack-key-display-time>`, the card dims so it stays out of the way.
+- **On release**: the card switches to the **On Release** slot name, rises back up, and disappears shortly afterward.
+
+:::{dropdown} Appearance and when the card is hidden
+- Unnamed slots show the menu name. The card shares the shape and colors of the Stack Key rows rather than the Overlay Font Size and colors.
+- The card is not shown when a Macro Operator runs the Sticky Key, when a Vector Menu slot runs it while the Vector Menu stays open (the Vector Menu displays its own slot), or when **On Press** ends the Sticky Key early via `return_value`.
+:::
+
+**Keymap Doctor**
+
+(setting-keymap-diagnostics)=
+
+### Keymap Doctor
+
+**Scan Keymaps** compares each PME hotkey with Blender's active user keymap and reports conflicts within the same keymap. It also lists empty PME entries, PME entries that may have become embedded in the `active` layer, and hotkeys that could not be fully checked.
+
+Combinations intentionally handled by PME's dispatcher, such as different Hotkey Modes, different chords, or mouse modifiers, are reported as information rather than counted as conflicts. Duplicate Hotkey Modes or chords and extra ghost entries remain conflicts.
+
+Scanning, copying the summary, and exporting a report do not change keymaps. **Clean Up Empty Items** removes only PME entries confirmed to be empty. Conflicting entries are not automatically changed or deleted.
+
+---
+
+## Related Pages
+
+- [Common Editor Elements](./editor_common_elements.md)
+- {ref}`Hotkey settings <hotkey-editor>`
+- [Boot Options](../reference/boot_options.md)
+- [Developer Options](../reference/developer_options.md)
+- [File Locations](../reference/file_locations.md)

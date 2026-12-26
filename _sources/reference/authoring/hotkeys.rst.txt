@@ -1,0 +1,794 @@
+:vocab: developer-facing
+
+.. _authoring-hotkeys:
+
+=======
+Hotkeys
+=======
+
+.. py:currentmodule:: pme.editing
+
+A menu's hotkey binding is 13 saved fields. They are read with
+:py:func:`read_pm` and changed with :py:func:`update_hotkey`, which reports
+Blender's keymap registration separately from the saved values.
+:py:func:`read_key_uses` tells what a key already does, and
+:py:func:`read_hotkeys` reads many menus with their conflicts. Hotkey Modes
+are described under :ref:`hotkey-modes`, the editor under
+:ref:`hotkey-editor`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Function
+     - Purpose
+   * - :py:func:`read_pm`
+     - Returns the saved binding under ``hotkey``.
+   * - :py:func:`read_key_uses`
+     - Lists what a key does, in the order Blender asks.
+   * - :py:func:`read_hotkeys`
+     - Returns the bindings, registration and conflicts of menus.
+   * - :py:func:`update_hotkey`
+     - Changes the binding and reports registration.
+
+Reading the hotkey
+==================
+
+``read_pm(pm_uid)["hotkey"]`` maps each field name to its saved value. Every
+menu type returns it. Reading does not normalize values or touch Blender's
+keymaps.
+
+.. code-block:: python
+
+   >>> pme.editing.read_pm(pm_uid)["hotkey"]
+   {'key': 'F6', 'key_mod': 'NONE', 'ctrl': True, 'shift': False, 'alt': False,
+    'oskey': False, 'any': False, 'open_mode': 'PRESS', 'km_name': 'Window',
+    'chord': 'NONE', 'drag_dir': 'ANY', 'tweak_dir': 'ANY', 'repeat': False}
+
+.. _authoring-hotkeys-fields:
+
+Hotkey fields
+-------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 9 25 11 41
+
+   * - Field
+     - Type
+     - Accepted values
+     - Default
+     - Meaning
+   * - ``key``
+     - str
+     - Identifier of ``bpy.types.Event.type``, or ``NONE``
+     - ``NONE``
+     - Key or button that invokes the menu. ``NONE``: no hotkey.
+   * - ``key_mod``
+     - str
+     - Identifier of ``bpy.types.Event.type``, or ``NONE``
+     - ``NONE``
+     - Key held as a modifier (**Key Modifier**). A mouse button
+       (``LEFTMOUSE``, ``MIDDLEMOUSE``, ``RIGHTMOUSE``, ``BUTTON4MOUSE`` to
+       ``BUTTON7MOUSE``) is tracked by a separate PME observer keymap item.
+   * - ``ctrl``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - Ctrl held.
+   * - ``shift``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - Shift held.
+   * - ``alt``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - Alt held.
+   * - ``oskey``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - OS key held.
+   * - ``any``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - Match regardless of modifier keys (**Any Modifier**). The keymap item
+       then ignores the four modifier fields.
+   * - ``open_mode``
+     - str
+     - ``PRESS``, ``HOLD``, ``DOUBLE_CLICK``, ``TWEAK``, ``CHORDS``,
+       ``CLICK``, ``CLICK_DRAG``
+     - ``PRESS``
+     - Hotkey Mode.
+   * - ``km_name``
+     - str
+     - Keymap names separated by ``;``
+     - ``Window``
+     - Keymaps in which the hotkey is active, such as ``"Window; 3D View"``.
+       See :ref:`authoring-hotkeys-keymaps`.
+   * - ``chord``
+     - str
+     - Identifier of ``bpy.types.Event.type``, or ``NONE``
+     - ``NONE``
+     - Second key of a Key Chords sequence (``open_mode`` ``CHORDS``).
+   * - ``drag_dir``
+     - str
+     - ``ANY``, ``NORTH``, ``NORTH_EAST``, ``EAST``, ``SOUTH_EAST``,
+       ``SOUTH``, ``SOUTH_WEST``, ``WEST``, ``NORTH_WEST``
+     - ``ANY``
+     - Drag direction for ``CLICK_DRAG``.
+   * - ``tweak_dir``
+     - str
+     - Same as ``drag_dir``
+     - ``ANY``
+     - Drag direction for ``TWEAK``. Separate from ``drag_dir``; both are
+       kept when ``open_mode`` changes.
+   * - ``repeat``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - Accept repeated key presses while a key is held.
+
+*Default* is the RNA default. Enum values are the identifiers of the running
+Blender, so the set of ``key`` identifiers can differ between Blender versions.
+
+Property, Property Stack, Panel Group and Hidden Panel Group menus store these
+fields but have no hotkey. Their registration is never required.
+
+.. _authoring-hotkeys-keymaps:
+
+Keymap names
+------------
+
+A Keymap name is not the name of an editor or a mode. Common ones:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 60 40
+
+   * - Where the hotkey works
+     - Keymap
+   * - Everywhere, after the Keymaps of the editor
+     - ``Window``
+   * - 3D Viewport, every mode
+     - ``3D View``
+   * - Object Mode
+     - ``Object Mode``
+   * - Edit Mode of a mesh, curve or armature
+     - ``Mesh``, ``Curve``, ``Armature``
+   * - Pose, Sculpt, Vertex Paint, Weight Paint, Texture Paint Mode
+     - ``Pose``, ``Sculpt``, ``Vertex Paint``, ``Weight Paint``,
+       ``Image Paint``
+   * - UV Editor, Image Editor
+     - ``UV Editor``, ``Image``
+   * - Shader, Geometry Node and Compositor editors
+     - ``Node Editor``
+   * - Dope Sheet and Timeline
+     - ``Dopesheet``
+   * - Graph Editor, Outliner, Text Editor
+     - ``Graph Editor``, ``Outliner``, ``Text``
+
+The names of the running Blender, add-ons included:
+
+.. code-block:: python
+
+   keyconfigs = bpy.context.window_manager.keyconfigs
+   names = sorted(
+       {keymap.name for keymap in keyconfigs.user.keymaps if not keymap.is_modal}
+       & {keymap.name for keymap in keyconfigs.default.keymaps}
+   )
+
+Functions
+=========
+
+.. py:function:: read_key_uses(key, *, ctrl=False, shift=False, alt=False, oskey=False, area_type="VIEW_3D")
+
+   List what a key already does, in the order Blender asks in one editor.
+
+   Use it before choosing a key, and to find out why a key does something else
+   than expected. Nothing is saved or executed.
+
+   .. versionadded:: 2.6
+
+   :param str key: Identifier of ``bpy.types.Event.type``, such as ``"E"``,
+      ``"F8"`` or ``"LEFTMOUSE"``.
+   :param bool ctrl: Ctrl is held.
+   :param bool shift: Shift is held.
+   :param bool alt: Alt is held.
+   :param bool oskey: The OS key is held.
+   :param str area_type: The editor to answer for: an identifier of
+      ``bpy.types.Area.type``. The answer is for its current mode. The editor
+      must be open in a Blender window; the call itself can come from anywhere.
+   :returns: The result described below.
+   :rtype: dict
+   :raises TypeError: A modifier is not a bool.
+   :raises ValueError: ``key`` or ``area_type`` is not an identifier.
+   :raises RuntimeError: Called outside Blender's main thread, before PME has
+      finished loading, or while PME preferences are unavailable. Also raised
+      when Blender's keymaps cannot be measured.
+
+   .. rubric:: Result
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 16 60
+
+      * - Key
+        - Type
+        - Value
+      * - ``key``, ``ctrl``, ``shift``, ``alt``, ``oskey``, ``area_type``
+        - str, bool
+        - The arguments.
+      * - ``mode``
+        - str or None
+        - ``bpy.context.mode`` in that editor, such as ``"EDIT_MESH"``.
+          ``None`` when no such editor is open.
+      * - ``free``
+        - bool or None
+        - ``True`` when no item in ``uses`` is live. ``False`` when one is.
+          ``None`` when that could not be decided.
+      * - ``uses``
+        - list[dict]
+        - One entry per active keymap item that reacts to the key with these
+          modifiers, from every Keymap. Live items come first, in the order
+          Blender asks them: the first entry is asked first.
+      * - ``diagnostics``
+        - list[dict]
+        - ``code`` and ``message``. ``editor_order_unavailable``: the editor is
+          not open or its order could not be measured.
+          ``keymap_items_unread``: ``count`` items could not be read and are
+          missing from ``uses``.
+
+   Each entry of ``uses``:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 16 60
+
+      * - Key
+        - Type
+        - Value
+      * - ``keymap``, ``space_type``, ``region_type``
+        - str
+        - The Keymap of the item.
+      * - ``live``
+        - bool or None
+        - Whether that Keymap is in use in the editor and mode. ``None``:
+          unknown.
+      * - ``position``
+        - int or None
+        - Place of the Keymap in Blender's order, starting at ``0``. ``None``
+          unless ``live`` is ``True``.
+      * - ``owner``
+        - str
+        - ``"blender"``, ``"addon"``, ``"user"`` (added by hand in Blender's
+          Preferences) or ``"pme"`` (opens a menu).
+      * - ``pm_uid``
+        - str or None
+        - The menu of a ``"pme"`` item.
+      * - ``idname``, ``label``
+        - str
+        - The operator and its name. For a ``"pme"`` item, ``label`` is the
+          menu name.
+      * - ``arguments``
+        - dict or None
+        - The operator arguments stored in the item, such as the ``name`` of
+          the menu that ``wm.call_menu`` opens. ``None`` when they could not
+          be read.
+      * - ``changed_by_user``
+        - bool
+        - The user changed this Blender or add-on item.
+      * - ``key``, ``value``, ``direction``, ``key_modifier``
+        - str
+        - The event as Blender stores it. ``value`` is the press type:
+          ``PRESS``, ``CLICK``, ``CLICK_DRAG``, ``DOUBLE_CLICK``, ``RELEASE``
+          or ``ANY``. In an entry with ``key_modifier``, either name can be the
+          key you asked for. For a menu, ``key_modifier`` is its ``key_mod``,
+          mouse buttons included.
+      * - ``ctrl``, ``shift``, ``alt``, ``oskey``
+        - int
+        - ``1`` held, ``0`` not held, ``-1`` either.
+
+   .. rubric:: Example
+
+   Is E free in the 3D Viewport, and what runs first?
+
+   .. code-block:: python
+
+      read = pme.editing.read_key_uses("E")
+      if read["free"]:
+          print("free in", read["mode"])
+      elif read["free"] is None:
+          print(read["diagnostics"])
+      else:
+          first = read["uses"][0]
+          print(first["keymap"], first["value"], first["owner"], first["label"])
+
+   .. rubric:: Notes
+
+   * A key is taken per press type. A ``PRESS`` item that handles the key
+     leaves nothing for ``CLICK`` and ``CLICK_DRAG`` items, whatever their
+     position. On a second press, ``DOUBLE_CLICK`` items are asked before
+     ``PRESS`` items.
+   * An item whose operator is not available in the current context, or that
+     passes the event on, lets the next item run. The order therefore names
+     candidates, not a guaranteed result.
+   * Not listed: keys of a running modal operator, gizmo and text input. In the
+     Text Editor and the Python Console, a letter key types text.
+   * The answer is for the main region of the editor, not its header or sidebar.
+     The Preferences editor cannot be measured.
+   * In editors with a time axis, ``Time Scrub`` and ``Markers`` take keys only
+     over their strip: the frame numbers at the top and the markers at the
+     bottom. They count as ``live``; over the rest of the region the next entry
+     gets the key.
+   * This function and :py:func:`read_hotkeys` bring Blender's keymaps up to
+     date first. ``KeyMap`` and ``KeyMapItem`` objects read before the call are
+     then no longer valid; read them again.
+   * ``live`` is ``False`` for a Keymap of another editor, mode or tool. Its
+     items still matter for a menu that should work there.
+
+.. py:function:: read_hotkeys(pm_uids=None)
+
+   Return hotkeys, their registration and their conflicts.
+
+   All menus are compared in one scan, so one call for every menu is much
+   cheaper than one :py:func:`update_hotkey` call per menu. Nothing is saved.
+
+   .. versionadded:: 2.6
+
+   :param pm_uids: Unique menu UIDs. ``None`` reads every menu that has a key.
+   :type pm_uids: non-string iterable of str, or None
+   :returns: ``hotkeys``, a list with one entry per menu, in the order of
+      ``pm_uids`` or of the menu list, and ``compared_keymaps``, the names of
+      the Keymaps that ``other_keymap_overlaps`` covers.
+   :rtype: dict
+   :raises TypeError: ``pm_uids`` is a string.
+   :raises ValueError: A UID is invalid or listed twice, or a UID is missing or
+      shared by several saved menus.
+   :raises RuntimeError: As for :py:func:`read_key_uses`.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 16 60
+
+      * - Key
+        - Type
+        - Value
+      * - ``pm_uid``, ``name``, ``mode``, ``enabled``
+        - str, bool
+        - The menu.
+      * - ``hotkey``
+        - dict
+        - The 13 saved fields.
+      * - ``registration``
+        - dict
+        - See :ref:`authoring-hotkeys-registration`.
+      * - ``collisions``
+        - list[dict]
+        - Other keymap items that take the same press in the same Keymap, as
+          ``target`` (this menu) and ``opponent``. ``opponent["owner"]`` has
+          the operator as ``idname`` and, for a menu, its ``pie_menu_name``.
+      * - ``other_keymap_overlaps``
+        - list[dict]
+        - Items on the same press in another of the ``compared_keymaps``.
+          ``effect_on_target`` is ``"may_be_shadowed"`` when the other item is
+          asked first, or ``"may_override"`` when this menu is.
+      * - ``diagnostics``
+        - list[dict]
+        - ``hotkey_not_active``: in the Keymap ``keymap_name``, Blender has no
+          active item for this menu, so the key does not open it there. The
+          Keymap does not exist, or the item was switched off, changed or
+          removed in Blender's Preferences or by a script. See
+          :ref:`authoring-hotkeys-blender-items`.
+          ``hotkey_overlap_unknown``: overlaps of the Keymap ``keymap_name``
+          with other Keymaps could not be decided. This is normal outside the
+          3D Viewport.
+
+   .. rubric:: Notes
+
+   * Menus that share a key on purpose, by Hotkey Mode such as Press and Hold,
+     are not collisions.
+   * A disabled menu is not registered and has no conflicts.
+   * Empty lists do not prove that a key is free: only the Keymaps in
+     ``compared_keymaps`` are compared with each other. Those of the other modes
+     and of other editors are not. :py:func:`read_key_uses` answers for every
+     Keymap.
+
+.. py:function:: update_hotkey(pm_uid, changes, *, expected=None, dry_run=False)
+
+   Change a menu's hotkey binding.
+
+   All inputs are checked before the first write. Saved values are confirmed by
+   reading them back; Blender's keymap state is reported separately in
+   ``registration``.
+
+   :param str pm_uid: UID of the menu.
+   :param changes: Field name mapped to its new value. Partial: fields that
+      are not named keep their values.
+   :type changes: Mapping
+   :param expected: The complete ``read_pm()["hotkey"]`` mapping as read
+      before. The update is rejected with ``stale_hotkey`` when a saved value
+      differs. ``None`` skips the check.
+   :type expected: Mapping or None
+   :param bool dry_run: Check the change and return without writing.
+   :returns: The result described below.
+   :rtype: dict
+   :raises TypeError: ``changes`` or ``expected`` is not a mapping; a Boolean
+      field has a value that is not a bool (``1`` is rejected); another field
+      has a value that is not a string; ``dry_run`` is not a bool.
+   :raises ValueError: The UID is missing, invalid or ambiguous; a field name
+      is unknown; an Enum value is not an accepted identifier; ``expected``
+      does not have exactly the 13 fields.
+   :raises RuntimeError: Called outside Blender's main thread, before PME has
+      finished loading, or while PME preferences are unavailable. Also raised
+      after writing has started; see *Notes*.
+
+   .. rubric:: Result
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 22 14 64
+
+      * - Key
+        - Type
+        - Value
+      * - ``status``
+        - str
+        - See *Status* below.
+      * - ``committed``
+        - bool
+        - ``True`` only when ``status`` is ``"committed"``.
+      * - ``dry_run``
+        - bool
+        - The ``dry_run`` argument.
+      * - ``pm_uid``
+        - str
+        - UID of the menu.
+      * - ``before``
+        - dict
+        - The 13 fields read before the call.
+      * - ``after``
+        - dict
+        - The 13 fields read at the end. Equal to ``before`` unless
+          ``status`` is ``"committed"``.
+      * - ``proposed``
+        - dict
+        - The complete binding the call writes, or would write, after
+          normalization.
+      * - ``changed_fields``
+        - list[str]
+        - Fields whose value differs between ``before`` and ``after``.
+      * - ``planned_fields``
+        - list[str]
+        - Fields whose value differs between ``before`` and ``proposed``.
+      * - ``adjustments``
+        - list[dict]
+        - One entry per normalized field: ``field``, ``requested`` and
+          ``proposed``. See *Normalization*.
+      * - ``diagnostics``
+        - list[dict]
+        - One entry per problem or warning: ``code``, plus the details listed
+          under *Diagnostics*.
+      * - ``registration``
+        - dict
+        - Blender's keymap state at the end of the call. See
+          :ref:`authoring-hotkeys-registration`.
+
+   .. rubric:: Status
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 76
+
+      * - ``status``
+        - Meaning
+      * - ``committed``
+        - Every field of ``proposed`` was read back. The keymap was updated;
+          check ``registration`` for its state.
+      * - ``ready``
+        - ``dry_run=True`` and the change is acceptable. Nothing was written.
+          ``proposed`` and ``planned_fields`` describe the change. This
+          function returns ``ready``, not ``validated``.
+      * - ``unchanged``
+        - ``proposed`` equals the saved binding. Nothing was written.
+          Registration is not repaired.
+      * - ``rejected``
+        - Nothing was saved. ``diagnostics`` names the cause.
+
+   The shared meaning of these values is defined on :ref:`authoring-results`.
+   A failure after writing has started raises instead of returning a status.
+
+   .. rubric:: Diagnostics
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 36 64
+
+      * - ``code``
+        - Cause, and extra keys
+      * - ``stale_hotkey``
+        - A value in ``expected`` differs from the saved value. ``fields``
+          lists the names. ``status`` is ``rejected``, also with
+          ``dry_run=True``.
+      * - ``keymap_not_found``
+        - ``km_name`` names a Keymap in which a menu cannot open: the name does
+          not exist, Blender no longer uses it, or it is the Keymap of a modal
+          operator. One entry per name, with ``keymap_name``, ``suggestions``
+          and ``message``. ``suggestions`` holds up to three names: the Keymap
+          of an editor or mode you named, then similar spellings. ``status`` is ``rejected``, also with
+          ``dry_run=True``. See :ref:`authoring-hotkeys-keymaps`.
+      * - ``keymap_names_unavailable``
+        - ``km_name`` was given and Blender's user keymaps cannot be read.
+          ``message`` holds the error. ``status`` is ``rejected``.
+      * - ``menu_hotkey_screen_editing_leftmouse``
+        - The binding puts a Left Mouse event into the Screen Editing keymap,
+          which would block normal clicks. ``keymap_name`` names the keymap.
+          ``status`` is ``rejected``.
+      * - ``hotkey_write_mismatch``
+        - A written field did not read back as written. The saved values
+          were restored and the restoration was confirmed. ``status`` is
+          ``rejected``.
+      * - ``hotkey_not_active``
+        - Warning. Blender has no active item for this menu in the Keymap
+          ``keymap_name``, although PME registered one. See
+          :py:func:`read_hotkeys`. It does not block saving.
+      * - ``current_hotkey_collision``
+        - Warning. The menu's current registration collides with another
+          keymap item. ``severity`` is ``"warning"``; ``collision`` holds
+          ``target`` and ``opponent``. It does not block saving.
+      * - ``current_hotkey_collision_unavailable``
+        - The collision check raised. ``message`` holds the error.
+
+   .. rubric:: Normalization
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 30 70
+
+      * - Input
+        - Effect on ``proposed``
+      * - ``km_name`` given
+        - Split at ``;``, trimmed and joined with ``"; "``. An empty value
+          becomes ``"Window"``. Unknown names are rejected, not dropped.
+      * - ``km_name`` not given
+        - The saved names are kept, including names of keymaps that do not
+          exist yet, such as imported ones.
+      * - ``open_mode`` given as ``CHORDS``
+        - A ``chord`` of ``NONE`` becomes ``A``.
+      * - ``open_mode`` given as another mode
+        - ``chord`` becomes ``NONE``.
+      * - ``open_mode`` not given
+        - ``chord`` is kept as given or saved.
+
+   The Screen Editing check applies to menu types that have a hotkey.
+
+   .. rubric:: Example
+
+   Preview, then apply F6 with Ctrl:
+
+   .. code-block:: python
+
+      before = pme.editing.read_pm(pm_uid)["hotkey"]
+      changes = {"key": "F6", "ctrl": True, "open_mode": "PRESS"}
+      preview = pme.editing.update_hotkey(
+          pm_uid, changes, expected=before, dry_run=True,
+      )
+      if preview["status"] == "ready":
+          result = pme.editing.update_hotkey(pm_uid, changes, expected=before)
+          print(result["after"], result["registration"])
+
+   .. rubric:: Notes
+
+   * Fields are written in the order ``open_mode``, ``chord``, then the
+     others in table order; only fields that differ are set. The keymap is
+     updated once, after every field has been read back.
+   * Freshness is checked with ``expected`` only. A hotkey change does not
+     change ``read_pm()["version"]``.
+   * In a ``ready``, ``unchanged`` or ``rejected`` result, ``registration``
+     and collision warnings describe the saved binding, not ``proposed``.
+     ``update_hotkey(pm_uid, {}, dry_run=True)`` returns the current
+     registration without writing.
+   * The call brings Blender's user keyconfig up to date before it looks for
+     collisions. ``KeyMapItem`` objects a script read from that keyconfig
+     before the call can be invalid after it.
+   * If a write raises or reads back differently, the saved values are
+     restored before the keymap is touched. A confirmed restoration after a
+     readback difference returns ``rejected`` with ``hotkey_write_mismatch``;
+     after a raising write, the exception propagates. If the restoration is
+     not confirmed, the restoring step raises with the note *Hotkey
+     saved-value restoration is unconfirmed; host application has not
+     started* (``RuntimeError("hotkey_saved_value_restore_mismatch")`` when
+     the values differ).
+   * If updating the keymap or refreshing raises, or the final readback
+     differs from ``proposed`` (``RuntimeError("hotkey_final_saved_value_mismatch")``),
+     the exception propagates with notes giving the saved readback, the
+     changed fields and the registration. Saved values may already have
+     changed. Read the hotkey before retrying.
+   * If the mouse-button observer for a new ``key_mod`` cannot be registered,
+     ``key_mod`` is restored and the other written fields keep their new
+     values. This recovery covers ``key_mod`` only; registration can then be
+     ``partial``.
+   * The call does not change the selected menu or the Slot Editor draft,
+     save Preferences to disk, add an Undo step, or invoke the hotkey.
+
+.. _authoring-hotkeys-registration:
+
+Registration
+============
+
+``registration`` describes the keymap items PME has in Blender's add-on
+keyconfig for this menu. It does not prove the final priority among user
+keymaps, input delivery, Poll, or execution.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 18 64
+
+   * - Key
+     - Type
+     - Value
+   * - ``status``
+     - str
+     - See below.
+   * - ``required``
+     - bool
+     - ``True`` when the menu type has a hotkey, the menu is enabled,
+       ``key`` is not ``NONE``, and, for a Vector Menu, ``open_mode`` is not
+       ``CLICK``.
+   * - ``lanes``
+     - list[dict]
+     - One entry per expected keymap item (each keymap in ``km_name`` times
+       each event), plus one per leftover item.
+   * - ``diagnostics``
+     - list[dict]
+     - Observation problems: ``code``, and ``keymap_name`` or ``message``
+       where available.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - ``status``
+     - Meaning
+   * - ``not_required``
+     - No registration is required and no leftover item remains.
+   * - ``registered``
+     - Every expected keymap item exists and matches.
+   * - ``partial``
+     - At least one lane has a ``reason``: a missing, different or leftover
+       item, or an unconfirmed mouse-button observer.
+   * - ``unknown``
+     - Registration could not be fully observed. ``diagnostics`` names the
+       cause.
+
+Lane
+----
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 18 62
+
+   * - Key
+     - Type
+     - Value
+   * - ``keymap_name``
+     - str
+     - Keymap of the item.
+   * - ``event_type``
+     - str
+     - Event type of the item. ``"UNKNOWN"`` for a leftover item that could
+       not be read.
+   * - ``expected``
+     - dict or None
+     - The item PME registers: ``type``, ``value``, ``any``, ``shift``,
+       ``ctrl``, ``alt``, ``oskey``, ``hyper`` (``0`` or ``1``),
+       ``key_modifier``, ``direction``, ``active``, ``repeat``, ``idname``
+       (``"wm.pme_user_pie_menu_call"``), ``pie_menu_name``, ``invoke_mode``
+       (``"HOTKEY"``), ``keymap``, ``source_pm_mode``. ``None`` for a
+       leftover item.
+   * - ``observed``
+     - dict or None
+     - The same keys read from the actual item. ``None`` when the item is
+       missing.
+   * - ``reason``
+     - str or None
+     - ``None`` when ``observed`` equals ``expected``. Otherwise one of the
+       reasons below.
+   * - ``mouse_observer``
+     - dict
+     - Present when ``key_mod`` is a mouse button: ``key``, ``recorded``
+       (PME holds a claim on the observer) and ``present`` (an active
+       observer item exists in the keymap).
+
+A mouse button in ``key_mod`` is handled by the observer, so ``expected``
+then has ``key_modifier`` ``"NONE"``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - ``reason``
+     - Meaning
+   * - ``hotkey_kmi_missing``
+     - The expected item is not registered.
+   * - ``hotkey_handle_missing_from_addon``
+     - PME's record points to an item that is not in the add-on keyconfig.
+   * - ``hotkey_projection_mismatch``
+     - The item differs from ``expected``.
+   * - ``mouse_modifier_observer_unconfirmed``
+     - The mouse-button observer for ``key_mod`` is not claimed or not
+       present.
+   * - ``hotkey_projection_unreadable``
+     - The item could not be read. ``status`` is ``unknown``.
+   * - ``unexpected_hotkey_projection``
+     - PME tracks an extra item, or an item in another space or region
+       under the same keymap name. In the latter case the expected location
+       also reports ``hotkey_kmi_missing``.
+   * - ``untracked_hotkey_projection``
+     - The add-on keyconfig has an item for this menu that PME's record does
+       not track.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Registration ``diagnostics`` code
+     - Cause
+   * - ``hotkey_owner_unavailable``
+     - Registration is required and PME has no record for the menu.
+       ``status`` is ``unknown``.
+   * - ``hotkey_registration_unavailable``
+     - Blender's add-on keyconfig could not be read. ``message`` holds the
+       error. ``status`` is ``unknown`` and ``lanes`` lists only the expected
+       items.
+   * - ``hotkey_projection_unreadable``
+     - An item could not be read. ``message`` holds the error.
+   * - ``mouse_modifier_owner_remaining``
+     - Registration is not required and a mouse-button observer claim
+       remains. ``status`` is ``unknown``.
+
+A disabled menu, a ``key`` of ``NONE``, and a Vector Menu with ``CLICK``
+require no registration. Their status is ``not_required`` only when no item
+or observer claim remains.
+
+.. _authoring-hotkeys-blender-items:
+
+Blender's keymap items in the same script
+=========================================
+
+A script can also change Blender's own keymap items, for example to switch off
+the shortcut that a menu replaces. These calls bring Blender's keymaps up to
+date before and after they change the keymap items of menus:
+
+* :py:func:`update_hotkey`
+* :py:func:`set_enabled`
+* :py:func:`delete_pms`
+* :py:func:`copy_pm_as`
+* :py:func:`update_pm` with a new ``name``
+* :py:func:`pme.import_menus`
+
+``KeyMap`` and ``KeyMapItem`` objects read before such a call are no longer valid
+after it. Look the item up after the call:
+
+.. code-block:: python
+
+   pme.editing.set_enabled([pm_uid], True)
+   keymap = bpy.context.window_manager.keyconfigs.user.keymaps["Window"]
+   item = next(
+       i for i in keymap.keymap_items
+       if i.idname == "wm.call_menu" and i.type == "Q" and not i.ctrl
+   )
+   item.active = False
+
+PME's operators, such as ``bpy.ops.wm.pm_import()``, leave the update to
+Blender's next event. A script that also changes keymap items must call
+``bpy.context.window_manager.keyconfigs.update()`` before and after such an
+operator. Otherwise Blender can store the keys of menus as changed by the user,
+and they no longer open their menus, also after a restart.
+
+:py:func:`read_hotkeys` reports such a menu as ``hotkey_not_active``. Another key
+in the same Keymap does not help. Restore the Keymap in **Preferences > Keymap**,
+which also drops the user's own changes in it, or give the menu another name.

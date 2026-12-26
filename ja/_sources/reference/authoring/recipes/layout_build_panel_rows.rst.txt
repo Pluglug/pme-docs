@@ -1,0 +1,62 @@
+:vocab: developer-facing
+
+.. _authoring-recipe-build-panel-rows:
+
+============================================================
+行のリストからパネルを組み立てる
+============================================================
+
+.. py:currentmodule:: pme.editing
+
+ボタンを2行に並べたFloating Panelを1回の呼び出しで作り、その下に行を追加します。
+
+.. code-block:: python
+
+   panel = pme.create_pm(pme.PmCreationSpec("FPANEL", name="View Tools")).pm_uid
+
+   # A new Floating Panel has one row with an empty button. The first row uses it.
+   built = pme.editing.add_rows(panel, [
+       [{"mode": "PROP", "name": "Snap", "prop": "C.scene.tool_settings.use_snap"}],
+       {"settings": {"size": "LARGE"}, "items": [
+           {"mode": "COMMAND", "name": "Frame", "cmd": "bpy.ops.view3d.view_selected()"},
+           "COLUMN",
+           {"mode": "COMMAND", "name": "All", "cmd": "bpy.ops.view3d.view_all()"},
+       ]},
+   ])
+   assert built["status"] == "committed", built["diagnostics"]
+
+   # The result has the UIDs for later changes.
+   frame_uid, all_uid = built["rows"][1]["slot_uids"]
+   pme.editing.add_rows(
+       panel, [[{"mode": "COMMAND", "name": "Camera", "cmd": "bpy.ops.view3d.view_camera()"}]],
+       after_row_ref=built["rows"][1]["row_ref"],
+   )
+
+Dialogを変換する
+============================================================
+
+Pop-up Dialogの行も同じ形なので、Floating Panelに追加できます。
+Layout Panelの行など、同じ形でコピーできない行には ``unsupported`` の印が付きます。
+
+.. code-block:: python
+
+   rows = pme.editing.read_row_inputs(dialog)["rows"]
+   not_copied = [row["unsupported"]["message"] for row in rows if "unsupported" in row]
+   copy = pme.create_pm(pme.PmCreationSpec("FPANEL", name="Dialog as Panel")).pm_uid
+   pme.editing.add_rows(copy, [row for row in rows if "unsupported" not in row])
+
+確認
+============================================================
+
+* ``pme.editing.read_pm(panel)["rows"]`` は3行を持ち、
+  ``pme.editing.read_row_inputs(panel)["rows"]`` はその行を項目とともに返します。
+* :py:func:`add_rows` の結果は、どれも ``status == "committed"`` です。
+  保存で残らなかった値は ``diagnostics`` に示されます。
+
+使用する関数
+============================================================
+
+* :py:func:`pme.create_pm`
+* :py:func:`add_rows`、:ref:`authoring-layout-row-inputs` を参照
+* :py:func:`read_row_inputs`
+* :py:func:`read_pm`、:ref:`authoring-layout-rows` を参照

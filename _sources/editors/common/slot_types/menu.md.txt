@@ -1,0 +1,10 @@
+References another menu or property created in PME. How it opens or draws depends on the target type and the host editor.
+
+- **Pie Menu / Vector Menu**: opens as a nested submenu.
+- **Popup Dialog / Floating Panel**: opens as a separate popup, or expands inline with **Expand Popup Dialog** / **Expand Panel**.
+- **Regular Menu**: opens as a submenu (or uses **Open on Mouse Over** / **Expand Regular Menu** depending on placement).
+- **Stack Key / Sticky Key / Macro Operator / Modal Operator**: runs the action or interactive tool directly.
+- **Context Router**: displays or runs the menu or property of the matching branch for the current context.
+- **Property / Property Stack**: places the property's widget or switch directly rather than opening a submenu.
+
+Available targets and options vary by host editor.

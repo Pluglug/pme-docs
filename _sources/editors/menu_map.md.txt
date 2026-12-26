@@ -1,0 +1,484 @@
+(menu-map)=
+
+# Menu Map
+
+**Menu Map** lets you find a menu by the key you press and edit it right where you work in Blender. You can also [drag a button or brush straight onto a key](#map-assign) to give it a shortcut.
+
+```{versionadded} 2.4
+Added Menu Map to inspect and reorganize links and references across menus on one map.
+```
+
+```{versionchanged} 2.5
+Added direct launch from {kbd}`F3` and PME Interactive, **Key Palette**, drag-and-drop from **Sources**, **Extend** editing, and the other workflows shown on this page.
+```
+
+```{raw} html
+:file: common/_menu_map_overview.html
+```
+
+```{raw} html
+<script defer src="../_static/menu-map-demos.js"></script>
+```
+
+(map-open)=
+
+## Open Menu Map
+
+- **In your current editor**, press {kbd}`F3`, search for **Menu Map**, and run it. You can also assign it a shortcut.
+- **From a menu or panel**, choose **Open Menu Map** in [PME Interactive](interactive_panels.md) or the [Capture Menu](context_menu.md).
+- **From the PME editor**, click **Menu Map** to see the selected menu and its [links to other menus](#map-links).
+
+## Make your own shading pie for Z
+
+Start in Object Mode in the 3D Viewport. You'll take **Wireframe** and **Solid** from Blender's default shading pie.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1480" height="826"
+         poster="../_static/images/editors/menu-map/open-shading-poster.webp" src="../_static/images/editors/menu-map/open-shading.mp4"
+         aria-label="Open Shading from Z, create a Pie Menu with the plus button in 3D View, then drag Wireframe to the left slot and Solid to the right."></video>
+  <figcaption>The new pie puts two frequently used shading modes on Z. <a href="../_static/images/editors/menu-map/open-shading.mp4">MP4 · 9 s</a></figcaption>
+</figure>
+```
+
+1. Select **Z** in the **Key Palette** at the bottom. Click the three lines at the right end of the orange **Shading** row.
+
+   **To keep your current Z shortcut**, select another key now. Shading stays open on the left.
+
+2. In the selected key's **3D View** box, choose **+ → Pie Menu**. Click the new menu's thumbnail (**Z 3D View** in this example).
+3. From **Shading** on the left, drag **Wireframe** to the empty left slot of the pie and **Solid** to the right.
+
+(map-assign)=
+
+## Drag an item onto a key
+
+Look for [gray marks](#map-symbols) on the **Key Palette** at the bottom. Drop an item on the shortcut you want, check the key and keymap in **Assign Hotkey**, then click **OK**.
+
+::::{tab-set}
+
+:::{tab-item} Lighting
+Set the 3D Viewport to **Material Preview** and turn off **Scene World**. On the left, open **Header → Shading**. Drag **Rotation** under **Lighting** onto **J** and choose **Adjust with Mouse**.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/assign-rotation-poster.webp" src="../_static/images/editors/menu-map/assign-rotation.mp4"
+         aria-label="Drop Rotation on J, choose Adjust with Mouse, then hold J and move the mouse to rotate the light."></video>
+  <figcaption>Hold J and move the mouse. Release J when the reflection is where you want it. <a href="../_static/images/editors/menu-map/assign-rotation.mp4">MP4 · 16 s</a></figcaption>
+</figure>
+```
+:::
+
+:::{tab-item} Brushes
+In Sculpt Mode, expand the [Stack Key on G](#map-brushes). Drag **Clay**, **Clay Strips**, and **Crease Polish** onto the [Shift corners](#map-symbols) of **J**, **K**, and **L**, respectively. Confirm **New Stack Key** after each drop.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/stack-shortcuts-poster.webp" src="../_static/images/editors/menu-map/stack-shortcuts.mp4"
+         aria-label="Drop three brushes from G onto the Shift corners of J, K, and L, then try each brush."></video>
+  <figcaption>All three brushes stay on G. The clip skips the confirmation for each drop. <a href="../_static/images/editors/menu-map/stack-shortcuts.mp4">MP4 · 15 s</a></figcaption>
+</figure>
+```
+:::
+
+:::{tab-item} Actions
+In Object Mode, select **H**. Drag the orange **Hide Objects** entry from the canvas onto **V** and confirm **New Stack Key**. The first slot holds the action and its arguments.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/copy-binding-poster.webp" src="../_static/images/editors/menu-map/copy-binding.mp4"
+         aria-label="Drag Hide Objects from H to V in Object Mode and confirm the new Stack Key."></video>
+  <figcaption>V now hides objects too. Blender’s original H shortcut still works. <a href="../_static/images/editors/menu-map/copy-binding.mp4">MP4 · 5 s</a></figcaption>
+</figure>
+```
+:::
+::::
+
+:::{dropdown} What else can I drop on a key?
+- Drag a **PME menu heading** onto another key to [move the shortcut](#map-overlap) without changing its keymaps. If the menu uses more than one keymap, the shortcut changes in all of them.
+- Actions and on/off settings from **Sources** go into a [Stack Key](stack_key_editor.md). If the shortcut already has a Stack Key, select it in the list to append the item.
+- For numbers you can adjust by dragging, choose **Adjust with Mouse** or **Popup Dialog**. A setting with a list of choices can open in a **Popup Dialog**.
+:::
+
+(map-sources)=
+
+## Add items from Blender
+
+In **Sources** on the left, drag an individual button or grab a heading to add a whole panel.
+
+(map-captured)=
+
+### Right-click to capture one setting
+
+In **Object Properties → Viewport Display**, right-click **Wireframe** and choose **Pie Menu Editor**. Look for **Display Wire** at the top of the [Capture Menu](context_menu.md).
+
+Under **Open Menu Map**, choose your pie. Drag the item from **Captured** on the left to the empty slot on the right. Here the pie opens with {kbd}`V`.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/capture-wire-poster.webp" src="../_static/images/editors/menu-map/capture-wire.mp4"
+         aria-label="Right-click Wireframe, drag Display Wire to the right slot, then open the pie with V to show the wireframe."></video>
+  <figcaption>The item stays in Captured so you can use it again. <a href="../_static/images/editors/menu-map/capture-wire.mp4">MP4 · 17 s</a></figcaption>
+</figure>
+```
+
+You can also drag actions captured with {kbd}`Ctrl+Shift+P` from **Captured** onto slots or keys.
+
+When you capture a button that opens a menu or panel, **Sources** may show its contents first. To add the action that opens it, click the **Captured** heading at the top left and drag the item from there.
+
+(map-shading-panels)=
+
+### Arrange whole panels in a Vector Menu
+
+To place whole panels, enable {ref}`Show Experimental Options <setting-show-unsupported-fpanel-ui>` under **Settings → GPU Layout → General**.
+
+Set the 3D Viewport to **Solid**. In **Header** on the left, click the window icon at the right end of the **Shading** row. Drag the panel headings into a [Vector Menu](vector_menu_editor.md). Put **Lighting** on the right, **Color** on the left, and **Options** at the bottom.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1480" height="894"
+         poster="../_static/images/editors/menu-map/shading-panels-poster.webp" src="../_static/images/editors/menu-map/shading-panels.mp4"
+         aria-label="Drop three Shading panels into a Vector Menu. Open it with V and choose a metallic red MatCap to change the model's appearance."></video>
+  <figcaption>Here the finished menu opens with V. Choose MatCap under Lighting and click the sphere to browse the thumbnails. <a href="../_static/images/editors/menu-map/shading-panels.mp4">MP4 · 10 s</a></figcaption>
+</figure>
+```
+
+(map-floating-panels)=
+
+### Pick settings from floating panels
+
+**Floating Panels** lists Blender panels floating in the same window, including panels you opened from other editors. You can bring settings from several panels into one pie.
+
+1. In **Object Properties**, click the {ref}`grip or Open as Floating Panel button <setting-fpanel-entry-appearance>` on **Transform**, **Visibility**, and **Viewport Display**. Place the panels in the 3D Viewport.
+2. Open Menu Map in the 3D Viewport and bring up your pie. At the top left, choose **+ → Floating Panels → Visibility**. Drag **Selectable** onto the pie.
+3. Open **Viewport Display** the same way and add **In Front** and **Wireframe**.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/floating-panels-poster.webp" src="../_static/images/editors/menu-map/floating-panels.mp4"
+         aria-label="Detach three panels, add three settings from Visibility and Viewport Display, then show the wireframe from the V pie."></video>
+  <figcaption>On the pie, Selectable appears as Disable Selection and Wireframe as Display Wire. <a href="../_static/images/editors/menu-map/floating-panels.mp4">MP4 · 42 s</a></figcaption>
+</figure>
+```
+
+(map-addon-menu)=
+
+### Take an item from an existing pie menu
+
+1. In PME's top toolbar, click the window icon to the right of **Settings** to enable {ref}`Interactive Panels <interactive-panels-enable>`.
+2. Open a built-in Blender pie menu or a pie from an add-on. Click the red **PME Interactive** button.
+3. Under **Open Menu Map**, choose the menu you want to edit. Drag an item from the pie in **Sources** on the left into a slot.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/addon-menu-poster.webp" src="../_static/images/editors/menu-map/addon-menu.mp4"
+         aria-label="Choose the red PME Interactive button in the MACHIN3tools pie and add In Front to Viewport Shading."></video>
+  <figcaption>In Front comes from the Shading and Overlays menu in MACHIN3tools. <a href="../_static/images/editors/menu-map/addon-menu.mp4">MP4 · 11 s</a></figcaption>
+</figure>
+```
+
+:::{dropdown} What you can add with the + button at the top left
+**Add Source** lists the sources available in the current mode, grouped by editor in the same window.
+
+- **Header** includes menus, snapping, overlays, and shading.
+- **Tool Settings / Active Tool** shows options for the selected tool.
+- **Tools / Brushes** lists toolbar tools and brushes for sculpting and painting.
+- **Floating Panels** lists the Blender panels and menus currently floating in the window.
+
+Click a heading at the top of **Sources** to switch sources. Click **×** on a heading to close that source.
+
+- **Open a submenu or panel.** Click the arrow for a submenu or the window icon for a panel.
+- **See the choices.** In a header or menu, click the grid icon to the right of a setting such as **Mode**. In a panel, click the setting itself or the grip to the left of a row of buttons.
+- **Add a setting.** Drag a single value to create a button that selects it. To add the whole setting, drag **Show as Buttons** or **Show as Dropdown**.
+- **Add a whole panel.** Drag the heading of a supported panel.
+
+A **✓** marks an item already used in a menu on the canvas.
+:::
+
+(map-arrange)=
+
+## Edit menus side by side
+
+(map-brushes)=
+
+### Split brushes between G and M
+
+In Sculpt Mode, select **G**, then [Shift-click](#map-multi-select) **M**. Click the diagonal arrows at the top right of each card to expand both menus. Drag **Clay** from M to G.
+
+Choose **+ → Brushes** on the left and add **Clay Strips** to G. To give it a shortcut of its own, drag that slot to the [Shift corner](#map-symbols) of **K** and confirm **New Stack Key**.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/stack-brushes-en-poster.webp" src="../_static/images/editors/menu-map/stack-brushes-en.mp4"
+         aria-label="Move Clay from M to G and add Clay Strips to G and Shift+K. Hold G to pick a brush from the list."></video>
+  <figcaption>Use Shift+K for Clay Strips, then hold G to pick Clay and Crease Polish in turn. <a href="../_static/images/editors/menu-map/stack-brushes-en.mp4">MP4 · 31 s</a></figcaption>
+</figure>
+```
+
+:::{dropdown} Set up the Stack Keys in this example
+- Use **+** in each **Sculpt** box to create a [Stack Key](stack_key_editor.md) on G and another on M. Add Draw, Crease Polish, and Blob to G, then Mask and Clay to M. Add Lasso Mask from **Tools**.
+- On G, choose **Press** and enable {ref}`Show List on Hold <stack-advanced-settings>`. Hold G, point to a brush, then release the key to select it.
+- To advance on each tap, enable **Remember Slot** and set **Advance On** to **Every Press**.
+:::
+
+(map-extend)=
+
+### Move a header button to a pie
+
+Under **Extend** at the top right, select a menu you've added to a header. It appears above the menus you open with hotkeys.
+
+```{figure} /../../shared/_static/images/editors/menu-map/move-camera.webp
+:loading: lazy
+:alt: Drag Camera from Quick Views in the top row to the upper right slot of the V pie below.
+:width: 520px
+:align: center
+
+Move Camera to the V pie and leave Frame All in the header.
+```
+
+:::{dropdown} Pin menus from Extend
+```{figure} /../../shared/_static/images/editors/menu-map/extend.png
+:loading: lazy
+:alt: Playback in the Top Bar and Quick Views in the 3D Viewport header are both pinned in Extend.
+:width: 100%
+
+Playback and Quick Views share the top row. Click the pin on the right to unpin a menu.
+```
+
+- **Extend** lists menus you've added to menus, panels, and headers in the current area, as well as Blender's **Top Bar**.
+- For a Pop-up Dialog in a header, use **+** at the right end of the first row to add items horizontally.
+- If a header and a hotkey open the same menu, edits appear in both places.
+- To add, remove, or reorder extensions, use [PME Interactive and the editor's Extend settings](interactive_panels.md).
+:::
+
+(map-edit)=
+
+### Link one menu to another
+
+Place the V pie and the F6 menu side by side. Start dragging from **an empty slot in the pie** and drop it on **the other menu's name**.
+
+```{figure} /../../shared/_static/images/editors/menu-map/link-menu.webp
+:loading: lazy
+:alt: Drag from the empty right slot of View Controls to the View Axis heading to create a link.
+:width: 100%
+
+You can now open View Axis from the V pie or with F6.
+```
+
+| Drag | Drop on | Result |
+|---|---|---|
+| An item from Sources or an orange binding | An empty slot | Add a copy |
+| An existing item | A new position | Move it, or swap slots within a pie |
+| An empty slot | Another menu's name | Create a link |
+
+Press {kbd}`Esc` or right-click to cancel before dropping. To reverse a completed move, **drag the item back**.
+
+(map-nested)=
+
+### Nest a Vector Menu
+
+In the [shading example](#map-shading-panels), move **Lighting** to the top and place **Overlays** on the right. Right-click **Overlays** and choose **New → Vector Menu**. The original item moves into the new child menu.
+
+Open **Overlays** from **Header** on the left. Drag the **Geometry**, **Guides**, and **Objects** headings into free slots in the child menu.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/nested-overlays-poster.webp" src="../_static/images/editors/menu-map/nested-overlays.mp4"
+         aria-label="Turn Overlays into a child Vector Menu, add three panels, then hold V to change the MatCap and wireframe opacity."></video>
+  <figcaption>Keep V held down as you choose a MatCap in Lighting and adjust wireframe opacity in Overlays. <a href="../_static/images/editors/menu-map/nested-overlays.mp4">MP4 · 49 s</a></figcaption>
+</figure>
+```
+
+(map-key-palette)=
+
+## Read and select keys
+
+(map-multi-select)=
+
+### Shift-click to show several hotkeys
+
+Click **G** in the **Key Palette**. Hold {kbd}`Shift` on your keyboard and click the letter **M**, then the [Shift corner](#map-symbols) of the triangle on **G** (top left here).
+
+```{figure} /../../shared/_static/images/editors/menu-map/select-keys.webp
+:loading: lazy
+:alt: Hold Shift and click the M label and the Shift corner at the top left of the triangle on G. The canvas above shows G, M, and Shift+G.
+:width: 100%
+
+The canvas shows G, M, and Shift+G in that order. Shift-click the same spot again to remove a column.
+```
+
+(map-symbols)=
+
+### Read the triangle
+
+The separate dot at the bottom right means no modifier. A gray mark means that combination has no binding in the current view. Turn on **Keymap** to include Blender’s bindings when looking for a free shortcut.
+
+A **corner** represents one modifier, an **edge** combines the two at its ends, and the **center** combines all three.
+
+```{raw} html
+:file: common/_menu_map_key.html
+```
+
+:::{dropdown} Shift on the Key Palette and Shift on your keyboard
+- Click **Shift on the Key Palette**, then G, to show Shift+G alone. You can also select Ctrl, Alt, and OS.
+- Hold **Shift on your keyboard** to select multiple hotkeys. Clicking a letter uses the modifiers active on the Key Palette. With none active, you get the plain key.
+- Drag across keys to preview their bindings one at a time.
+:::
+
+(map-overlap)=
+
+### Spot an overlap and move a shortcut
+
+Place **J** and **L** side by side on the canvas. Drag the **Views** heading from L into the **Object Mode** box on J. Two pies now share J, and the bottom right dot turns magenta.
+
+Drag **Views** back over **Empty** in the L column and pause. When the list opens, drop it into **Object Mode**. The dot on J turns blue again.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/overlap-poster.webp" src="../_static/images/editors/menu-map/overlap.mp4"
+         aria-label="Move Views onto J, then expand Empty on L and drop Views into Object Mode. The inset shows the dot on J change from blue to magenta and back."></video>
+  <figcaption>The inset shows J with the selection cleared. Which action runs depends on keymap order and context. <a href="../_static/images/editors/menu-map/overlap.mp4">MP4 · 13 s</a></figcaption>
+</figure>
+```
+
+(map-key-list)=
+
+### List all bindings for a key
+
+Hover over a key and click the **button that appears at the bottom right**. The list includes shortcuts with modifiers. Drag the top right corner to enlarge it.
+
+```{raw} html
+<figure class="pme-overview pme-demo pme-demo--keys">
+  <video controls muted loop playsinline preload="none" width="1020" height="826"
+         poster="../_static/images/editors/menu-map/key-list-poster.webp" src="../_static/images/editors/menu-map/key-list.mp4"
+         aria-label="Open the list from the bottom right of Z, drag the top right corner to show eight rows, and click the three lines next to Shading."></video>
+  <figcaption>Clicking the three lines next to Shading opens the pie's contents in Sources. <a href="../_static/images/editors/menu-map/key-list.mp4">MP4 · 7 s</a></figcaption>
+</figure>
+```
+
+Drag a row straight into a slot to add it. **Others** lists bindings from other contexts.
+
+(map-contexts)=
+
+## Check a key in different contexts
+
+### X in the graph and the channel list
+
+In the Graph Editor, select **X**. Under **Contexts** on the right, pin **Graph Editor · Channels**.
+
+```{raw} html
+:file: common/_menu_map_route.html
+```
+
+The vertical line shows the order in which Blender checks keymaps. If a binding passes the input through, Blender tries the next one. Your selection and active tool can affect which command runs, so try the key in that context after editing.
+
+To create a menu just for the channel list, click **+** in **Animation Channels** on the right.
+
+### H for objects and bones
+
+Blender uses different commands to hide objects and bones. To hide bones from your pie, select **H** in Pose Mode and drag the orange **Hide Selected** entry from **Pose** into the pie.
+
+```{figure} /../../shared/_static/images/editors/menu-map/copy-hide.webp
+:loading: lazy
+:alt: Drag Hide Selected from Pose to the empty left slot of Bone Visibility.
+:width: 414px
+:align: center
+
+The new slot hides selected bones. The original keymap binding stays in place.
+```
+
+:::{dropdown} Show other modes and editors side by side
+```{figure} /../../shared/_static/images/editors/menu-map/contexts.png
+:loading: lazy
+:alt: H shows Hide Selected in Pose Mode on the left and Hide Objects in the pinned Object Mode column on the right.
+:width: 100%
+
+H uses `pose.hide` in Pose Mode on the left and `object.hide_view_set` in Object Mode on the right. In Edit Mode on a mesh, it uses `mesh.hide`.
+```
+
+- Under **In This Window**, click an area or region to see its keymap order. To keep the current view and add a column alongside it, hover over the row and click the pin on the right.
+- Under **Other Contexts** or **Other Editors**, click a mode or editor to add it on the right. Click again to remove it.
+- Turn on **Show All** to include places with no binding for this key. Expand **Empty** to choose a keymap for a new binding.
+- Click **Blender +N** to show the remaining bindings to the right of the current and pinned columns. Click **Current Context** to return.
+
+Blue and orange numbers count PME and Blender bindings respectively. For Pie Menus and Vector Menus, small dots show which directions are in use. See [Choosing a keymap](../reference/keymap_guide.md).
+:::
+
+### Move a menu into a folded keymap
+
+If the destination keymap is folded away, drag the menu heading over **Empty** and pause. When the list opens, drop the menu into the box for the keymap you want.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="1280" height="720"
+         poster="../_static/images/editors/menu-map/empty-keymap-poster.webp" src="../_static/images/editors/menu-map/empty-keymap.mp4"
+         aria-label="Hold Visibility over Empty in the J column and drop it into Object Mode when the list opens."></video>
+  <figcaption>Visibility moves from H to J. Blender’s Hide Objects stays on H. <a href="../_static/images/editors/menu-map/empty-keymap.mp4">MP4 · 5 s</a></figcaption>
+</figure>
+```
+
+(map-links)=
+
+## Follow links between menus
+
+Click a menu thumbnail in a hotkey column to see arrows pointing to its child menus. Press {kbd}`Backspace` to return to the previous view.
+
+```{figure} /../../shared/_static/images/editors/menu-map/menu-links.png
+:loading: lazy
+:alt: Arrows lead from View Controls to Visibility on the left and View Axis on the right. View Axis contains Front, Right, and Top.
+:width: 100%
+
+From View Controls in the center, you can open Visibility on the left or [View Axis](#map-edit) on the right.
+```
+
+To find out which menus open this one, right-click its name and choose a menu under **Referenced by**.
+
+:::{dropdown} See multiple parents and conditional branches
+Use **Select Mode** in PME's menu list to select several menus, then open Menu Map. If they share a child menu, arrows from each parent point to it. For a [Context Router](context_router_editor.md), follow each branch to see which menu opens under that condition.
+:::
+
+(map-controls)=
+
+## Quick reference
+
+| Control | Action |
+|---|---|
+| Middle mouse | Drag to pan. You can also left-drag on empty space. |
+| Wheel | Zoom the canvas, or just the contents of the expanded card under the pointer. |
+| {kbd}`Home` / **Fit** | Fit the entire map in view. |
+| **Tips** / **Jumps** | Toggle tooltips or labels that take you to off-screen menus. |
+| **\* Save Preferences** | Save your menus and all other Blender preferences. This button appears only when there are unsaved changes. |
+| {kbd}`Backspace` | Return to the previous view. |
+| {kbd}`Esc` | Close Menu Map. During a drag, cancel only the drag. |
+| Right-click | Open an item's context menu, or close Menu Map on empty space. |
+
+:::{dropdown} Right-click to edit or remove items
+- Right-click a **slot** to edit it with **Edit Slot**. Use **Clear** to free a direction in a pie or **Remove Slot** to delete a list item. An empty slot also lets you create or link a submenu.
+- Right-click a **menu name** and choose **Assign Hotkey** or **Edit Hotkey** beside the mouse icon to set a shortcut. You can also enable or disable the menu, or choose **Remove Menu** to review incoming links before deleting the entire menu.
+- Right-click an **orange binding** and choose **Copy Python Command** to copy the operator and its arguments.
+:::
+
+:::{dropdown} Adjust the layout and keyboard
+- Click the triangles on the sides to open or close the sidebars. Drag their borders to change the width. Click the **Key Palette** tab to open or close it and drag its top edge to resize it.
+- Drag the top edge of a key's binding list to change its height, or a corner to resize it in both directions. Scroll with the wheel, two fingers, or the scrollbar on the right.
+- Drag the bottom right corner of an expanded card to resize it. Middle-drag inside it to pan.
+- Switch the top row between **F1–12** and **F13–24**. Mouse buttons and wheel inputs appear on the right.
+- Toggle **Keymap** at the bottom to show or hide Blender bindings. **User Defined** marks bindings you added, **User Modified** marks ones you changed, and **Add-on** marks ones supplied by add-ons.
+:::
+
+:::{dropdown} Edit, resume, and undo
+- While following menu links, click a slot to edit it or a menu name to open it in the PME editor. If you edit a slot in Preferences, **OK** and **Cancel** both return you to the map.
+- Click the home icon at the top left to **Search Menus**, create a **New Menu**, or **Resume** your previous work.
+- Menu Map closes when you bring another window to the front, unless you enable {ref}`Keep Open When Window Is Inactive <setting-menu-map-keep-open>`. Reopen it from the same area in the same Blender session to return to your previous view.
+- Blender's {kbd}`Ctrl+Z` can't undo a completed move between menus. Drag the item back to its original position.
+:::
+
+The examples use Blender 5.2's default keymap with custom PME menus. The existing pie menu example also uses MACHIN3tools 1.14.1.

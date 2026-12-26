@@ -1,0 +1,325 @@
+(stack-key-editor)=
+
+# Stack Key Editor
+
+**Stack Key** は、一つのホットキーで複数の処理を使い分けるエディターです。押すたびに次へ進む使い方と、前回の処理を再使用しながら素早い連打で候補を切り替える使い方を選べます。1 スロットだけにして、短い Python コードにホットキーを割り当てることもできます。
+
+## 画面と編集の流れ
+
+```{raw} html
+:file: common/_stack_key_editor_overview_map.html
+```
+
+1. {ref}`名前と基本操作 <stack-basic-settings>`
+2. {ref}`Advanced settings <stack-advanced-settings>`
+3. {ref}`Keymap / Hotkey <stack-hotkey-settings>`
+4. {ref}`巡回するスロット <stack-slots>`
+
+
+一覧で編集対象を選び、名前と有効状態を確認して、呼び出し方とスロットを設定します。
+共通の一覧・検索・タグは [エディターの共通要素](editor_common_elements.md)、
+各部は {ref}`名前 <stack-basic-settings>`、{ref}`キー設定 <stack-hotkey-settings>`、
+{ref}`スロット <stack-slots>`、{ref}`詳細設定 <stack-advanced-settings>`を参照してください。
+
+(stack-basic-settings)=
+
+## 名前と基本操作
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 28;--crop-offset:-8.55614973%">
+<img src="../_static/images/editors/overview/stack-key-blender-5-2.png" width="663" height="374" alt="Tool Stack の 名前と基本操作。候補をまとめる設定の名前と有効状態を確認します。">
+</div>
+<figcaption>名前と基本操作。値はこの例の設定です。</figcaption>
+</figure>
+```
+
+名前と有効状態で編集対象を確認します。タグ・名前変更・参照元などの操作は
+{ref}`選択メニューの設定 <overview-selected>` を参照してください。
+この種別にはメニューのプレビューボタンはありません。
+
+(stack-hotkey-settings)=
+
+## Keymap / Hotkey
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 64;--crop-offset:-56.68449198%">
+<img src="../_static/images/editors/overview/stack-key-blender-5-2.png" width="663" height="374" alt="Tool Stack の Keymap / Hotkey。使う場所とキーを指定します。この例は Q キーです。">
+</div>
+<figcaption>Keymap / Hotkey。値はこの例の設定です。</figcaption>
+</figure>
+```
+
+呼び出す場所とキーを設定します。入力欄の操作は {ref}`共通の Hotkey 設定 <hotkey-editor>` を参照してください。
+
+(stack-slots)=
+
+## スロット
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 91;--crop-offset:-74.59893048%">
+<img src="../_static/images/editors/overview/stack-key-blender-5-2.png" width="663" height="374" alt="Tool Stack の 巡回するスロット。上から順に使う候補を並べます。この例は3種類の選択ツールです。">
+</div>
+<figcaption>巡回するスロット。値はこの例の設定です。</figcaption>
+</figure>
+```
+
+通常の巡回では、有効なスロットを上から順に使います。**Every Press** では押すたびに次へ進み、**Quick Repeat** では短時間に続けて押したときだけ進みます。最後まで進むと先頭に戻ります。
+
+- 使えるスロットタイプは **Command** と **Hotkey** の 2 種類です。
+- スロットの追加・削除・並び替え、および個別の有効化・無効化ができます。
+- 各スロットには表示名が付き、スロットを実行したときにカーソルの横に表示されます。
+- Command スロットには説明（Description）を書けます。{ref}`Show List on Hold <stack-advanced-settings>` の一覧を開いたとき、選択中のスロットの説明が横に並びます。不要な場合は、**Show List on Hold** の下にある **Show Descriptions** をオフにします。
+
+:::{dropdown} 説明の表示位置と折り返しの仕様
+- 説明は選択中の行の中央に縦位置を合わせ、一覧のすぐ横に表示されます。表示側は左（{ref}`Slot Display <setting-overlay-stack-key-slot-display>` が **Right of Cursor** のときは右）です。スペースが足りなければ反対側へ移り、狭いエディターでは入る幅に収めます。
+- 改行は `\n` で書きます。幅に収まらない行は末尾が `…` で省略され、エディターの高さに収まらない行は表示されません。
+- Python で書いた説明は一覧を開くたびに評価されるため、軽い処理にしてください。評価に失敗したときは説明を表示せず、エラーをコンソールへ出力します（**Show Error Trace** がオンのときは traceback も出力します）。
+:::
+
+```{versionadded} 2.0.5
+スロットごとにアイコンを設定できるようになりました。スロットを呼び出したときの通知にも、スロット名とアイコンが表示されます。
+```
+
+(stack-shared-variables)=
+
+### 一回目で覚え、次の押下で戻す
+
+**一回押すと床グリッドを隠し、もう一回押すと元へ戻す。** 同じ Stack Key を続けて使う間は、前のスロットで覚えた値を次のスロットから読めます。キーを離すだけでは、次のスロットには進みません。
+
+```{mermaid}
+:name: stack-value-memory
+:alt: 一回目の押下で床グリッドの状態を覚えて隠し、次の押下まで待ち、二回目の押下で元の状態へ戻す。
+
+flowchart LR
+    A["一回目<br/>覚えて隠す"] --> B["次の押下を待つ"]
+    B --> C["二回目<br/>元の状態へ戻す"]
+    classDef remember fill:#e8f1fb,stroke:#4878aa,color:#172b43;
+    classDef restore fill:#e8f5ed,stroke:#45805d,color:#183f28;
+    class A,B remember;
+    class C restore;
+```
+
+**① 最初の Command：元の状態を覚えてから隠す**
+
+```python
+view = C.space_data; start_floor = view.overlay.show_floor; view.overlay.show_floor = False
+```
+
+**② 次の Command：覚えていれば、その状態へ戻す**
+
+```python
+if "start_floor" in globals(): view.overlay.show_floor = start_floor
+```
+
+Keymap は **3D View**、**Remember Slot / Undo Previous Command は OFF** にします。二つのスロットを有効にし、透視投影の 3D ビューで、別の操作を挟まず同じ Stack Key を二回呼び出します。
+
+`view` と `start_floor` は自分で付けた名前です。`start_floor` は `banana` でも構いませんが、覚える側と戻す側で同じ名前を使います。 二番目の `if` は「開始値を覚えている場合だけ戻す」という確認です。途中から二番目だけを実行しても、元の値を知らなければ復元できません。
+
+次の独立した呼び出しや別のメニューへ値を渡す場合は、一時的な共有メモ {ref}`U（User Data）<scripting-user-data>` を使えます。
+
+:::{admonition} 共有範囲と復元の条件
+:class: note
+
+- **共有期間**：同じ巡回を続ける Command は同じ Python 名前空間を使います。新しい巡回では初期化されます。Remember Slot が OFF の場合、別の Stack Key や Blender オペレーターの実行などが巡回のリセット判定に影響します。
+- **個別の呼び出し**：スロット番号を明示した呼び出しと、一スロットだけの Stack Key は、毎回新しい名前空間を使います。
+- **Quick Repeat**：時間内に次へ進む場合は共有が続きます。時間外に現在のスロットを再実行する場合は、新しい名前空間になります。
+- **Remember Slot**：記憶するのはスロット位置のみです。別の Stack Key を実行すると変数はリセットされます。
+- **復元先と名前**：この例では、覚えた 3D ビューが開いたまま残っている必要があります。保存に使う変数名には、PME が提供する `C`、`E`、`menu`、`slot` 以外の名前を付けてください。
+- **復元**：二番目を実行しないまま別の操作へ移ると、元へ戻りません。エラーや巡回のリセットを補う自動復元もありません。押下・解放で戻すなら [Sticky Key](sticky_key_editor.md)、確定・取消で分けるなら [Modal Operator](modal_operator_editor.md) の終了スロットを使います。
+
+:::
+
+(stack-advanced-settings)=
+
+## Advanced settings（詳細設定）
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 143;--crop-offset:-17.37967914%">
+<img src="../_static/images/editors/overview/stack-key-blender-5-2.png" width="663" height="374" alt="Tool Stack の Advanced settings。前回の候補を記憶するか、どのタイミングで次へ進むかを設定します。">
+</div>
+<figcaption>Advanced settings。値はこの例の設定です。</figcaption>
+</figure>
+```
+
+歯車から開きます。Description と Poll は {ref}`共通の詳細設定 <editor-extra-settings>` を参照してください。
+
+:Remember Slot:
+  直前に実行したスロット位置を記憶します。オフのときは、別の Stack Key や Blender オペレーターの実行などで連続操作が途切れると先頭から再開します。クリックなどの入力すべてが「別の操作」になるわけではありません。
+
+  ```{versionchanged} 2.0.5
+  従来の **Remember State** を **Remember Slot** に整理しました。
+  ```
+
+:Advance On:
+  **Remember Slot** がオンのとき、次のスロットへ進むタイミングを選びます。
+
+  - **Every Press**：押すたびに次のスロットへ進みます。
+  - **Quick Repeat**：短時間に続けて押したときだけ次へ進みます。間隔が空いたときは現在のスロットを再実行します。普段は前回のツールをそのまま使い、素早く連打したときだけ切り替えたい構成に向きます。
+
+  ```{versionadded} 2.0.5
+  **Advance On** を追加しました。既存の Stack Key 設定は **Every Press** 相当の動作を保ちます。
+  ```
+
+:Repeat Timeout:
+  **Advance On** が **Quick Repeat** のときに、「連続押し」と認める時間のしきい値（ミリ秒）です。最小値は 1 ms、既定値は 600 ms。
+
+:Show List on Hold:
+  ```{versionadded} 2.4.1
+  長押しで有効なスロットを一覧表示し、直接実行できる **Show List on Hold** と **Show Descriptions** を追加。
+  ```
+
+  Hotkey Mode が **Press** のときに使えます。ホットキーを長押しすると、有効なスロットの一覧がカーソルの横に開きます（表示までの待ち時間は {ref}`Delay <setting-overlay-stack-key-list-delay>`）。現在のスロット（最後に実行したスロット）がカーソルの高さに揃い、小さな輪の印が付きます。
+
+  - **実行**：項目にポインターを合わせてキーを離すか、キーを押したまま左クリックします（左ボタンを離した時点で実行されます）。
+  - **確認だけ**：ポインターを動かさず、スクロールもせずにキーを離すと、何も実行せずに一覧を閉じます。現在の位置を確かめる目的にも使えます。
+  - **取り消し**：一覧の外でキーを離すかクリックする、または {kbd}`Esc`・右クリックで閉じます。ポインターを乗せただけでは実行されません。
+  - **スクロール**：表示行数（{ref}`Rows <setting-overlay-stack-key-list-rows>`）よりスロットが多いときは、マウスホイールやトラックパッドの 2 本指スクロール、または最初・最後の行の外側半分へポインターを置くと送れます。
+
+  短く押したときは、キーを押した瞬間ではなく**離したとき**に通常のスロットを実行します。一覧から選んだスロットも、通常の順送りと同じように履歴へ反映されます（**Remember Slot**・**Quick Repeat**・**Undo Previous Command** を含みます）。
+
+  :::{dropdown} 表示の細部とマウスボタンに割り当てた場合
+  - **表示位置と見た目**：一覧は {ref}`Slot Display <setting-overlay-stack-key-slot-display>` の 3 行表示と同じ側（左、**Right of Cursor** のときは右）に開き、カーソルには重なりません。スロットごとにアクセントの色が付き、カーソルに近い行ほど大きく表示されます。選択したスロットは一覧が閉じた後も一瞬だけ同じ位置・大きさでハイライトされます。上下に続きがある場合は、次の行が薄く覗きます。
+  - **選択範囲とキー入力**：一覧の左右や上下に少し外れた位置でも項目を選べます。クリックした後は、キーを離すまで追加の実行は起きません。キーを押してから離すか一覧を閉じるまでの間は、ほかのキーやマウスボタン（一覧上の左クリックを除く）は無視され、キーを押し続けても繰り返し実行されません。
+  - **マウス右ボタンに割り当てた場合**：右ボタンを離すと選択中のスロットを実行します。キャンセルは {kbd}`Esc` か、一覧の外の左クリックです。
+  - **マウス左ボタンに割り当てた場合**：左ボタンを離すと選択中のスロットを実行するため、一覧内のクリック操作は使えません。
+  :::
+
+  :::{dropdown} 一覧が開かない条件
+  次の場合は一覧を使わず、**Show List on Hold** がオフのときと同じように動作します。
+
+  - 有効なスロットが 2 つ未満のとき
+  - 同じキーに、その場で使える Hold・Tweak・Key Chords のメニューがあるとき
+  - ほかのメニューやスクリプトから Stack Key を呼んだとき
+  - ホットキーをマウスホイールに割り当てたとき
+  :::
+
+:Show Descriptions:
+  **Show List on Hold** がオンの間に表示されます。選択中のスロットの説明を一覧の横に表示します（既定はオン）。オフにすると、この Stack Key の一覧には説明を出さず、Python の説明も評価しません。
+
+:Undo Previous Command:
+  連続して候補を切り替える際、直前の結果を取り消してから次のスロットを実行します。最初の呼び出しやスロット番号を明示した呼び出しでは Undo しません。複数の変更を 1 回の Undo にまとめる設定ではないため、実際に操作して Undo 履歴を確認してください。
+
+---
+
+## スロットの表示
+
+```{versionadded} 2.4.1
+順送り時のカーソル横 3 行表示、`Auto Icon`、`Custom Color` を追加。
+```
+
+通常の巡回では、実行したスロットの名前とアイコンが、前後のスロットと一緒にカーソルの横に表示されます。有効なスロットが一つだけの構成、スロットを明示して呼ぶ経路、Show List on Hold の一覧からスロットを選んだ後（一覧が選んだスロットを表示します）では表示されません。表示位置は Stack Key の設定の {ref}`Slot Display <setting-overlay-stack-key-slot-display>` で選べます。
+
+**Auto Icon** がオンの Command スロットでは、この 3 行と **Show List on Hold** の一覧で、コマンドが切り替えるツールやブラシアセットのアイコンを自動表示します。ツールを切り替える Stack Key なら、スロットごとにアイコンを手動設定する手間を省けます。対象ツールはキーを押したエディターから探し、見つからないときはスロットに設定したアイコンを表示します。**Slot Display** が **Overlay Settings** のときは、常にスロット設定のアイコンのみ表示します。
+
+各スロットのアクセント色は、並び順に応じて自動で割り当てられます。Command スロットの色を個別に選びたいときは、スロットの **≡** メニューから **Custom Color** をオンにします。Vector Menu エディターと同じ色の列がスロット一覧に現れ、選んだ色が 3 行表示と **Show List on Hold** の一覧に反映されます。
+
+---
+
+## コードと入力欄
+
+Stack Key のスロットでは **Command** と **Hotkey** を使えます。入力欄の操作は
+{ref}`共通のスロットエディター <slot-editor>`、コードの書き方と制限は
+[書き方と入力制限](../reference/command_text.md)、
+[コード例](../reference/scripting_workflow.md)にまとめています。
+
+---
+
+(stack-patterns)=
+
+## 活用例と確認する条件
+
+### 2 つのワークスペースを巡回する
+
+`Layout` と `Scripting` というワークスペースが存在する環境の例です。名前を変更している場合は実際の名前に合わせます。
+
+スロット 1:
+
+```python
+C.window.workspace = D.workspaces['Layout']
+```
+
+スロット 2:
+
+```python
+C.window.workspace = D.workspaces['Scripting']
+```
+
+### 1 スロットだけの「ホットキー付き Python コード」
+
+任意の Python コードや `open_menu()` 呼び出しを 1 つのスロットに書き、Stack Key のホットキーに割り当てます。
+
+```python
+open_menu("My Pie Menu")
+```
+
+ブラシ切り替えにも使えますが、Blender のバージョンやペイントモードによってブラシアセットの扱い方が異なります。旧版の `D.brushes` 代入例をそのまま流用せず、現在の環境で使える切り替え方法に合わせて書いてください。
+
+### 修飾キーに応じてスロットを呼び分ける
+
+`event_mods(E)` が返す文字列をスロット名にすると、呼び出し時の修飾キーに応じて処理を選べます。修飾キーなしは `None`、単独なら `Ctrl` や `Shift`、同時押しなら `Ctrl+Shift` と名付けます。複数のキーは Ctrl、Shift、Alt、OSKey の順に `+` でつなぎます。
+
+```python
+open_menu("My Stack Key", event_mods(E))
+```
+
+この例は、ホットキーやボタンなど入力イベント `E` が渡される呼び出しで使えます。対応する修飾キー名のスロットを用意しておいてください。
+
+### コンテキストに応じてスロットを切り替える
+
+```python
+open_menu("My Stack Key", "Command 1") if C.mode == 'OBJECT' else open_menu("My Stack Key", "Command 2")
+```
+
+### 直前の操作を Undo してから別パラメータで再実行
+
+次は Mesh の Edit Mode で、領域選択に使うループを選択済みの場合の例です。選択状態と Undo を含めて確認してください。
+
+Undo Previous Command を有効にすると、直前の結果を巻き戻してから次のスロットを試せます。
+
+スロット 1:
+
+```python
+bpy.ops.mesh.loop_to_region(select_bigger=False)
+```
+
+スロット 2:
+
+```python
+bpy.ops.mesh.loop_to_region(select_bigger=True)
+```
+
+---
+
+```{admonition} 関連ページ
+:class: seealso
+
+- [エディターの共通要素](editor_common_elements.md)
+- [Poll Method の基礎](../reference/poll_method.md)
+- [キーマップの選び方](../reference/keymap_guide.md)
+```
+
+## 参考動画（原作者のチャンネル）
+
+[roaoao の動画一覧](../reference/original_author_videos.md)より。旧版の UI・手順を扱う参考動画です。
+
+:::{dropdown} Stack Keys in Blender
+
+<div class="video-container pme-reference-video">
+  <iframe src="https://www.youtube.com/embed/4wZKiyKE_P4" title="Stack Keys in Blender" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Stack Keys in Blender — YouTube で開く](https://www.youtube.com/watch?v=4wZKiyKE_P4)
+:::
+
+:::{dropdown} Blender Stack Key Tutorial by Jimmy Livefjord
+
+<div class="video-container pme-reference-video">
+  <iframe src="https://www.youtube.com/embed/-rknBwAPypk" title="Blender Stack Key Tutorial by Jimmy Livefjord" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Blender Stack Key Tutorial by Jimmy Livefjord — YouTube で開く](https://www.youtube.com/watch?v=-rknBwAPypk)
+:::

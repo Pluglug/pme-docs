@@ -1,0 +1,118 @@
+(gpulayout)=
+
+# GPULayout Members
+
+```{versionadded} 2.0
+Introduced GPULayout alongside Floating Panel, with supported members expanded across 2.1–2.5.
+```
+
+This page lists the [Blender `UILayout`](https://docs.blender.org/api/current/bpy.types.UILayout.html) members supported in {ref}`Floating Panels <floating-panel-editor>` and {ref}`Vector Menus <vector-menu-editor>`, including those available through `L` in Custom slots.
+
+Arguments and appearance may differ from Blender’s standard UI depending on placement and property type. To see where controls are missing, enable {ref}`Show Unsupported Layout Notices <setting-show-unsupported-layout-notices>`.
+
+(gpulayout-layout)=
+
+## Layout and spacing
+
+| Member | Use |
+|---|---|
+| [`row()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.row) | Arrange items horizontally. |
+| [`column()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.column) | Stack items vertically. |
+| [`column_flow()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.column_flow) | Fill columns from top to bottom. |
+| [`grid_flow()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.grid_flow) | Arrange items in a grid. |
+| [`box()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.box) | Group items in a box with padding. |
+| [`split()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.split) | Divide the available width by a given ratio. |
+| [`separator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.separator) | Insert a gap or a dividing line. |
+| [`menu_pie()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu_pie) | Spread up to eight items around a {ref}`Vector Menu using one directional slot <vector-pie-body>`. |
+
+(gpulayout-properties)=
+
+## Property controls
+
+| Member | Use |
+|---|---|
+| [`prop()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop) | Show a checkbox, number field, color swatch or other control based on the property type. |
+| [`prop_search()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_search) | Search for a value in a collection. |
+| [`prop_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_enum) | Make a button for one enum choice. |
+| [`props_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.props_enum) | Show all enum choices as separate items. |
+| [`prop_menu_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_menu_enum) | Open the enum choices in a menu. |
+| [`prop_tabs_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_tabs_enum) | Switch between enum choices using tabs. |
+| [`prop_with_menu()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_with_menu) | Open a custom menu from a single-choice enum field. |
+| [`prop_with_popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_with_popover) | Open a panel from a single-choice enum field or a color swatch. |
+| [`prop_decorator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_decorator) | Place a keyframe button separately from the value field. |
+
+(gpulayout-operators)=
+
+## Operators and context
+
+| Member | Use |
+|---|---|
+| [`operator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator) | Add a button that runs an operator. Set its arguments on the returned object. |
+| [`operator_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_enum) | Add a button for each fixed choice of an operator’s enum argument. |
+| [`operator_menu_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_menu_enum) | Choose an enum argument from a menu and run the operator. |
+| [`operator_menu_hold()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_menu_hold) | Click to run the operator. In the main body of a Floating Panel, hold to open a menu. |
+| [`context_pointer_set()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.context_pointer_set) | Pass a named data reference to the context for subsequent controls. |
+
+(gpulayout-menus)=
+
+## Menus and panels
+
+| Member | Use |
+|---|---|
+| [`menu()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu) | Add a button that opens a registered menu. |
+| [`menu_contents()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu_contents) | Draw a registered menu’s items directly in the layout. |
+| [`popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.popover) | Add a button that opens a panel in a popover. |
+| [`popover_group()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.popover_group) | Add a popover button for each matching panel. |
+| [`panel()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.panel) | Create a full-width collapsible panel and track its open state by ID. |
+| [`panel_prop()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.panel_prop) | Bind a full-width panel’s open state to a Boolean property. |
+
+(gpulayout-labels)=
+
+## Labels and links
+
+| Member | Use |
+|---|---|
+| [`label()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.label) | Display text or an icon. |
+| [`link()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.link) | Add a button that opens a URL. Supply its label in `text`. |
+
+(gpulayout-templates)=
+
+## Templates
+
+| Member | Use |
+|---|---|
+| [`template_ID()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_ID) | Click the data-block field to open Blender’s controls for selecting or editing a data-block. |
+| [`template_asset_shelf_popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_asset_shelf_popover) | Open an asset shelf to choose a brush or another asset. Requires Blender’s Call Asset Shelf Popover operator. |
+| [`template_icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_icon) | Display an icon at a chosen scale. |
+| [`template_icon_view()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_icon_view) | Preview the current enum value and pick another from a grid of icons. |
+| [`template_list()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_list) | Show a collection as a selectable list (`type='DEFAULT'`). |
+
+(gpulayout-queries)=
+
+## Icon and enum lookups
+
+| Member | Use |
+|---|---|
+| [`icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.icon) | Get the icon ID for a data item. Preview icons of materials, textures, images, worlds and lights are drawn as in Blender. |
+| [`enum_item_name()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_name) | Get the display name of an enum item by identifier. |
+| [`enum_item_description()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_description) | Get an enum item’s description. |
+| [`enum_item_icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_icon) | Get an enum item’s icon ID. |
+
+(gpulayout-settings)=
+
+## Layout settings and state
+
+| Member | Use |
+|---|---|
+| [`enabled`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enabled) | Set to `False` to gray out items and disable interaction. |
+| [`active`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.active) | Set to `False` to dim items while keeping them interactive. |
+| [`alert`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.alert) | Highlight items with the alert color. |
+| [`alignment`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.alignment) | Align items to the left, center or right, or expand them to fill the width. |
+| [`emboss`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.emboss) | Set the style of button borders and backgrounds. |
+| [`scale_x`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.scale_x), [`scale_y`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.scale_y) | Scale the layout horizontally or vertically. |
+| [`ui_units_x`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.ui_units_x), [`ui_units_y`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.ui_units_y) | Set the width or height in Blender UI units. |
+| [`use_property_split`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.use_property_split) | Put property labels and values in separate columns. |
+| [`use_property_decorate`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.use_property_decorate) | Reserve space for keyframe buttons in split property rows. |
+| [`operator_context`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_context) | Set how operators are called. The setting applies across the same root layout. |
+| [`direction`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.direction) | Read the layout direction (read-only). |
+| [`property_split_factor`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.property_split_factor) | Read the label-to-value split ratio when Blender exposes it (read-only). |

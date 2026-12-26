@@ -1,0 +1,79 @@
+(floating-panel-editor)=
+
+# Floating Panel Editor
+
+**Floating Panel** arranges actions and settings in rows and columns to create a panel you can use while working. Gather several settings in one working panel or embed it in a Vector Menu.
+
+```{versionadded} 2.0
+Added Floating Panel drawn with GPULayout. The Beta label was removed in 2.3.
+```
+
+```{versionchanged} 2.5
+Added direct floating from Blender panels and menus, tabbed windows, minimized buttons, and per-panel icons and accent colors.
+```
+
+Adding rows and columns, then placing slots inside them, follows the same approach as [Popup Dialog Editor](popup_dialog_editor.md). Use Popup Dialog layout editing as a starting point for building a working panel.
+
+To keep an existing Blender panel open, click the {ref}`grip or Open as Floating Panel button <setting-fpanel-panel-entry>` at the bottom. Right-click a title bar to {ref}`group open panels into tabs <setting-fpanel-tabs>`.
+
+Floating Panels and [Vector Menus](vector_menu_editor.md) use PME’s own drawing system. See {ref}`gpulayout` for the supported controls. If part of a panel is missing, enable {ref}`Show Unsupported Layout Notices <setting-show-unsupported-layout-notices>` to locate controls PME cannot draw yet.
+
+## Interface and editing workflow
+
+Choose a name and hotkey, then add slots to rows to build the panel. Open it in the intended editor and check that its controls address the intended data.
+
+(floating-basic)=
+
+## Name and basic controls
+
+Shared controls include enabled state, preview, name, and tags. See {ref}`selected menu settings <overview-selected>` for each button.
+
+(floating-advanced)=
+
+## Advanced settings
+
+Choose an icon, enable **Accent Color** and pick a color to recognize the panel across {ref}`tab styles <setting-fpanel-tab-style>`. Enter a shorter title beside the icon or leave the field empty to show the menu name.
+
+```{versionadded} 2.5
+Added per-panel icons, shorter titles, and **Accent Color**.
+```
+
+In addition to Description and Poll, configure how property labels and input fields are displayed.
+
+```{versionadded} 2.1
+Added Property Split support for aligning property names and input fields.
+```
+
+**Property Split** separates labels and values into aligned columns. **Property Decorators** controls animation-related decorations and becomes available when Property Split is on. Also check each item's display options. See {ref}`advanced settings <editor-extra-settings>` for the shared description and availability controls.
+
+(floating-hotkey)=
+
+## Keymap / Hotkey
+
+Use Keymap to choose where the panel is available, and Hotkey for the trigger key and modifiers. See the shared {ref}`Hotkey settings <hotkey-editor>`.
+
+(floating-slots)=
+
+## Rows and slots
+
+Add rows and place actions or properties in them. Combine columns and subrows (for example, to show status above a row of action buttons).
+
+- **Command**: Python code executed when selected.
+- **Property**: a widget displaying and changing an existing RNA property.
+- **Menu**: a reference to another customization.
+- **Hotkey**: finds and invokes an operator from the key assignment at runtime.
+- **Custom**: UI drawn with Python. Because it runs on redraw, place buttons instead of changing data directly while drawing.
+
+Row and column editing shares features with {ref}`Popup Dialog layout <popup-layout>`. See [Code Input and Execution](../reference/command_text.md) for code constraints.
+
+(floating-usage)=
+
+## Embed a settings panel in Vector Menu
+
+Choose a Floating Panel in a Vector Menu slot's Menu tab to expand the panel there. Adjust its width and position at the destination.
+
+```{versionadded} 2.1
+The width and position of a Floating Panel embedded in Vector Menu can be adjusted on the destination slot.
+```
+
+Check panels containing colors or numbers both on their own and expanded inside Vector Menu. Verify that input, cancel, and Undo suit the intended workflow.

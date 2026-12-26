@@ -1,0 +1,950 @@
+(changelog)=
+
+# Change Log
+
+(changelog-2-5-0)=
+## 2.5.0 (2026.12.23)
+
+### Menu Map
+
+- **Drag and drop Blender UI directly onto menus** — The candidate column now renders Blender panels, menus, tools, and brushes as they appear in Blender. Drag individual items, a single value from a dropdown, or whole panels onto your menus and edit slots in a popup right over the map. (PR #3708, #3717, #3723, #3727, #3728, #3772, #3773, #3779, #3780, #3781, #3785, #3793, #3799, #3818, #3901, #3930, #3933, #3936, #3968, #3973)
+- **Hotkey-rooted editing and Key Palette** — Open Menu Map from hotkeys and use the on-screen keyboard (Key Palette) to inspect what Blender and PME assign to each key. Pull commands from other contexts into your menus, or compare and edit multiple hotkeys side by side. Drag a captured command or a brush onto a key to assign it. (PR #3842, #3845, #3879, #3900, #3902, #3906, #3907, #3908, #3926, #3927, #3938, #3961, #3966)
+- **Extend editing, all-menu view, and direct launch** — Edit Extend targets, open all menus on the map at once, launch directly from Capture or PME Interactive, and navigate with resizable side panels. (PR #3724, #3813, #3816, #3924, #3931, #3932, #3934)
+
+### Floating Panel
+
+- **Float Blender panels and menus without creating a menu** — Tear off Blender panels and menus straight into a Floating Panel using the grip without saving a PME menu first. Submenus and collapsible rows inside a Floating Panel can also be detached into their own panels. (PR #3588, #3593, #3601, #3611, #3613, #3616, #3618, #3638, #3641, #3657, #3660, #3722, #3725, #3922)
+- **Window tabs and minimized dock** — Combine open Floating Panels into one tabbed window with drag reordering, docking, and tear-off, top/side-strip/dropdown tab styles, mouse-wheel switching, `Shift` multi-tab display, and grayed-out tabs when Poll fails. Minimized panels tuck into edge buttons you can drag across to toggle multiple panels at once. (PR #3574, #3589, #3590, #3598, #3600, #3602, #3603, #3604, #3605, #3606, #3612, #3614, #3622, #3623, #3626, #3630, #3633, #3634, #3635, #3636, #3642, #3644)
+- **Window keys, appearance, and in-place Capture** — Added per-panel icons and accent colors, window keys (`G` move, `S` scale, `M` minimize, `F` fit, `X` close), compact display, right-click Capture directly from Floating Panels, hold menus on operator buttons, and key-capture buttons. (PR #3585, #3597, #3608, #3609, #3620, #3621, #3627, #3637, #3653, #3664, #3673, #3676, #3677, #3694, #3736, #3745, #3746, #3760)
+
+### GPULayout
+
+- **Closer visual parity with Blender** — Added Blender tool icons (including third-party tools), code-drawn keyframe/bone-color/strip/key-event icons, GPU `Auto Icon` drawing, material previews and brush selection, dynamic operator tooltips, and scrollable GPU popups. (PR #3607, #3628, #3705, #3709, #3713, #3735, #3737, #3739, #3743, #3756, #3759, #3767, #3783, #3795, #3798, #3832, #3834, #3835, #3843, #3844, #3955, #3956)
+- **Broad performance optimization** — Thoroughly reduced redraw and update overhead across Floating Panels, Vector Menus, and Preferences during idle display, playback, viewport navigation, numeric dragging, color pickers, and icon grids. (PR #3631, #3640, #3643, #3645, #3646, #3647, #3649, #3650, #3659, #3661, #3662, #3663, #3665, #3666, #3668, #3670, #3672, #3681, #3683, #3685, #3686, #3687, #3688, #3689, #3691, #3693, #3695, #3696, #3697, #3698, #3702, #3703, #3704, #3707, #3712, #3714, #3715, #3919, #3923, #3928, #3937)
+- **Supported members reference and unsupported-row notices** — Documented supported Blender `UILayout` members in GPULayout. Unsupported layout rows are now hidden by default and can be shown with {guilabel}`Show Unsupported Layout Notices`. (PR #3762, #3765, #3948)
+
+### Add-on Dependencies and Diagnostics
+
+- **Added {guilabel}`Dependencies` tab in Settings** — Automatically tracks external add-ons referenced by your menus (operators, panels, menus, added properties, and imported modules), identifies which add-on provides a missing operator, and jumps straight to Blender's Add-ons settings. (PR #3786, #3787, #3789, #3825, #3836, #3882, #3888, #3912, #3915, #3916, #3917, #3921)
+- **COMMAND argument compatibility warnings** — Warns in the editor when a COMMAND uses arguments not accepted by the running Blender version. (PR #3881)
+
+### Vector Menu, Context Router, Capture, and Editing
+
+- **Refined Vector Menu layout and interaction** — Joined adjacent panels with adjustable background opacity, grouped boxes and panels at spacers, added X/Y expanded offset editing with direction lock, centered icon-only slots, improved single-control directional selection, aligned execution/gesture/tooltip behavior, and fixed flicker and missed key releases on hidden panel rows. (PR #3684, #3740, #3742, #3751, #3755, #3758, #3761, #3820, #3826, #3889, #3890, #3891, #3903, #3905, #3909, #3911, #3940)
+- **Context Router Property targets and stronger Capture** — Added Property targets with direct capture to Context Router. Improved automatic naming from drawn button labels and arguments, and expanded capture to deeply nested and collection-owned properties. (PR #3692, #3701, #3744, #3748, #3797, #3802, #3817, #3819)
+- **Menu creation and editing workflow updates** — Organized {guilabel}`By Hotkey`, {guilabel}`New Menu`, and {guilabel}`By Tag` across capture and destination menus, and categorized the Add Menu popup with per-mode tooltips. {guilabel}`Multi-line Command Editor` is now on by default (Blender 5.2+) and also applies to the Context Console panel; the legacy Quick Capture shortcut remains available alongside PME Hotkey. (PR #3655, #3733, #3768, #3770, #3771, #3775, #3796, #3830, #3935, #3943)
+- **Settings organization and default adjustments** — Reorganized Settings—especially {guilabel}`Settings > GPU Layout`—and refined several defaults. Renamed {guilabel}`PME Tools` to {guilabel}`PME Interactive` (hidden in button right-click menus by default) and {guilabel}`Show Unsupported FPANEL UI` to {guilabel}`Show Experimental Options`. (PR #3777, #3939)
+
+### Compatibility Foundation, Stability, and Documentation
+
+- **Stronger compatibility foundation for Blender 4.5–5.x** — Reduced reliance on Blender's internal details to improve resilience across Blender 4.5 through 5.3. Fixed popup placement on scaled displays, cursor jumps near window edges, Timeline header menus, recovery from unreadable state files, and various property lookup, Undo, and reload issues. (PR #3730, #3732, #3750, #3752, #3754, #3769, #3791, #3794, #3806, #3812, #3814, #3815, #3823, #3824, #3828, #3837, #3841, #3847, #3848, #3849, #3851, #3855, #3859, #3861, #3865, #3867, #3868, #3869, #3873, #3875, #3877, #3878, #3885, #3887, #3892, #3904)
+- **Fixed backup paths on Linux and macOS** — When using settings saved on Windows, automatic backups could create a folder named after an entire Windows path such as `C:\Users\...`. Existing files stay where they are, so copy any you need to the {ref}`new locations <user_resources>`. (PR #3962, #3964)
+- **Updated settings reference and tooltips** — Added visual comparisons to the settings documentation and polished UI tooltips. (PR #3945, #3947)
+
+(changelog-2-4-1)=
+## 2.4.1 (2026.11.29)
+
+### Stack Key
+
+- **Tap to cycle, hold to pick from a list** — Enable `Show List on Hold` in the Stack Key's gear menu to use the same hotkey two ways: tap and release to cycle as usual, or hold and move to a row to run it directly (`Press` mode, off by default). (PR #3497, #3516, #3517)
+- **See the current slot beside the cursor** — Cycling displays three rows centered on the slot you ran. `Auto Icon` and Command slot colors are supported, and the hold list shows slot descriptions. Adjust placement and row count in `Settings > Stack Key`. (PR #3495, #3515, #3516, #3518, #3519, #3520, #3521)
+
+### Modal Operator, Sticky Key and Macro Operator
+
+- **Navigate the view during a Modal Operator** — Orbit, pan, or zoom with the middle mouse button, trackpad, or NDOF device and keep adjusting without interruption. Inputs bound to a slot take priority. (PR #3511)
+- **Aligned numeric adjustment with Blender's transform controls** — Precision adjustment moved from `Ctrl` to `Shift` (1/10 step). `Ctrl` snaps in 10-step increments, `Ctrl + Shift` snaps in single steps, and fast drags and `Lock Mouse` behave more smoothly. (PR #3509, #3523)
+- **See Modal Operator values and controls on one card** — Enable `Settings > Modal Operator > Modern Display (Beta)` to display the active value, slot keys, and confirm/cancel controls together (off by default). (PR #3548)
+- **Show Sticky Key presses and releases on screen** — Enable `Settings > Developer > Sticky Key Display` to show `On Press` and `On Release` slot names as you press and release the key—useful for checking behavior and screen recordings (off by default). (PR #3545)
+- **Choose whether a Macro records an undo step** — Turn off `Add to Undo History` for view- or UI-only macros to keep the undo stack clean (on by default; macros with it off are also excluded from `Adjust Last Operation`). Editing a nested macro now updates its parent. (PR #3487, #3490)
+
+### Vector Menu and Floating Panel
+
+- **Add Blender panels to a Vector Menu** — With `Show Unsupported FPANEL UI` enabled, use `PME Tools` in Interactive Panels to add a panel to the Vector Menu you are editing as a button, popover, or embedded panel. (PR #3469)
+- **Pick and adjust shading from previews** — In embedded Shading panels, pick MatCap, HDRI, and Studio Light presets from sphere previews, and drag the sphere to adjust Solid shading shadow direction just like in Blender. (PR #3547, #3549, #3550, #3552, #3556)
+- **Match Blender's display in embedded panels** — Buttons, headings, and tooltips follow Blender's interface translations, and panels now support preview icons from other add-ons, theme-colored icons, and Blender's multi-column widths. (PR #3461, #3463, #3555, #3560)
+- **Keep dragging sliders past the screen edge** — When Blender's `Continuous Grab` is enabled, you can keep dragging slider values continuously past the screen edge. (PR #3558)
+- **Fixed Vector Menu display and history** — Fixed nested menus for operator choices and selection highlights on direction buttons. Commands with multiple operations can now open `Adjust Last Operation`. (PR #3527, #3537)
+
+### Menu Map and Menu Editing
+
+- **View multiple menus on one Menu Map** — Select two or more menus in `Select Mode` and open the map to inspect their hierarchies side by side. Shared child menus appear once with links from each parent. (PR #3544)
+- **Spot broken links and errors where you edit** — Missing menus, missing operators, and syntax errors in code fields are marked with a red indicator right next to the affected slot, button, or branch. (PR #3488, #3493, #3494, #3512, #3532, #3542)
+- **Inspect command failures in one popup** — With `Show Error Trace` enabled, a single popup shows the menu name, slot name, and cause when a command fails, without opening the system console. (PR #3474)
+
+### Presets and Backups
+
+- **Expanded reference tracking on preset export** — Exports now include references written in Property slots, Poll expressions, description scripts, and Context Router commands. Scripts can also produce diff-friendly JSON for Git, run pre-import checks for a target Blender version, and lock Property Stack IDs. (PR #3538)
+- **Organize automatic backups by Blender environment** — Each environment stores backups in its own folder sorted by date, even when several machines or Blender versions share a destination. Existing backups for the current environment are moved automatically on the next backup. (PR #3496)
+- **Explicit custom icon folders** — Adding a script folder no longer registers its `icons` subfolder automatically. Add the folder containing your PNG files to `Custom Icon Directories` instead (existing folders continue to work). (PR #3467)
+
+(changelog-2-4-0)=
+## 2.4.0 (2026.11.19)
+
+### Menu Map
+
+- **See and reorganize menu connections on a map** — Built for menus with large hierarchies. From the node-tree button next to the editor name, view the selected menu and every menu reachable through its links on one map. Inspect references and paths, jump to targets, and relink or move slots directly on the map. (PR #3319, PR #3346, PR #3350, PR #3351, PR #3366, PR #3370, PR #3375, PR #3376, PR #3387, PR #3389, PR #3390, PR #3391, PR #3403, PR #3405, PR #3406, PR #3411)
+
+### Vector Menu
+
+- **Added Display Scale** — Scale text, icons, lines, spacing, and child menus together in {guilabel}`Settings > Vector Menu`; applies from the next call. (PR #3311)
+- **Button background colors for Command slots** — Command slots in Vector Menus can use the same button background color as Floating Panel buttons via {guilabel}`Button Background Color` in the slot menu, with automatic text-color contrast. (PR #3413, PR #3414, PR #3446)
+- **More directional menus from Custom slots** — Content drawn with `L.menu_pie()` follows Pie Menu directions, a slot with a single `L.prop_enum()` applies that choice when chosen by direction, and `L.operator(..., depress=True)` displays as selected. (PR #3396, PR #3397, PR #3404, PR #3440)
+- **Slot descriptions on hover** — Hovering over an executable slot displays its description. (PR #3307)
+- **Improved unavailable item display** — Child menus that fail Poll and operators that cannot run stay in place and appear grayed out, including deeper child menus. (PR #3304, PR #3434, PR #3442, PR #3445)
+- **Improved gesture recognition** — Fixed small wobbles at the end of a stroke or around corners confirming the wrong direction, and confirmed items opened by continuing in the same direction on release. (PR #3254, PR #3255, PR #3263, PR #3282, PR #3295, PR #3412)
+- **Fixed Command Undo and submenus** — Fixed Undo settings not applying to Command slots in Vector Menus and Context Routers, and Regular Menu submenus expanded inside slots failing to open or pass arguments. (PR #3292, PR #3372)
+- **Renamed Enum presentation option** — Renamed {guilabel}`Hover Menu` to {guilabel}`Slot Buttons`; existing settings are preserved. (PR #3428)
+
+### Floating Panel
+
+- **Scrolling and eight-direction resizing** — Resize panels from any edge or corner. When shortened, the body scrolls so every item stays reachable. (PR #3258)
+- **Edit inside list rows** — Edit numbers, sliders, colors, and choices directly inside embedded list rows. (PR #3407)
+- **Multi-select and dynamic choices** — Added support for multi-select options such as Snap To and dynamic enums such as Transform Orientation. (PR #3301, PR #3305, PR #3310)
+- **Improved numeric dragging and interaction stability** — Fixed cursor jumps at screen edges, integer drag sensitivity, and Lock Mouse behavior in Modal operators. Also fixed interactions stalling when panel height changes or after closing a color picker. (PR #3250, PR #3251, PR #3256, PR #3257, PR #3260, PR #3261, PR #3262, PR #3267, PR #3270, PR #3271, PR #3275, PR #3280, PR #3293)
+- **Fixed display and execution issues** — Fixed Custom slot errors in Floating Panels expanded from a Vector Menu, values not writing back through `panel()`, and disabled operators appearing enabled. (PR #3341, PR #3342, PR #3344, PR #3423, PR #3434)
+
+### Slot Editing / Context Router
+
+- **Multi-line Command and Custom editing** — Enable {guilabel}`Multi-line Command Editor` to edit Command and Custom slots across multiple lines using {kbd}`Shift+Enter` (Blender 5.2+, off by default; enabled automatically when importing menus with line breaks). (PR #3179, PR #3181)
+- **Removed Command and Custom length limit** — Removed the previous ~1,000-character limit so long code can be saved, run, exported, and imported as is. (PR #3177)
+- **Added {guilabel}`No Match` to Context Router** — Choose {guilabel}`Pass Through` (hand off to the next menu on the same key or Blender's default action) or {guilabel}`Run Otherwise` when no branch matches. New Routers default to Pass Through; existing Routers load as Run Otherwise to preserve behavior. (PR #3180)
+- **Open another menu while editing** — {guilabel}`Open in PME` can now switch to another menu while a slot editor is open (closing unsaved changes). (PR #3428)
+
+```{important}
+**File compatibility with earlier versions**
+
+Files exported from menus containing the following cannot be imported in 2.3.1 or earlier. The import reports that a newer version is required.
+
+- Command, Custom, Poll, or Description text longer than the previous limit
+- Context Routers with No Match set to Pass Through
+
+Files without these continue to load in earlier versions. (PR #3180, PR #3428)
+```
+
+### Panel Group
+
+- **Improved registration, placement, and header display** — Panels keep their registration and open/closed state after renaming and with long names, and new Panel Groups start in the 3D View sidebar with a tab set. Fixed Header Panel Groups not appearing and registration failing outside the sidebar. (PR #3287, PR #3294, PR #3296, PR #3303, PR #3309)
+
+### Scripting / API
+
+- **Bundled context functions** — Added helpers for the active tool, mesh selection type, and mesh element under the pointer, along with {guilabel}`Bundled Utilities` and {guilabel}`Managing Scripts` documentation. (PR #3401)
+- **Read input event `E` in Property scripts** — Setter and On Update scripts can read `E` when changing values from a Vector Menu or Floating Panel, enabling modifier-key behavior. (PR #3439)
+- **Added a Python API for editing menus** — Built with Blender MCP workflows in mind, `pme.editing` lets scripts create, edit, duplicate, delete, and export menus. Documented under {guilabel}`Authoring API`. (PR #3332, PR #3334, PR #3337, PR #3340, PR #3345, PR #3349, PR #3353, PR #3355, PR #3357, PR #3359, PR #3361, PR #3363, PR #3365, PR #3369, PR #3374, PR #3378, PR #3380, PR #3382, PR #3384, PR #3386, PR #3421, PR #3429, PR #3431, PR #3432)
+- **Published an Agent Skill for customization** — Published "pme-customize" on [GitHub](https://github.com/Pluglug/pme-customize) so AI agents can create and edit PME menus and shortcuts. Install with `npx skills add Pluglug/pme-customize --skill pme-customize`. (PR #3392, PR #3444, PR #3449)
+- **Added a mode-switching preset to bundled menus** — Added a 105-menu preset that opens a menu matching the active object type and mode with {kbd}`Tab`, and organized bundled menus into folders by author. (PR #3448)
+
+### Other Improvements and Fixes
+
+- **Faster large imports and lighter UI** — Greatly sped up importing files with many menus with progress reporting, and reduced overhead in Preferences and in idle/first-display Vector Menus and Floating Panels. (PR #3175, PR #3249, PR #3259, PR #3266, PR #3288, PR #3290, PR #3399)
+- **Fixed Popup Area, import, and warning issues** — Fixed Popup Area crashes and multi-instance layout issues, duplicate or failing imports with Context Routers, and false warnings from whitespace-padded names or Hidden Panel Groups. (PR #3284, PR #3285, PR #3286, PR #3289, PR #3437)
+
+(changelog-2-3-1)=
+## 2.3.1 (2026.11.05)
+
+### GPULayout
+
+- **Convert between menu types** — Convert between Pie Menus and Vector Menus, and between Popup Dialogs and Floating Panels, carrying over existing items to a new copy. (PR #3138)
+
+  Use {guilabel}`Copy as…` under {guilabel}`Extra Tools`. The original menu is disabled with its settings intact, the copy inherits the hotkey, and any settings that cannot carry over are shown beforehand. Linked child menus are shared rather than duplicated.
+
+```{note}
+Disabling the original menu also stops links to that menu from working. Those links do not automatically switch to the converted copy.
+```
+
+### Creating and Using Menus
+
+- **Create and link submenus from a slot** — Added {guilabel}`Submenu` to the item menus in Pie Menus, Vector Menus, Popup Dialogs, and Floating Panels to move an item into a new child menu or link an existing one via recent menus, tags, or search. (PR #3165, PR #3167)
+- **Keep using Sticky Keys and Stack Keys inside Vector Menus** — Sticky Key items can choose whether to keep the Vector Menu open or close it (open by default). Stack Keys also keep the menu open after running so you can continue immediately. (PR #3138)
+
+### Improvements and Fixes
+
+- **Lighter Vector Menu and Floating Panel drawing** — Reduced overhead when values or display states change, making operations such as dragging across multiple settings smoother. (PR #3131, PR #3132, PR #3133, PR #3135)
+- **Fixed editor, list, and add-on compatibility issues** — Fixed misaligned row controls in Popup Dialog and Floating Panel editors, embedded list scrollbar dragging, and returning to the original tab after disabling {guilabel}`Maximize Preferences` with Addon Tabs. (PR #3166, PR #3168, PR #3170)
+
+(changelog-2-3-0)=
+## 2.3.0 (2026.11.01)
+
+### Vector Menu / Floating Panel
+
+- **Improved performance** — Reduced display and interaction overhead in Vector Menus and Floating Panels, improving responsiveness in heavy scenes and while dragging across multiple settings. (PR #3104, PR #3108, PR #3110, PR #3113, PR #3116, PR #3120, PR #3121, PR #3124)
+- **Easier child Vector Menu creation** — Use {guilabel}`Vector Slot Menu > Expand to Vector Menu` to turn an existing item into a child Vector Menu directly. In Capture, picking an existing menu link jumps straight to its target. (PR #2924)
+- **Improved narrow-area display and conditional panels** — Fixed panels inside Vector Menus vanishing in narrow areas and slots disappearing behind choice popups. Context Router's {guilabel}`Expand Panel` can now display the matched Floating Panel, and hidden-panel errors are fixed. (PR #2957, PR #2984, PR #3106, PR #3115)
+
+### Script Editing / Management
+
+- **Edit scripts from where they are used** — Open referenced scripts directly from the Slot Editor in Blender's Text Editor or your external editor. When errors occur, jump straight to the failing line or copy details for a report. (PR #3059)
+- **Added Scripts list and Text Editor integration** — Search, create, edit, and check {guilabel}`Used by` references in {guilabel}`Settings > Resources`, and switch, save, or copy script call references from the Text Editor sidebar's {guilabel}`PME` tab. (PR #3074, PR #3105)
+
+```{important}
+**Change to script execution**
+
+External scripts executed by PME now receive `__name__ = "__main__"`, matching **Run Script** in Blender's Text Editor. Code inside `if __name__ == "__main__":`, which previously did not run, will now execute (including autorun scripts).
+
+If an existing script uses this guard, verify that its body should run when called from PME and adjust it to avoid running the same code twice. (PR #3059)
+```
+
+### Menu Organization / Sharing
+
+- **Stronger reference tracking and export from Command/Custom slots** — Menus and PME Properties called from Command or Custom slots now support incoming reference checks, jump-to-target, Tree Mode nesting, PM Health checks, and {guilabel}`Include Referenced Menus` export. Opening the export folder now highlights the exported file in your file manager. (PR #2893, PR #2956, PR #2961, PR #2967, PR #2971, PR #2976, PR #2978)
+
+### Panels / Embedded Blender UI
+
+- **Removed Floating Panel Beta label** — Floating Panel is no longer marked Beta. (PR #3125)
+- **Expanded support for lists, search fields, and popovers** — Embedded standard lists support selection, renaming, scrolling, and filtering, alongside search fields and controls that open panels or menus. (PR #2830, PR #3068, PR #3076, PR #3079, PR #3081)
+- **Improved embedded panel folding and fixes** — Open/closed states are remembered per menu (reset on restart). Fixed display issues with columns and subrows, commands failing to run, and color pickers closing on Undo/Redo. (PR #2942, PR #2990, PR #3001, PR #3098, PR #3119, PR #3123)
+
+### Other Improvements / Fixes
+
+- **Changed Side Area size retention** — With {guilabel}`Remember Width` enabled, switching editor types keeps the current size, and reopening restores the last remembered size for that side (replacing per-editor-type sizing). (PR #2904)
+- **Improved shared hotkey selection** — Multiple menus on the same key now select the first available menu in list order, fixing cases where a failing Poll blocked later menus and improving Chord-to-Vector Menu handoff. (PR #2996)
+- **Fixed file-opening, Macro, and Modal issues** — Fixed crashes opening files from Floating Panels, Edit Mode restoration via Vector Menus, Macros failing to register repeated actions, and Modals locking up after a failed launch. (PR #2902, PR #2999, PR #3099, PR #3101)
+
+(changelog-2-2-1)=
+## 2.2.1 (2026.10.21)
+
+### Vector Menu
+
+- **Adjustable notification duration** — Adjust how long execution notifications appear in Gesture Mode (0 seconds hides them; default 0.7 seconds). (PR #2854)
+- **Fixed panel submenus and child menu navigation** — Fixed Submenu display errors inside expanded Floating Panels and being unable to enter child Vector Menus containing hidden panels. (PR #2865, PR #2866)
+
+### Area Operations
+
+- **Improved Side Area and Move Area behavior** — Improved toggling, resizing, and reopening Side Areas after layout splits or manual changes, and fixed Move Area targeting the wrong border or failing to restore the cursor on error. (PR #2842, PR #2857, PR #2858, PR #2859)
+
+### Menu Editing / Other Fixes
+
+- **Improved Auto Tag in Tree Mode** — New menus created in tag-grouped view inherit the selected group's tag, and the selected group persists after renaming tags or rebuilding the tree. (PR #2843)
+- **Fixed editor, Modal, and Capture issues** — Fixed slot editor state leaking when switching targets, Modal saved-key loading and integer property errors, Scene property capture, and errors after saving Property Stack diagnostics. (PR #2801, PR #2847, PR #2855, PR #2862, PR #2863)
+
+(changelog-2-2-0)=
+## 2.2.0 (2026.10.16)
+
+### Vector Menu
+
+- **Added Wait for a Pointer Press** — After pressing the hotkey, start the gesture where you press a mouse button or pen, or bind left, middle, right button, and pen to different menus on the same hotkey (off by default). (PR #2785, PR #2797)
+- **Improved display, navigation, and invocation** — Improved menu name and gesture path visuals, child navigation, and added a maximum slot width option. Fixed invoking Vector Menus from transparent sidebar areas in Node and Image Editors. (PR #2786, PR #2806, PR #2824, PR #2825)
+
+### Resources
+
+- **Support for multiple resource folders** — Register multiple script folders and custom icon folders separately, including paths relative to the Blender executable, while preserving existing settings. Improved Quick Locations access and conflict/missing-folder guidance. (PR #2688, PR #2803, PR #2812, PR #2817)
+
+### GPULayout
+
+- **Improved performance and stability** — Made Vector Menus and Floating Panels lighter, fixed crashes during area operations such as Focus Mode, and kept Floating Panels working after maximizing and restoring an area. (PR #2787, PR #2796, PR #2798, PR #2805, PR #2810, PR #2813, PR #2814, PR #2822)
+
+### Other Improvements and Fixes
+
+- **Improved Macro Adjust Last Operation and bundled menus** — Fixed Adjust Last Operation not updating Macros combining scripts and Blender operators, and updated bundled Edge Crease / Bevel Weight and Numpad Pie menus for current Blender versions. (PR #2724, PR #2802)
+- **Faster imports and general fixes** — Sped up imports with many menus, and fixed editing state preservation, disable/re-enable errors, and Blender 5.3 API changes. (PR #2719, PR #2723, PR #2728, PR #2735, PR #2745, PR #2746, PR #2765, PR #2769, PR #2770, PR #2771, PR #2777, PR #2779, PR #2800, PR #2823)
+
+(changelog-2-1-1)=
+## 2.1.1 (2026.10.07)
+
+### Hotkeys
+
+- **Renamed Click Drag to Tweak** — Renamed PME's drag-to-open mode to `Tweak` to distinguish it from Blender's native `Click Drag` (existing assignments are preserved). (PR #2665)
+- **Open different menus by drag direction** — Tweak supports eight directions so one key can call different menus (existing assignments keep directionless `Any`). (PR #2665)
+- **Aligned drag threshold with Blender settings** — Tweak follows per-device drag thresholds and UI scale. **The distance required for existing assignments may change.** Adjust it under {guilabel}`Settings > Hotkeys`. (PR #2679)
+- **Added key repeat** — Enable repeated input while holding a key per menu via {guilabel}`Browse Keys > Repeat` (off by default). (PR #2653)
+- **Improved hotkey UI and safety** — Added icon mode menus and direction arrows, and renamed {guilabel}`Experimental Modes` to {guilabel}`Native Click / Click Drag`. Blocked left-click bindings on `Screen Editing` that could lock users out of repairing their setup. (PR #2617, PR #2680)
+
+### GPULayout
+
+- **Prevented unintended actions after interaction** — Releasing the hotkey after clicking or dragging in a Vector Menu now consistently closes the menu instead of triggering another item. Removed {guilabel}`Suppress Anchor Release After Select`; **this also applies if you previously turned it off.** (PR #2692)
+- **Improved Property controls, feedback, and stability** — Fixed PME Property links and Bool gestures in Vector Menus, improved Bool notification icons/colors, added property names to color pickers, fixed Blender autosave being delayed while a Floating Panel is open, and fixed embedded menu actions misfiring. (PR #2612, PR #2616, PR #2656, PR #2687, PR #2690, PR #2693, PR #2695)
+
+### Menu Settings / Editing
+
+- **Temporarily disable Context Router branches** — Toggle individual branches on or off without losing their conditions or targets. (PR #2669)
+- **Improved duplication, editing, and error inspection** — Fixed settings lost on duplication, deleted menus lingering in the list, Select Mode highlight feedback, and inspecting missing properties in Pie Menus and Popup Dialogs. (PR #2649, PR #2651, PR #2653, PR #2655, PR #2659)
+
+### Pie Menu / Area Operations / Performance
+
+- **Improved Pie Menu, Popup Area, and Side Area behavior** — Fixed settings restoration after closing native-Click Pie Menus, Auto Close on newly opened Popup Areas, and toggling existing adjacent areas (with faster closing) in Toggle Side Area. (PR #2613, PR #2668, PR #2675, PR #2681)
+- **Lighter startup and display** — Reduced overhead for hotkey startup with large menu sets, GPULayout, notifications, While True HUD, and Preferences. (PR #2648, PR #2650, PR #2652, PR #2662, PR #2664, PR #2670, PR #2676, PR #2677)
+
+### Translations / Diagnostics
+
+- **UI translations in 14 languages** — Added support for Dutch, Polish, Hungarian, Russian, Swedish, Spanish, German, Ukrainian, Japanese, Korean, Traditional and Simplified Chinese, Turkish, and Indonesian (hotkey modifiers, Settings tab names, and user-defined names remain in English). (PR #2007, PR #2615, PR #2640, PR #2654, PR #2663, PR #2667)
+- **Improved privacy in shared logs** — Tightened command recording and file path redaction in shared logs. (PR #2686)
+
+(changelog-2-1-0)=
+## 2.1.0 (2026.10.03)
+
+### Vector Menu
+
+A new menu inspired by Maya's marking menus, designed around Blender workflows and PME's freedom to customize.
+
+- **Added Vector Menu** — Trigger actions with mouse gestures without waiting for the menu to appear, or display the items and pick visually. (PR #741, PR #1083, PR #1673)
+- **Navigate nested levels smoothly** — Move into child Vector Menus and back to their parents without breaking your flow. (PR #1878, PR #1935)
+- **Customize eight directions and two extra slots** — Arrange items just like a Pie Menu, with support for embedded Floating Panels. (PR #1748, PR #1965, PR #2395, PR #2411)
+
+### Property Stack / Context Router
+
+- **Added Property Stack** — Combine multiple settings and conditions into one switch with "all" or "any" matching and custom on/off values. (PR #598, PR #817, PR #1168)
+- **Added Context Router** — The successor to [Context Sensitive Menu](https://gist.github.com/Pluglug/ebdf6ad377922569a34cdeb71ea97ed3) lets you switch menus and actions by mode or selection directly in the UI, embed conditional contents inside Pie Menus, Popup Dialogs, or panels, and define fallback actions. (PR #822, PR #1149, PR #1474, PR #1569, PR #2382)
+- **Condition presets and custom property conditions** — Add common conditions for object type, mode, mesh selection, editor, or snapping from a menu, and include PME Properties or other Property Stacks as conditions. (PR #1008, PR #1148, PR #1168, PR #2350)
+- **On-screen status indicator (While True HUD)** — Property Stack's {guilabel}`While True HUD` displays a message or border in a chosen editor with customizable color, icon, and position. (PR #2312)
+
+### PME Property / Property Stack IDs
+
+- **Separate display names from Python references** — PME Property and Property Stack now use a Property ID for scripts (auto-generated when needed, e.g., `My Toggle` → `my_toggle`). Copy paths or edit and lock IDs in {guilabel}`Preview`; renaming or changing IDs preserves stored values and Undo/Redo history. (PR #667, PR #868, PR #1923, PR #2553, PR #2556, PR #2579)
+
+```{important}
+PME IDs must start with an ASCII letter and contain only ASCII letters, digits, and underscores, up to 63 characters. Spaces, other symbols, Python keywords such as `class`, and the reserved names `keys`, `values`, `items`, and `get` are not allowed.
+
+When migrating a PME Property from 2.0 or earlier, PME automatically locks its existing name as the ID if that name is valid, preserving script references. If the ID changes, update existing scripts to use the path shown in {guilabel}`Preview`.
+```
+
+### Menu Creation / Editing
+
+- **Redesigned Quick Capture** — Replaced the old Ctrl+Shift+backquote menu with a capture flow where you review what was captured and pick a target menu via search, tags, or recent menus (default hotkey: Ctrl+Shift+P). (PR #1813, PR #1870, PR #2064)
+- **Turn action history into a Macro with Re-Capture** — Pick multiple recent actions and bundle them into one Macro in execution order. (PR #1813, PR #1905)
+- **Direct editing, Select Mode, and stronger tags** — Open the menu editor directly from Quick Capture or placed menus, bulk-manage menus in {guilabel}`Select Mode`, and search, rename, reorder, and filter tags with all/any matching. (PR #1585, PR #1621, PR #1623, PR #1637, PR #1645, PR #1655, PR #1856, PR #2021, PR #2388)
+- **Check menu issues with PM Health** — Spot unavailable commands, broken hotkeys, and broken links from the list, and filter to menus with issues. (PR #1064, PR #1807)
+- **Expand Blender menus and editing fixes** — Expand Blender menus inline or place them as dropdowns, expand Regular Menus inside Pie Menus and Popup Dialogs, and fixed row/column copy losses, Pie Menu Nest behavior, and long Macro commands. (PR #1170, PR #1267, PR #1610, PR #2015, PR #2059)
+
+### Icons
+
+- **Auto Icon for tools and assets, plus custom icon refresh** — {guilabel}`Auto Icon` assigns matching icons to tools and brushes automatically, and custom icon refresh works again without restarting Blender. (PR #1424, PR #1745, PR #1834, PR #1842, PR #2344, PR #2373)
+
+### Popup Dialog / Floating Panel / Popup Area
+
+- **Property Split and per-placement sizing** — Align labels and fields with {guilabel}`Property Split`, and tune position and width per slot for Popup Dialogs in Pie Menus and Floating Panels in Vector Menus. (PR #1101, PR #1114, PR #1927)
+- **Floating Panel placement aligned with Blender's UI** — Limited Floating Panels so they do not overlap the Sidebar (N-panel) or Toolbar; position and width adjust automatically when those regions toggle and restore when space returns. Also improved multi-panel performance and fixed Blender 4.5 display issues. (PR #1958, PR #1963, PR #1980, PR #2307, PR #2310, PR #2607)
+- **Fixed Popup Area save/reload crashes** — Fixed crashes when reopening files saved with a Popup Area open; open popups now save and restore as regular Blender windows. (PR #2594)
+
+### Toggle Side Area
+
+- **Improved toggling, switching, and state restoration** — Prevented closing existing adjacent areas by mistake, enabled switching editors without closing first, and added optional state restoration for supported editors such as Outliner, Properties, and Node Editor (reset on restart). Retired legacy {guilabel}`Ignore Area` and separate Sidebar tab memory (old settings still load safely). (PR #1604, PR #1780, PR #1810, PR #1888)
+
+Try {guilabel}`Preserve Side Area State` under {guilabel}`Settings > General > Expert` (off by default, experimental); see its {ref}`supported scope and warnings <setting-preserve-side-area-space-state>`. Because future Blender updates may affect restoration, {guilabel}`Exec on Open` / {guilabel}`Exec on Close` remains the most reliable option.
+
+### GPULayout
+
+Significantly expanded GPULayout support so Blender menus and panels can be used directly inside Floating Panels and Vector Menus.
+
+- **Keyboard navigation and stronger color controls** — Added keyboard popup navigation, drag-to-copy color swatches, Esc cancel with single-step Undo, and support for all Blender color picker styles (`Circle (HSL)`, `Square (HS + V)`, `Square (HV + S)`). (PR #867, PR #902, PR #905, PR #906, PR #914, PR #920, PR #1766)
+- **Expanded Blender panel and menu interaction (Beta)** — Enable the beta options under {guilabel}`Settings > GPU Layout` for multi-value numeric dragging, checkbox sweeping, direct text input, unit displays, embedded panel and submenu interaction, and render-engine switching. Supported items stay visible even when a panel contains unsupported ones. (PR #847, PR #946, PR #959, PR #967, PR #1851, PR #2036, PR #2338, PR #2357, PR #2359, PR #2371)
+
+### Export / Import / Backup / Installation
+
+- **Blender Extensions support** — Install and update PME through {guilabel}`Get Extensions`. When migrating from 2.0.5.x or earlier, export your menus to JSON first ({ref}`migration instructions <install-2-1-migrate>`). Also fixed settings resetting on re-enable in Blender 5.x. (PR #1942, PR #2245, PR #2591)
+- **Stronger export and backup workflows** — Added bulk export from {guilabel}`Select Mode`, quick folder shortcuts, per-environment backup separation, and startup recovery if backup writing fails. Unified export on v2 and removed v1 JSON export (1.18.x / 1.19.x imports remain supported). (PR #864, PR #1646, PR #2315, PR #2372, PR #2413)
+
+### Execution and Editing Foundations
+
+Since 2.0.5, PME's core shared foundation has been rebuilt so new menu modes, Blender actions, and existing customizations work together consistently.
+
+- **Unified identification and editing** — Rebuilt menu/item identification independent of names or order, along with shared editing and failure recovery across add, move, duplicate, and paste flows. (Issue #407, Issue #409, Issue #412, PR #507, PR #948, PR #1268, PR #1380, PR #1813)
+- **Consistent execution context and availability** — Aligned target lookups, script execution state handoff, and Poll/enabled checks across every invocation path. (Issue #408, Issue #411, Issue #442, PR #404, PR #406, PR #413, PR #458, PR #579, PR #588, PR #589, PR #641, PR #1230, PR #1480)
+- **Shared continuous interaction and value editing** — Unified input handling across Macro, Modal, Sticky Key, and Stack Key, as well as execution, confirmation, cancellation, and Undo in Floating Panels and Vector Menus. (Issue #395, Issue #410, PR #1026, PR #1620, PR #1693, PR #1699, PR #1783, PR #2052, PR #2059)
+
+These changes affect existing menus and scripts even if you do not use the new features. If an existing setup behaves differently than before, please {ref}`let us know <get-support>` with steps to reproduce it.
+
+(changelog-2-0-5-5)=
+## 2.0.5.5 (2026.07.23)
+
+- **Fixed Poll conditions for referenced and embedded menus** — Context-sensitive Polls such as `return C.mode == 'SCULPT'` now evaluate against the current Blender context even when a menu is referenced or embedded inside a Dialog or another menu. (Issue #1496, PR #1538)
+
+(changelog-2-0-5-4)=
+## 2.0.5.4 (2026.07.20)
+
+- **Fixed a Blender 5.1+ crash when opening a Pie Menu through `panel()`.** (Issue #1440, PR #1441)
+
+(changelog-2-0-5-3)=
+## 2.0.5.3 (2026.07.19)
+
+- **Avoided Blender 5.1+ crash in expanded Brush Settings** — Worked around the crash tracked by [Blender #161637](https://projects.blender.org/blender/blender/issues/161637) while keeping Brush Direction usable. (Issue #1418, PR #1422)
+- **Temporarily disabled in-session custom icon refresh on 2.0.5.x** — For stability, restart Blender after adding or changing custom icons. (Issue #1423, PR #1428)
+
+(changelog-2-0-5-2)=
+## 2.0.5.2 (2026.05.31)
+
+- **Fixed Poll context lookup** — Poll expressions such as `return C.mode == 'EDIT_MESH'` now read the invoking context reliably. (Issue #555)
+
+(changelog-2-0-5-1)=
+## 2.0.5.1 (2026.05.25)
+
+- **Applied Poll conditions across all invocation paths** — Poll checks now run consistently across hotkeys, HOLD / TWEAK / CHORD, script calls, previews, embedded draws, and Macro / Modal / Sticky / Floating Panel routes. (PR #404, PR #406, PR #413)
+- **Safe cancellation for unavailable operators and notification fix** — Operators that cannot run in the current context cancel safely, and Stack Key notifications no longer linger unnecessarily. (PR #446, PR #449)
+
+(changelog-2-0-5)=
+## 2.0.5 (2026.05.16)
+
+### Menu Management / Editing
+
+- **Added linked-menu navigation and inspection** — Jump directly from a MENU slot to its target menu, see incoming references next to a menu's name, and create a missing linked menu on the spot. (PR #336)
+- **Improved linked-slot editing and broken-reference visibility** — Jump to linked menus while adding slots from the context menu, distinguish `[PANEL]` / `[LINKED]` slots, and spot disabled or missing menu references separately from unset slots. Toggle preview link buttons with {guilabel}`Editor Link Buttons`. (PR #336, PR #340, PR #392)
+- **Improved Preferences list, Tree Mode, and presets** — Added drag-resizable/collapsible list width, Tree Mode group counts, improved Poll presets, and a CUSTOM preset for Blender Quick Favorites. (PR #321, PR #399)
+
+### Popup Dialog / Floating Panel
+
+- **Added collapsible panels** — Place another menu inside a Popup Dialog or Floating Panel as a collapsible panel, with optional header buttons and `Default Closed` (requires Blender 4.2+; cannot be used or imported in 4.1 or earlier). (PR #317, PR #340)
+- **Improved row editing** — Move, copy, or insert slots directly at the start or end of another row without creating an empty placeholder first. (PR #316)
+
+### GPULayout
+
+- **Added Floating Panel tooltips** — COMMAND buttons can display PME descriptions and slot description overrides as GPU tooltips. (PR #312, PR #314)
+- **Improved display and interaction stability** — Improved popup open/close state, Boolean property visuals and behavior, filtering of unsupported icons, and panel cleanup/placement when areas change. (PR #318, PR #323, PR #326, PR #331)
+
+### Stack Key
+
+- **Added Remember Slot and Advance On** — Renamed {guilabel}`Remember State` to {guilabel}`Remember Slot` and added {guilabel}`Advance On`. Choose between {guilabel}`Every Press` (always advance) and {guilabel}`Quick Repeat` (recall the previous tool normally and advance only on rapid repeated presses). Existing Stack Keys keep {guilabel}`Every Press` behavior. (Issue #35, PR #328)
+- **Per-slot icons** — Assign icons to individual Stack Key slots and display them in notifications. (Issue #35, PR #328)
+
+### Export / Import
+
+- **Stable export order and bundled references** — JSON exports now follow the Preferences list order, and partial exports include referenced menus without duplication ({guilabel}`Include Referenced Menus`). Renamed {guilabel}`Selected Menu` to {guilabel}`Current Menu` and improved suggested export filenames. (PR #381, PR #385)
+
+### Safety / Internal Foundation
+
+- **Unified disabled PME menus as runtime stops** — Disabling `PM.enabled` stops the menu across hotkeys, references from other menus, script calls, and registered panels. To disable only the hotkey, clear the Hotkey setting instead. (PR #392)
+- **Hardened Macro safety** — Macros containing missing operators are caught before Blender runs them to prevent crashes, with warning icons on affected Macro Editor rows. Added `bpy.ops.pme.invoke_macro(...)` for cleaner external calls. (PR #355, PR #357, PR #358, PR #359, PR #360, PR #361, PR #362, PR #363, PR #364, PR #371)
+- **Added script notification helper and Blender 5.1 fixes** — Added `notify()` for transient script notifications, and fixed Blender 5.1 add-on preference search and logger initialization crashes. (PR #303, PR #349, PR #350, PR #351, PR #380)
+
+(changelog-2-0-4)=
+## 2.0.4 (2026.05.02)
+
+- **Floating Panel button background colors** — Assign per-button background colors to COMMAND buttons from the Slot menu or with `Shift+OSKey+LMB`. (PR #273)
+- **Improved custom-property editing and Undo/Redo** — Added support for Rig UI style `["PropName"]` and dotted custom properties in Floating Panels, and fixed display corruption or crashes on Undo/Redo. (PR #260)
+- **Added `Square (SV + H)` color picker** — Floating Panel color pickers now match Blender's `Square (SV + H)` picker preference. (PR #285)
+- **Recent Menus for right-click add and wider search** — Add Blender UI controls directly to recently invoked menus ({guilabel}`Settings > General > Recent Menu Targets`), and search menus by Extend Target. (PR #268, PR #274)
+- **Fixed embedded panels and Modal issues** — Improved `panel()` initial open/closed state and header appearance, external add-on Modal updates, and cursor behavior with {guilabel}`Lock Mouse`. (PR #264, PR #266, PR #287, PR #292)
+
+(changelog-2-0-3)=
+## 2.0.3 (2026.04.20)
+
+- **Made `import pme` opt-in** — The `import pme` alias is now off by default. If existing scripts or add-ons rely on it, enable {guilabel}`Enable import pme Alias` under {guilabel}`Settings > Developer` and restart Blender.
+- **Better automatic naming on capture** — Operations that previously captured with generic names like `Add Node` (such as adding nodes, modifiers, or switching tools) now receive specific item names automatically. (PR #199)
+- **Improved GPULayout color picker and sliders** — Matched swatch brightness and circular HSV behavior more closely to Blender, added RGB/HSV tabs, Hex input, and macOS Command-key text shortcuts, and aligned numeric sliders with effective ranges on Shape Keys, Modifiers, and more. (PR #211, PR #245, PR #246, PR #248)
+- **More responsive floating panels and menu edits** — Panels and subpanels now stay in sync with selection and external property changes, and menu edits appear more reliably without reopening. (PR #213, PR #235, PR #238)
+- **Added boot options and lighter startup** — Introduced external pre-startup configuration (`boot_config.json`) and lighter normal startup, along with developer startup logs, a keymap diagnostics helper, and a dedicated [bug report page](get_support). See [Boot Options](../reference/boot_options.md) and [Developer Options](../reference/developer_options.md). (PR #201, PR #204, PR #253)
+- **Stabilized side areas on Blender 5.1** — Fixed an issue that made side areas unstable on Blender 5.1. (PR #227)
+
+---
+
+(changelog-2-0-2-3)=
+## 2.0.2.3 (2026.03.28)
+
+- **Fixed Blender 5.1 / macOS enable crash** — Reworked how notification and update state is stored to resolve an enable-time crash in affected environments. Read and skipped notification states reset once after this update. (PR #190)
+- **Improved compatibility with older menus** — Fixed missing operators breaking pie layouts in Blender 5.1+ and tightened stability for Legacy JSON v1 imports. (PR #198)
+
+---
+
+(changelog-2-0-2-2)=
+## 2.0.2.2 (2026.03.15)
+
+- **Fixed command-entry hangs** — Reworked input parsing to resolve hangs triggered by certain command strings in the editor. (PR #178)
+
+---
+
+(changelog-2-0-2-1)=
+## 2.0.2.1 (2026.03.15)
+
+- **Hardened hotkey recovery and property capture** — Improved reliability of startup hotkey recovery and the right-click property capture introduced in 2.0.2. (PR #174)
+
+---
+
+(changelog-2-0-2)=
+## 2.0.2 (2026.03.14)
+
+- **Major right-click property capture upgrade** — Many buttons that previously showed "Can't Add This Widget"—including theme colors, add-on preferences, deeply nested properties, and custom properties (`["prop"]`)—can now be captured. PME2 prioritizes context-relative paths over fixed data paths so captured commands naturally follow the active object or current brush. (PR #155)
+- **Added Side Area open/close commands** — Added `open_cmd` and `close_cmd` to `pme.sidearea_toggle` to run setup or cleanup alongside toggling. (PR #164)
+- **Added update notifications and Tree Mode search reveal** — Check for or skip new releases from the Settings tab, and automatically expand groups and scroll to matching menus when searching in Tree Mode. (PR #159, PR #166)
+- **Startup hotkey recovery, GPU panel fixes, and Blender 5.1 support** — Automatically retry hotkeys that fail to register on enable, stabilized embedded UV Maps / Shape Keys panels in GPU floating panels, and verified Blender 5.1 compatibility. (PR #152, PR #167)
+
+---
+
+(changelog-2-0-1)=
+## 2.0.1 (2026.03.04)
+
+- **Browsable hotkey key menus** — Assign special keys like `F13`–`F24` and modifier combinations from a hierarchical menu instead of typing them manually. (PR #147)
+- **Per-slot COMMAND Undo option** — Enable Undo independently on individual COMMAND slots via `Settings > General > Show Command Undo`. (PR #149)
+- **Stronger startup hotkey recovery** — Improved retry reliability and reporting when hotkeys cannot be registered on startup. (PR #148)
+
+---
+
+(changelog-2-0-0)=
+## 2.0.0 (2026.02.20)
+
+- **PME2 stable release** — PME2 is now available as a stable release for Blender 5.0+. This release is not about keeping an aging codebase on life support—it is a ground-up rebuild so PME can keep evolving as a platform for a wide range of creative work.
+- **PME1 data compatibility** — Despite major internal changes, PME2 imports PME 1.18.x JSON and backup files and migrates data directly from `userpref.blend`. Each migration path was validated against Blender's data structures, with automatic retry on the next startup if a migration fails. (PR #94, PR #98, PR #134, PR #143)
+- **JSON Schema v2** — Rebuilt the export format from the ground up. Moving away from PME1's positional arrays that required reading the source code, every field now has a name, type, and description in a [public JSON Schema](https://pie-menu-editor.github.io/pme-docs/schema/pme2-2.0.json). Menus and slots can express not just *what they do*, but *how they look* and *when they are available*. This schema is built to handle whatever you throw at it for the next decade. (PR #94, PR #98, PR #114, PR #134)
+- **GPU Layout System** — Built a custom GPU rendering engine aimed at Blender `UILayout` compatibility. The same draw code runs on both Blender's standard UILayout and GPU panels, blending naturally into Blender's theme. (PR #101, PR #130, PR #132, PR #135)
+- **Floating Panel** — A persistent custom panel powered by the GPU Layout System. Panels stay in your area, match Blender's theme, and let you keep your own controls wherever you want, preserving position, size, and opacity across the session. (PR #101, PR #132, PR #135)
+- **UID-based references** — Every menu now has a stable unique ID, so renaming freely never breaks references. Dependency tracking, broken-link detection, upgrade resilience, Git-friendly JSON, and safe preset updates all build on this foundation. (PR #98, PR #134)
+- **Extend Panel redesign** — Rebuilt how custom menus inject into Blender's built-in panels and menus. Decoupling target, position, and order from the menu name lets you stack multiple menus on the same panel, toggle them with Poll conditions, reorder freely, and share without name collisions. (PR #98)
+- **Descriptions and tooltips** — Custom macros, complex commands—forgetting what you built was a rite of passage in PME1. PME2 lets you attach plain-text or dynamic Python descriptions to menus and slots, and tooltips automatically show referenced menu names even when left blank. (PR #101, PR #114)
+- **User Resources** — Separated scripts, icons, backups, and exports from both the add-on and Blender's config folder into `~/Documents/Pie Menu Editor/` (configurable in Settings → Resources), keeping your files safe across updates and easy to sync with Syncthing or Git. (PR #138)
+- **Public API** — Added a new public `pme` API (Experimental) for external scripts and add-ons. Type `import pme` in Blender's console to search, invoke menus, and execute code through a stable interface. (PR #72, PR #99)
+- **Settings UI and everyday stability** — Reorganized Settings into icon-based tabs and fixed everyday Side Area issues including width memory, N-Panel tab restoration, and crashes. (PR #126, PR #129, PR #138)
+- **Foundation built for the long haul** — Rebuilt PME1's fixed-order internals and legacy layers from the ground up so PME2 can confidently absorb future Blender changes and major new features. (PR #71, PR #75, PR #94, PR #143)
+
+---
+
+(changelog-1-19-2)=
+## 1.19.2 (2026.01.11)
+
+- **Final stable PME-F v1.x release** — This build was intended as the last stable release of the v1.x line before development focus moved to PME2.
+- **Side area width clamp fix** — Toggling side areas no longer corrupts layouts when widths become extreme or edge-case values slip through.
+- **Better main/side View3D detection** — PME now prefers the current area when resolving the main View3D, and closing from the side context works more reliably when both areas use the expected keymap setup.
+
+---
+
+(changelog-1-19-1)=
+## 1.19.1 (2025.11.24)
+
+- **CHORDS stability fixes** — Improved reliability under rapid repeated input, fixed a freeze caused by overlapping modal timers, added a PRESS fallback on chord timeout, and fixed chord hints in the header. (PR #54)
+- **Side area and screen-layout fixes** — Vertical side areas now close more consistently, use Blender 4.3+ `area_join()` correctly, and preserve dimensions more reliably during toggles. (PR #54)
+- **Blender 5.x compatibility follow-ups** — Preference restore paths that could drift on Blender 5.x were disabled, property serialization was updated, custom icons are more stable, and risky toolbar layout hacks are disabled on Blender 5.0+. (PR #54)
+
+---
+
+(changelog-1-19-0)=
+## 1.19.0 (2025.10.25)
+
+- **Blender 5.0 compatibility refresh** — PME-F updated several core property and preference paths for Blender 5.0, removed older compatibility layers, and fixed related API regressions. (PR #48, PR #49, PR #50, PR #52)
+- **New click-style hotkey modes** — Added experimental `Click` and `Click Drag` activation modes, including click-drag direction options. (PR #50)
+- **Import, tags, and JSON improvements** — Import became more stable, export gained a compatibility-oriented JSON mode, and tag filters now stay in sync more reliably when menus are renamed or duplicated. (PR #50, PR #53)
+- **Side area and area-type improvements** — Added `TOP` / `BOTTOM` side area support and improved dynamic area-type detection for side-area workflows. (PR #50)
+
+---
+
+(changelog-1-18-9)=
+## 1.18.9 (2025.07.21)
+
+- **Blender 4.5 compatibility** — PME-F was updated for Blender 4.5 while keeping support for Blender 3.2 and newer. (PR #39)
+- **Side area toggle fixes** — Side area toggle now works correctly with Blender 4.5's drawing system and high-DPI displays. (PR #39)
+- **Popup, toolbar, and panel fixes** — Popup area size control was restored, panel attribute errors were fixed, and unnecessary toolbar memory access was removed. (PR #39)
+- **Missing icon error cleanup** — Missing icons no longer spam `TypeError` messages. (PR #37)
+
+---
+
+(changelog-1-18-8)=
+## 1.18.8 (2025.01.05)
+
+- **Safer context overrides** — Major override flows were migrated from legacy context dictionaries to `temp_override`, with stronger validation via `ContextOverride`. (PR #22, PR #27)
+- **Better error visibility** — PME now exposes PMI-related errors more clearly and adds `Settings > General > Show Error Trace` for console traceback output. (PR #27)
+- **UI and menu stability improvements** — Legacy icons were refreshed, unstable `c_last_btn` access was removed, `bpy.context.area is None` cases were handled more safely, and side area detection was improved. (PR #27)
+- **Compatibility cleanup** — Minimum supported Blender version is now 3.2, deprecated `blf.size(..., dpi=72)` usage was removed, and examples/docs were updated around `bpy.ops.pme.exec_override()`. (PR #27)
+- **New documentation site** — PME documentation moved to the new docs site. (PR #27)
+
+---
+
+(changelog-1-18-7)=
+## 1.18.7 (2023.04.11)
+- Blender 3.6.0 Alpha Support
+- Bug Fixes
+
+(changelog-1-18-6)=
+## 1.18.6 (2022.08.13)
+- Fixed Click Drag and Hold hotkey modes in Blender 3.2.0+
+
+(changelog-1-18-5)=
+## 1.18.5 (2022.05.02)
+- Header Tools
+
+(changelog-1-18-4)=
+## 1.18.4 (2021.11.11)
+- Toggle side-area operator fix for recent Blender builds.
+
+(changelog-1-18-3)=
+## 1.18.3 (2021.06.28)
+- Support Blender 3 Alpha
+
+(changelog-1-18-2)=
+## 1.18.2 (2021.04.24)
+- Bug Fix for Panel Groups in Blender 2.93
+
+(changelog-1-18-1)=
+## 1.18.1 (2021.03.12)
+- Blender 2.93 Alpha Support
+
+(changelog-1-18-0)=
+## 1.18.0 (2020.10.30)
+- Key Chords
+- Bug Fixes
+
+(changelog-1-17-5)=
+## 1.17.5 (2020.09.23)
+- Blender 2.91 Support
+- Customizable number of menu list rows
+- New global variable for scripts to store user data:
+
+    ```python
+    U.foo = "value"
+    U.update(foo="value1", bar="value2")
+    U.foo
+    U.get("foo", "default_value")
+    ```
+
+- Bug Fixes
+
+(changelog-1-17-3)=
+## 1.17.3 (2020.07.20)
+- Option to use check-boxes instead of toggle-buttons.
+- Bug Fixes
+
+(changelog-1-17-2)=
+## 1.17.2 (2020.05.12)
+- PME Preferences in 3D View area
+- Pie extra slot gap size
+- Bug Fixes
+
+(changelog-1-17-1)=
+## 1.17.1 (2020.04.27)
+- New backup folder: `scripts/addons/pie_menu_editor_data/backups`
+- Support keymaps with commas
+- Bug Fixes
+
+(changelog-1-17-0)=
+## 1.17.0 (2020.03.27)
+- 10 Pie Slots
+- Sub-panels
+- Wider Popups
+
+(changelog-1-16-4)=
+## 1.16.4 (2019.10.13)
+- Blender 2.81 Support
+- Bug Fixes
+
+(changelog-1-16-2)=
+## 1.16.2 (2019.09.21)
+- Blender 2.81 Support
+- Auto-backups (pie_menu_editor/data/backup folder)
+- Bug Fixes
+
+(changelog-1-16-0)=
+## 1.16.0 (2019.08.09)
+- Remember StackKey State
+- Bug Fixes
+
+(changelog-1-15-23)=
+## 1.15.23 (2019.06.26)
+- Bug Fixes
+
+(changelog-1-15-22)=
+## 1.15.22 (2019.06.09)
+- Bug Fixes
+
+(changelog-1-15-21)=
+## 1.15.21 (2019.06.04)
+- Toggle-able menu slots
+- Add existing menus to pies, menus, or popups
+- Bug Fixes
+
+(changelog-1-15-20)=
+## 1.15.20 (2019.04.11)
+- Bug Fixes
+
+(changelog-1-15-19)=
+## 1.15.19 (2019.03.25)
+Bug Fixes
+- Bug Fixes
+
+(changelog-1-15-18-fix-1)=
+## 1.15.18 fix 1 (2019.03.24)
+
+(changelog-1-15-18)=
+## 1.15.18 (2019.03.21)
+- Bug Fixes
+
+(changelog-1-15-17)=
+## 1.15.17 (2019.03.12)
+- Blender 2.8 Beta Support
+- Bug Fixes
+
+(changelog-1-15-16-fix-1)=
+## 1.15.16 fix 1 (2019.03.07)
+
+(changelog-1-15-16)=
+## 1.15.16 (2019.02.14)
+- Bug Fixes
+
+(changelog-1-15-15)=
+## 1.15.15 (2019.02.13)
+- Bug Fixes
+
+(changelog-1-15-14)=
+## 1.15.14 (2019.01.21)
+- Bug Fixes
+
+(changelog-1-15-13-fix-1)=
+## 1.15.13 fix 1 (2019.01.15)
+- Fix for multi-column Regular Menus
+
+- Multi-column fix
+
+(changelog-1-15-13)=
+## 1.15.13 (2019.01.14)
+- Blender 2.8 Beta Support
+
+(changelog-1-15-12-fix-2)=
+## 1.15.12 fix 2 (2019.01.11)
+- Fixes for Blender 2.8 Beta
+- New Python API changes.
+
+(changelog-1-15-12)=
+## 1.15.12 (2019.01.07)
+- Blender 2.8 Beta Support
+
+(changelog-1-15-11-fix-7)=
+## 1.15.11 fix 7 (2019.01.05)
+- Fixes for Blender 2.8 Beta
+
+(changelog-1-15-11-fix-4)=
+## 1.15.11 fix 4 (2018.12.28)
+
+(changelog-1-15-11-fix-3)=
+## 1.15.11 fix 3 (2018.12.28)
+- Fixes for PME 1.15.11
+
+(changelog-1-15-11)=
+## 1.15.11 (2018.12.23)
+- Blender 2.8 Beta Support
+- Bug Fixes
+
+(changelog-1-15-10-fix-1)=
+## 1.15.10 fix 1 (2018.12.15)
+- Some Fixes for Blender 2.8 builds
+
+(changelog-1-15-10)=
+## 1.15.10 (2018.12.10)
+- Bug Fixes
+
+(changelog-1-15-9)=
+## 1.15.9 (2018.12.10)
+- Bug Fixes
+
+(changelog-1-15-8-fix-3-2018-12-06)=
+## 1.15.8 fix 3 (2018.12.06)
+
+(changelog-1-15-8-fix-3-2018-12-04)=
+## 1.15.8 fix 3 (2018.12.04)
+- Some Fixes for Blender 2.8 builds
+
+(changelog-1-15-8)=
+## 1.15.8 (2018.12.03)
+- Blender 2.8 Beta Support
+- Bug Fixes
+
+(changelog-1-15-7-fix-3)=
+## 1.15.7 fix 3 (2018.11.20)
+- Fix for the latest Blender 2.8 builds
+
+(changelog-1-15-7)=
+## 1.15.7 (2018.11.08)
+- Latest Blender 2.8 Builds Support
+
+(changelog-1-15-6)=
+## 1.15.6 (2018.10.10)
+- Latest Blender 2.8 Builds Support
+- Bug Fixes
+
+(changelog-1-15-5)=
+## 1.15.5 (2018.09.13)
+- Blender 2.8 Alpha Support
+- Bug Fixes
+
+(changelog-1-15-4)=
+## 1.15.4 (2018.08.27)
+- Blender 2.8 Alpha Support
+- Python 3.7 Support
+
+(changelog-1-15-3)=
+## 1.15.3 (2018.06.25)
+- Show/Hide/Toggle Side Area
+- Show/Hide/Toggle Sidebar
+- Bug Fixes
+
+(changelog-1-15-2)=
+## 1.15.2 (2018.05.16)
+- {ref}`Store Property Values in .blend Files <property-advanced>`
+- {ref}`On Property Init Function <property-callbacks>`
+- Bug Fixes
+
+(changelog-1-15-1)=
+## 1.15.1 (2018.05.09)
+- [Context Sensitive Buttons](https://blenderartists.org/t/addon-pie-menu-editor-1-15-0/662456/1261?u=roaoao)
+- Bug Fixes
+
+(changelog-1-15-0)=
+## 1.15.0 (2018.05.08)
+- [Property Editor](../editors/property_editor.md)
+- {ref}`Extending Panels <pme-menu-panel-extension>`
+- [Tag/Untag Group of Menus](https://i.imgur.com/Hwrs49a.mp4)
+- [Save/Restore Tree View State](https://i.imgur.com/jKvxCLg.mp4)
+- [Select Menu by Name or Hotkey](https://i.imgur.com/bsaKFdq.mp4)
+- [Auto-run Python Script Files](../reference/scripting.rst)
+- [Custom Global Functions](../reference/scripting.rst)
+- [New Global Variables: menu, slot](../reference/scripting.rst)
+- {ref}`New Function: props(name) <pme-common-functions>`
+- {ref}`Updated Function: open_menu(menu, slot, **kwargs) <pme-command-tab-functions>`
+- Blender 2.8 Support
+
+(changelog-1-14-15)=
+## 1.14.15 (2018.04.06)
+- [Move Edge Script](https://i.imgur.com/oV5lASt.mp4) (idea by [MickHanks](https://blenderartists.org/forum/showthread.php?392910&p=3299258&viewfull=1#post3299258))
+- Bug Fixes
+
+(changelog-1-14-13)=
+## 1.14.13 (2018.02.14)
+- [Call Pie Menus from Other Add-ons](https://i.imgur.com/zpCo97J.mp4)
+
+(changelog-1-14-9)=
+## 1.14.9 (2017.10.24)
+- [Option to Hide Modal Sub-Hotkey](https://wiki.blender.org/uploads/7/7f/Pme1.14.9_modal_hide_hotkey.png)
+- Bug Fixes
+
+(changelog-1-14-7)=
+## 1.14.7 (2017.10.15)
+- [New Modal Operator Options](https://wiki.blender.org/uploads/c/cd/Pme1.14.7_modal_adv_settings.png)
+- [Customizable Modal Overlay Text](https://i.imgur.com/Q1nlcm5.mp4)
+- `custom_icon()` Function
+- `**kwargs` for {ref}`open_menu() <pme-command-tab-functions>` Function
+- Bug Fixes
+
+(changelog-1-14-6)=
+## 1.14.6 (2017.10.07)
+- [Macro Operator Tutorial](https://youtu.be/-RQFK1kqqVw) by [Jimmy Livefjord](https://blenderartists.org/forum/member.php?104883-jimpaw80)
+- Fixed Hotkey tab
+
+(changelog-1-14-3)=
+## 1.14.3 (2017.09.27)
+- [Popup Area's On-Open command](http://i.imgur.com/Gu3nRSV.mp4)
+- Modal Operators:
+  - Angle properties support
+  - [Cursor is locked in the current area](http://i.imgur.com/ekVYd6y.mp4)
+  - [Panning](http://i.imgur.com/xB3H3Ll.mp4) (unlocks the cursor)
+- [Stack Key Tutorial](https://youtu.be/-rknBwAPypk) by [Jimmy Livefjord](https://blenderartists.org/forum/member.php?104883-jimpaw80)
+- Bug Fixes
+
+(changelog-1-14-2)=
+## 1.14.2 (2017.09.22)
+- [Popup Area](http://i.imgur.com/rumYTRt.gifv)
+- Modal Subsurf Modifier Example
+- Bug Fixes
+
+(changelog-1-14-1)=
+## 1.14.1 (2017.09.19)
+- {ref}`Copy/Paste Item hotkeys <popup-edit-menus>`
+- Maximize Button
+- Bug Fixes
+
+(changelog-1-14-0)=
+## 1.14.0 (2017.09.17)
+- [Modal Operator Editor](../editors/modal_operator_editor.md)
+- {ref}`Toolbars <pme-toolbar>`
+- {ref}`Tweak Hotkeys <hotkey-mode>`
+- 1 Hotkey - 3 Pie Menus
+- `'Any'` Hotkey Modifier
+- {ref}`RMB Context Menu Entry <capture-menu>`
+- Blender 2.8 Support
+- [Hide Pie Menu Title](https://wiki.blender.org/uploads/e/ef/Pme1.14.0_pm_title.png)
+- [Expand Item Menu](https://wiki.blender.org/uploads/b/b7/Pme1.14.0_expand_item_menu.gif)
+- [Group Menus by Type/Hotkey](https://wiki.blender.org/uploads/6/60/Pme1.14.0_group_by.png)
+- {ref}`New Global Functions <pme-common-functions>`
+- **Pop-up Dialog Editor**:
+  - {ref}`'Pop-up' Mode <popup-advanced>`
+  - {ref}`Alignment tools <popup-layout>`
+  - {ref}`Hotkeys <popup-edit-menus>`
+  - {ref}`New way to expand popup dialogs <popup-layout>`
+  - [Resize All Rows](https://wiki.blender.org/uploads/9/99/Pme1.14.0_resize_all.png)
+
+(changelog-1-13-6)=
+## 1.13.6 (2017.06.10)
+- [Open existing panel in a popup](https://wiki.blender.org/uploads/b/b9/Pme1.13.5_popup.png)
+- Bug fixes
+
+(changelog-1-13-4)=
+## 1.13.4 (2017.04.09)
+- [Group and filter menus by custom tags](https://wiki.blender.org/uploads/4/4d/Pme1.13.4_tags.png)
+- [Block UI](https://wiki.blender.org/uploads/b/bf/Pme1.13.4_block_ui.png) option for Sticky Keys
+
+(changelog-1-13-1)=
+## 1.13.1 (2017.02.23)
+- [Columns with Fixed Width](https://wiki.blender.org/uploads/e/e2/Pme1.13.1_fixed_columns.gif)
+- [Dummy Modal operator](https://wiki.blender.org/uploads/0/0d/Pme1.13.1_dummy_modal.gif)
+  Can be used to pause Macro Operator (press Enter or LMB to resume)
+- Removed unstable [Auto-Close Popup Dialog](https://wiki.blender.org/uploads/e/ea/Pme1.13.0_adv_options.png) option
+- Bug Fixes
+
+(changelog-1-13-0)=
+## 1.13.0 (2017.02.19)
+- [Macro Operator Editor](https://www.youtube.com/watch?v=x4HhN4aHCxg)
+- [Command Generator](https://wiki.blender.org/uploads/f/f4/Pme_item_edit.png)
+- [Poll method](https://wiki.blender.org/uploads/e/ea/Pme1.13.0_adv_options.png)
+- [Auto-Close Popup Dialog](https://wiki.blender.org/uploads/e/ea/Pme1.13.0_adv_options.png)
+- [Updated tree view & new Show Only New Menus filter](https://wiki.blender.org/uploads/9/9d/Pme_tree.png)
+- Compatibility with Blender Tabs Interface add-on
+
+(changelog-1-12-1)=
+## 1.12.1 (2016.12.12)
+- [Sticky Key Editor](https://youtu.be/pcFOPWnHC7U)
+- [Option to disable 'Confirm on Release' feature for pie menus](https://s3.amazonaws.com/markets-rails/uploads%2F1480675508687-pme1.12.0_confirm_on_release.png)
+
+(changelog-1-11-4)=
+## 1.11.4 (2016.11.13)
+- [Adding command using context menu](https://static-2.gumroad.com/res/gumroad/1512858036361/asset_previews/38ea290af3476c74fd8b832e4b4351de/retina/pme1.11.3_copy.gif)
+- [Side panel editor](https://youtu.be/BGs0de6ZYdw)
+- [Hiding unused panels](https://youtu.be/z19c6b7XOWo)
+- [Restoring mouse position for pie menus](https://cgcookiemarkets.com/app/uploads/edd/2016/10/pme1.11.0_mouse_pos.jpg)
+- [Using popup dialogs inside popup dialogs](https://cgcookiemarkets.com/app/uploads/edd/2016/10/pme1.11.0_expand_pd.jpg)
+
+(changelog-1-10-1)=
+## 1.10.1 (2016.07.30)
+- [Stack Keys](https://youtu.be/4wZKiyKE_P4)
+- [Ability to use mouse buttons as a hotkey modifier](https://youtu.be/9cGWQF6L4o4)
+- [Displaying the name of the last stack key command](https://cgcookiemarkets.com/app/uploads/edd/2016/07/pme1.10.1_sk_settings.png)
+- [Context sensitive menus examples](https://youtu.be/m8pCPZdK_qc)
+
+(changelog-1-9-2)=
+## 1.9.2 (2016.05.17)
+- [Script editor](https://youtu.be/A81jLLynssk)
+- [Double click mode](https://youtu.be/8XUvscCCviA)
+- [Customizable Ctrl+Shift+` hotkey](https://cgcookiemarkets.com/app/uploads/edd/2016/04/pme1.9.0_prefs_settings.png)
+- Hotkeys to confirm (Enter) and cancel (Esc) item/icon editing
+
+(changelog-1-8-3)=
+## 1.8.3 (2016.04.08)
+- [Panel mode and Panels](https://youtu.be/-fhI2imoo4U)
+- [Sticky Keys](https://youtu.be/5zDp586Uy2w?t=57)
+- [Threshold and Confirm Threshold for Pie Menus](https://youtu.be/5zDp586Uy2w)
+- [Tree view](https://wiki.blender.org/uploads/9/9d/Pme_tree.png)
+- Customizable width of the list/tree
+
+(changelog-1-7-0)=
+## 1.7.0 (2016.02.16)
+- [Custom layout using python code](https://youtu.be/sF10rVDVo-k)
+
+(changelog-1-6-0)=
+## 1.6.0 (2016.01.19)
+- Multi-column regular menus
+- Open regular menu on mouse over
+
+(changelog-1-5-2)=
+## 1.5.2 (2016.01.11)
+- Copy/Paste Row (Popup dialog)
+- Preview of the menus
+- External python scripts as a command
+
+(changelog-1-4-1)=
+## 1.4.1 (2015.12.09)
+- Popup dialog editor
+- Pie menus with more than 8 buttons
+
+(changelog-1-3-0)=
+## 1.3.0 (2015.11.28)
+- Custom icons
+- Hotkey as a command
+
+(changelog-1-2-0)=
+## 1.2.0 (2015.10.26)
+- Regular menu editor
+- Multiple keymap names
+- New icon selection mode
+
+(changelog-1-1-5)=
+## 1.1.5 (2015.10.15)
+- Pie Menu Editor

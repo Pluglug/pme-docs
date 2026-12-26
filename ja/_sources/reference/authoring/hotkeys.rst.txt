@@ -1,0 +1,712 @@
+:vocab: developer-facing
+
+.. _authoring-hotkeys:
+
+============================================================
+ホットキー
+============================================================
+
+.. py:currentmodule:: pme.editing
+
+メニューのホットキー割り当ては、保存される 13 個の項目で構成されます。
+:py:func:`read_pm` で読み、:py:func:`update_hotkey` で変更します。
+:py:func:`update_hotkey` は、Blender のキーマップへの登録を保存値とは分けて報告します。
+キーが今何に使われているかは :py:func:`read_key_uses`、多数のメニューの割り当てと衝突は :py:func:`read_hotkeys` で読みます。Hotkey Mode は :ref:`hotkey-modes`、編集画面は
+:ref:`hotkey-editor` で説明しています。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - 関数
+     - 用途
+   * - :py:func:`read_pm`
+     - 保存された割り当てを ``hotkey`` に入れて返します。
+   * - :py:func:`read_key_uses`
+     - キーの使い道を、Blender が尋ねる順に一覧にします。
+   * - :py:func:`read_hotkeys`
+     - メニューの割り当て、登録、衝突を返します。
+   * - :py:func:`update_hotkey`
+     - 割り当てを変更し、登録状態を報告します。
+
+ホットキーを読む
+============================================================
+
+``read_pm(pm_uid)["hotkey"]`` は、各項目名と保存値のマッピングです。すべてのメニューの種類で返ります。読み取りでは値を正規化せず、Blender のキーマップにも触れません。
+
+.. code-block:: python
+
+   >>> pme.editing.read_pm(pm_uid)["hotkey"]
+   {'key': 'F6', 'key_mod': 'NONE', 'ctrl': True, 'shift': False, 'alt': False,
+    'oskey': False, 'any': False, 'open_mode': 'PRESS', 'km_name': 'Window',
+    'chord': 'NONE', 'drag_dir': 'ANY', 'tweak_dir': 'ANY', 'repeat': False}
+
+.. _authoring-hotkeys-fields:
+
+ホットキーの項目
+------------------------------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 9 25 11 41
+
+   * - 項目
+     - 型
+     - 受け付ける値
+     - 既定値
+     - 意味
+   * - ``key``
+     - str
+     - ``bpy.types.Event.type`` の識別子、または ``NONE``
+     - ``NONE``
+     - メニューを呼び出すキーまたはボタン。``NONE`` はホットキーなし。
+   * - ``key_mod``
+     - str
+     - ``bpy.types.Event.type`` の識別子、または ``NONE``
+     - ``NONE``
+     - 修飾キーとして押し続けるキー（**Key Modifier**）。マウスボタン
+       （``LEFTMOUSE``、``MIDDLEMOUSE``、``RIGHTMOUSE``、``BUTTON4MOUSE``
+       から ``BUTTON7MOUSE``）は、PME の別の observer キーマップ項目が追跡します。
+   * - ``ctrl``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - Ctrl を押した状態。
+   * - ``shift``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - Shift を押した状態。
+   * - ``alt``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - Alt を押した状態。
+   * - ``oskey``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - OS キーを押した状態。
+   * - ``any``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - 修飾キーに関係なく一致します（**Any Modifier**）。このときキーマップ項目は四つの修飾キーの項目を無視します。
+   * - ``open_mode``
+     - str
+     - ``PRESS``, ``HOLD``, ``DOUBLE_CLICK``, ``TWEAK``, ``CHORDS``,
+       ``CLICK``, ``CLICK_DRAG``
+     - ``PRESS``
+     - Hotkey Mode。
+   * - ``km_name``
+     - str
+     - ``;`` で区切ったキーマップ名
+     - ``Window``
+     - ホットキーが有効なキーマップ。例: ``"Window; 3D View"``。
+       :ref:`authoring-hotkeys-keymaps` を参照。
+   * - ``chord``
+     - str
+     - ``bpy.types.Event.type`` の識別子、または ``NONE``
+     - ``NONE``
+     - Key Chords の 2 番目のキー（``open_mode`` が ``CHORDS``）。
+   * - ``drag_dir``
+     - str
+     - ``ANY``, ``NORTH``, ``NORTH_EAST``, ``EAST``, ``SOUTH_EAST``,
+       ``SOUTH``, ``SOUTH_WEST``, ``WEST``, ``NORTH_WEST``
+     - ``ANY``
+     - ``CLICK_DRAG`` のドラッグ方向。
+   * - ``tweak_dir``
+     - str
+     - ``drag_dir`` と同じ
+     - ``ANY``
+     - ``TWEAK`` のドラッグ方向。``drag_dir`` とは別の項目で、``open_mode``
+       を変えても両方とも維持します。
+   * - ``repeat``
+     - bool
+     - ``True``, ``False``
+     - ``False``
+     - キーを押し続けている間のキーリピートを受け付けます。
+
+*既定値* は RNA の既定値です。Enum の値は実行中の Blender の識別子なので、
+``key`` の識別子の集合は Blender のバージョンによって異なる場合があります。
+
+Property、Property Stack、Panel Group、Hidden Panel Group のメニューはこれらの項目を保存しますが、ホットキーを持ちません。登録が必要になることはありません。
+
+.. _authoring-hotkeys-keymaps:
+
+キーマップの名前
+------------------------------------------------------------
+
+キーマップの名前は、エディターやモードの名前とは異なります。よく使うもの:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 60 40
+
+   * - ホットキーを使う場所
+     - キーマップ
+   * - どこでも（エディターのキーマップの後）
+     - ``Window``
+   * - 3D Viewport のすべてのモード
+     - ``3D View``
+   * - Object Mode
+     - ``Object Mode``
+   * - メッシュ、カーブ、アーマチュアの Edit Mode
+     - ``Mesh``、``Curve``、``Armature``
+   * - Pose、Sculpt、Vertex Paint、Weight Paint、Texture Paint Mode
+     - ``Pose``、``Sculpt``、``Vertex Paint``、``Weight Paint``、
+       ``Image Paint``
+   * - UV Editor、Image Editor
+     - ``UV Editor``、``Image``
+   * - Shader、Geometry Node、Compositor のエディター
+     - ``Node Editor``
+   * - Dope Sheet と Timeline
+     - ``Dopesheet``
+   * - Graph Editor、Outliner、Text Editor
+     - ``Graph Editor``、``Outliner``、``Text``
+
+実行中の Blender にある名前（アドオンのものを含む）:
+
+.. code-block:: python
+
+   keyconfigs = bpy.context.window_manager.keyconfigs
+   names = sorted(
+       {keymap.name for keymap in keyconfigs.user.keymaps if not keymap.is_modal}
+       & {keymap.name for keymap in keyconfigs.default.keymaps}
+   )
+
+関数
+============================================================
+
+.. py:function:: read_key_uses(key, *, ctrl=False, shift=False, alt=False, oskey=False, area_type="VIEW_3D")
+
+   キーが今何に使われているかを、一つのエディターで Blender が尋ねる順に一覧にします。
+
+   キーを選ぶ前や、キーが期待と違う動作をする理由を調べるときに使います。何も保存せず、何も実行しません。
+
+   .. versionadded:: 2.6
+
+   :param str key: ``bpy.types.Event.type`` の識別子。``"E"``、``"F8"``、``"LEFTMOUSE"`` など。
+   :param bool ctrl: Ctrl を押した状態。
+   :param bool shift: Shift を押した状態。
+   :param bool alt: Alt を押した状態。
+   :param bool oskey: OS キーを押した状態。
+   :param str area_type: 答えを求めるエディター。``bpy.types.Area.type`` の識別子です。
+      そのエディターの現在のモードについて答えます。エディターが Blender のウィンドウで開いている必要があります。呼び出し元はどこでもかまいません。
+   :returns: 下記の結果。
+   :rtype: dict
+   :raises TypeError: 修飾キーの引数が bool でない場合。
+   :raises ValueError: ``key`` または ``area_type`` が識別子でない場合。
+   :raises RuntimeError: Blender のメインスレッド以外から、PME の読み込みが終わる前に、または PME の Preferences を利用できない間に呼び出された場合。Blender のキーマップを測れない場合にも送出します。
+
+   .. rubric:: 結果
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 16 60
+
+      * - キー
+        - 型
+        - 値
+      * - ``key``、``ctrl``、``shift``、``alt``、``oskey``、``area_type``
+        - str, bool
+        - 引数の値。
+      * - ``mode``
+        - str or None
+        - そのエディターでの ``bpy.context.mode``。``"EDIT_MESH"`` など。
+          そのエディターが開いていないときは ``None``。
+      * - ``free``
+        - bool or None
+        - ``uses`` に使用中の項目がなければ ``True``、あれば ``False``。
+          判定できなかったときは ``None``。
+      * - ``uses``
+        - list[dict]
+        - この修飾キーの組み合わせでキーに反応する、有効なキーマップ項目ごとに一つのエントリ。すべてのキーマップが対象です。
+          使用中の項目が Blender の尋ねる順に先に並びます。最初のエントリが最初に尋ねられます。
+      * - ``diagnostics``
+        - list[dict]
+        - ``code`` と ``message``。``editor_order_unavailable``：エディターが開いていないか、順を測れませんでした。
+          ``keymap_items_unread``：``count`` 個の項目を読めず、``uses`` に含まれていません。
+
+   ``uses`` の各エントリ:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 16 60
+
+      * - キー
+        - 型
+        - 値
+      * - ``keymap``、``space_type``、``region_type``
+        - str
+        - 項目のキーマップ。
+      * - ``live``
+        - bool or None
+        - そのキーマップが、このエディターとモードで使用中か。``None`` は不明。
+      * - ``position``
+        - int or None
+        - Blender が尋ねる順でのキーマップの位置。``0`` から始まります。
+          ``live`` が ``True`` でなければ ``None``。
+      * - ``owner``
+        - str
+        - ``"blender"``、``"addon"``、``"user"`` （Blender の Preferences で利用者が追加したもの）、
+          ``"pme"`` （メニューを開くもの）。
+      * - ``pm_uid``
+        - str or None
+        - ``"pme"`` の項目が開くメニュー。
+      * - ``idname``、``label``
+        - str
+        - オペレーターとその名前。``"pme"`` の項目では、``label`` はメニューの名前です。
+      * - ``arguments``
+        - dict or None
+        - 項目に保存されたオペレーターの引数。``wm.call_menu`` が開くメニューの ``name`` など。
+          読めなかったときは ``None``。
+      * - ``changed_by_user``
+        - bool
+        - 利用者が、Blender またはアドオンのこの項目を変更したか。
+      * - ``key``、``value``、``direction``、``key_modifier``
+        - str
+        - Blender が保存しているイベント。``value`` は押し方で、
+          ``PRESS``、``CLICK``、``CLICK_DRAG``、``DOUBLE_CLICK``、``RELEASE``、``ANY`` のいずれか。
+          ``key_modifier`` を持つエントリでは、どちらの名前も、照会したキーになり得ます。
+          メニューでは ``key_modifier`` にその ``key_mod`` が入ります。マウスボタンも含みます。
+      * - ``ctrl``、``shift``、``alt``、``oskey``
+        - int
+        - ``1`` は押す、``0`` は押さない、``-1`` はどちらでも。
+
+   .. rubric:: 例
+
+   3D Viewport で E は空いているか、空いていなければ何が最初に動くか:
+
+   .. code-block:: python
+
+      read = pme.editing.read_key_uses("E")
+      if read["free"]:
+          print("free in", read["mode"])
+      elif read["free"] is None:
+          print(read["diagnostics"])
+      else:
+          first = read["uses"][0]
+          print(first["keymap"], first["value"], first["owner"], first["label"])
+
+   .. rubric:: 補足
+
+   * キーは押し方ごとに使われます。キーを処理した ``PRESS`` の項目は、位置に関係なく、``CLICK`` と
+     ``CLICK_DRAG`` の項目に何も残しません。2 回目の押下では、``DOUBLE_CLICK`` の項目が
+     ``PRESS`` の項目より先に尋ねられます。
+   * オペレーターが今のコンテキストで使えない項目や、イベントを通す項目の後は、次の項目が動きます。
+     この順は候補を示すもので、結果を保証するものではありません。
+   * 実行中のモーダルオペレーターのキー、ギズモ、文字入力は含まれません。Text Editor と Python Console
+     では、文字のキーは文字を入力します。
+   * 答えはエディターの本体の領域についてのものです。ヘッダーやサイドバーは含みません。
+     Preferences エディターは測れません。
+   * 時間軸のあるエディターの ``Time Scrub`` と ``Markers`` は、上端のフレーム番号と下端のマーカーの
+     帯の上でだけキーを受け取ります。``live`` は ``True`` ですが、領域のほかの場所では次の項目に届きます。
+   * この関数と :py:func:`read_hotkeys` は、先に Blender のキーマップを最新にします。
+     呼び出す前に読んだ ``KeyMap`` と ``KeyMapItem`` のオブジェクトは無効になるため、読み直してください。
+   * 別のエディター、モード、ツールのキーマップでは ``live`` が ``False`` です。
+     そこで使うメニューにとっては、その項目も関係します。
+
+.. py:function:: read_hotkeys(pm_uids=None)
+
+   ホットキーと、その登録、衝突を返します。
+
+   すべてのメニューを一度の走査で比べます。メニューごとに :py:func:`update_hotkey` を呼ぶより、
+   一度にまとめて読む方がずっと速く終わります。何も保存しません。
+
+   .. versionadded:: 2.6
+
+   :param pm_uids: 重複しないメニューの UID。``None`` は、キーを持つすべてのメニューを読みます。
+   :type pm_uids: non-string iterable of str, or None
+   :returns: ``hotkeys`` と ``compared_keymaps``。``hotkeys`` は、メニューごとに一つのエントリが、
+      ``pm_uids`` の順、またはメニュー一覧の順に並んだリストです。``compared_keymaps`` は、
+      ``other_keymap_overlaps`` が比べる対象にしたキーマップの名前です。
+   :rtype: dict
+   :raises TypeError: ``pm_uids`` が文字列の場合。
+   :raises ValueError: UID が無効または 2 回指定されている場合、または UID が存在しないか、
+      保存済みの複数のメニューで共有されている場合。
+   :raises RuntimeError: :py:func:`read_key_uses` と同じ場合。
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 16 60
+
+      * - キー
+        - 型
+        - 値
+      * - ``pm_uid``、``name``、``mode``、``enabled``
+        - str, bool
+        - メニュー。
+      * - ``hotkey``
+        - dict
+        - 保存された 13 個の項目。
+      * - ``registration``
+        - dict
+        - :ref:`authoring-hotkeys-registration` を参照。
+      * - ``collisions``
+        - list[dict]
+        - 同じキーマップで同じ押し方を受け取る、ほかのキーマップ項目。``target`` （このメニュー）と
+          ``opponent`` を持ちます。``opponent["owner"]`` は、オペレーターを ``idname`` に、
+          メニューの場合はその名前を ``pie_menu_name`` に持ちます。
+      * - ``other_keymap_overlaps``
+        - list[dict]
+        - ``compared_keymaps`` にある別のキーマップで、同じ押し方を受け取る項目。
+          ``effect_on_target`` は、相手が先に尋ねられるとき ``"may_be_shadowed"``、
+          このメニューが先のとき ``"may_override"`` です。
+      * - ``diagnostics``
+        - list[dict]
+        - ``hotkey_not_active``：キーマップ ``keymap_name`` に、このメニューの有効な項目がなく、そこではキーを押しても開きません。
+          そのキーマップが存在しないか、Blender の Preferences またはスクリプトで項目が無効にされた、変更された、または削除された状態です。
+          :ref:`authoring-hotkeys-blender-items` を参照。
+          ``hotkey_overlap_unknown``：キーマップ ``keymap_name`` について、別のキーマップとの重なりを判定できませんでした。
+          3D Viewport 以外では通常の結果です。
+
+   .. rubric:: 補足
+
+   * Press と Hold のように、Hotkey Mode で意図してキーを共有しているメニューは衝突に含みません。
+   * 無効なメニューは登録されず、衝突もありません。
+   * リストが空でも、キーが空いているとは限りません。互いに比べるのは ``compared_keymaps`` のキーマップだけで、
+     ほかのモードやほかのエディターのキーマップは比べません。すべてのキーマップについては :py:func:`read_key_uses` が答えます。
+
+.. py:function:: update_hotkey(pm_uid, changes, *, expected=None, dry_run=False)
+
+   メニューのホットキー割り当てを変更します。
+
+   最初の書き込みの前に、すべての入力を確認します。保存値は読み戻して確認します。Blender のキーマップの状態は ``registration`` で別に報告します。
+
+   :param str pm_uid: メニューの UID。
+   :param changes: 項目名と新しい値の対応。部分指定です。指定しない項目は値を維持します。
+   :type changes: Mapping
+   :param expected: 事前に読んだ ``read_pm()["hotkey"]`` のマッピング全体。
+      保存値が異なると ``stale_hotkey`` で拒否します。``None`` は確認を省略します。
+   :type expected: Mapping or None
+   :param bool dry_run: 変更を確認し、書き込まずに返ります。
+   :returns: 下記の結果。
+   :rtype: dict
+   :raises TypeError: ``changes`` または ``expected`` がマッピングでない場合、
+      Boolean の項目の値が bool でない場合（``1`` は拒否）、ほかの項目の値が文字列でない場合、``dry_run`` が bool でない場合。
+   :raises ValueError: UID が見つからない、不正、または曖昧な場合、項目名が未知の場合、Enum の値が受け付ける識別子でない場合、``expected`` がちょうど 13 個の項目を持たない場合。
+   :raises RuntimeError: Blender のメインスレッド以外から、PME の読み込みが終わる前に、または PME の Preferences を利用できない間に呼び出された場合。書き込みの開始後にも送出します。*補足* を参照。
+
+   .. rubric:: 結果
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 22 14 64
+
+      * - キー
+        - 型
+        - 値
+      * - ``status``
+        - str
+        - 下記の *ステータス* を参照。
+      * - ``committed``
+        - bool
+        - ``status`` が ``"committed"`` のときだけ ``True``。
+      * - ``dry_run``
+        - bool
+        - 引数 ``dry_run`` の値。
+      * - ``pm_uid``
+        - str
+        - メニューの UID。
+      * - ``before``
+        - dict
+        - 呼び出し前に読んだ 13 個の項目。
+      * - ``after``
+        - dict
+        - 最後に読んだ 13 個の項目。``status`` が ``"committed"`` でない場合は ``before`` と同じです。
+      * - ``proposed``
+        - dict
+        - 正規化後に、この呼び出しが書き込む、または書き込む予定の割り当て全体。
+      * - ``changed_fields``
+        - list[str]
+        - ``before`` と ``after`` で値が異なる項目。
+      * - ``planned_fields``
+        - list[str]
+        - ``before`` と ``proposed`` で値が異なる項目。
+      * - ``adjustments``
+        - list[dict]
+        - 正規化した項目ごとに一つのエントリ。``field``、``requested``、
+          ``proposed`` を持ちます。*正規化* を参照。
+      * - ``diagnostics``
+        - list[dict]
+        - 問題または警告ごとに一つのエントリ。``code`` と、*診断* に挙げた詳細を持ちます。
+      * - ``registration``
+        - dict
+        - 呼び出し終了時の Blender のキーマップの状態。
+          :ref:`authoring-hotkeys-registration` を参照。
+
+   .. rubric:: ステータス
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 76
+
+      * - ``status``
+        - 意味
+      * - ``committed``
+        - ``proposed`` のすべての項目を読み戻しました。キーマップを更新しました。その状態は ``registration`` で確認します。
+      * - ``ready``
+        - ``dry_run=True`` で、変更は実行可能と確認済みです。何も書き込んでいません。``proposed`` と ``planned_fields`` が変更内容を示します。
+          この関数は ``validated`` ではなく ``ready`` を返します。
+      * - ``unchanged``
+        - ``proposed`` が保存された割り当てと同じです。何も書き込んでいません。登録は修復しません。
+      * - ``rejected``
+        - 何も保存していません。``diagnostics`` が原因を示します。
+
+   これらの値の共通の意味は :ref:`authoring-results` で定義しています。
+   書き込みの開始後の失敗は、ステータスを返さずに例外を送出します。
+
+   .. rubric:: 診断
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 36 64
+
+      * - ``code``
+        - 原因と追加のキー
+      * - ``stale_hotkey``
+        - ``expected`` の値が保存値と異なります。``fields`` に項目名を列挙します。``dry_run=True`` でも ``status`` は ``rejected`` です。
+      * - ``keymap_not_found``
+        - ``km_name`` に、メニューを開けないキーマップの名前があります。その名前が存在しないか、Blender がもう使っていないか、
+          モーダルオペレーターのキーマップです。名前ごとに一つのエントリで、``keymap_name``、``suggestions``、``message`` を持ちます。
+          ``suggestions`` は最大三つの名前で、指定した名前がエディターやモードを指すときはそのキーマップ、続いて綴りの近い名前です。
+          ``dry_run=True`` でも ``status`` は ``rejected`` です。:ref:`authoring-hotkeys-keymaps` を参照。
+      * - ``keymap_names_unavailable``
+        - ``km_name`` を指定しましたが、Blender のユーザーキーマップを読めません。``message`` にエラーが入ります。``status`` は
+          ``rejected`` です。
+      * - ``menu_hotkey_screen_editing_leftmouse``
+        - 割り当てが Screen Editing キーマップに Left Mouse のイベントを置きます。これは通常のクリックを妨げます。``keymap_name`` がキーマップ名を示します。``status`` は ``rejected`` です。
+      * - ``hotkey_write_mismatch``
+        - 書き込んだ項目を読み戻すと、書き込んだ値と異なりました。保存値を復元し、復元を確認しました。``status`` は ``rejected`` です。
+      * - ``hotkey_not_active``
+        - 警告。PME は登録しましたが、キーマップ ``keymap_name`` に、このメニューの有効な項目がありません。
+          :py:func:`read_hotkeys` を参照。保存は妨げません。
+      * - ``current_hotkey_collision``
+        - 警告。メニューの現在の登録が、ほかのキーマップ項目と衝突しています。``severity`` は ``"warning"`` で、``collision`` は
+          ``target`` と ``opponent`` を持ちます。保存は妨げません。
+      * - ``current_hotkey_collision_unavailable``
+        - 衝突の確認で例外が発生しました。``message`` にエラーが入ります。
+
+   .. rubric:: 正規化
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 30 70
+
+      * - 入力
+        - ``proposed`` への影響
+      * - ``km_name`` を指定
+        - ``;`` で分割し、前後の空白を除き、``"; "`` で連結します。空の値は ``"Window"`` になります。
+          存在しない名前は、除外せずに拒否します。
+      * - ``km_name`` を指定しない
+        - 保存された名前を維持します。import したものなど、まだ存在しないキーマップの名前も維持します。
+      * - ``open_mode`` に ``CHORDS`` を指定
+        - ``NONE`` の ``chord`` は ``A`` になります。
+      * - ``open_mode`` にほかのモードを指定
+        - ``chord`` は ``NONE`` になります。
+      * - ``open_mode`` を指定しない
+        - ``chord`` は指定した値、または保存値のままです。
+
+   Screen Editing の確認は、ホットキーを持つメニューの種類に適用します。
+
+   .. rubric:: 例
+
+   F6 と Ctrl の割り当てを確認してから適用します。
+
+   .. code-block:: python
+
+      before = pme.editing.read_pm(pm_uid)["hotkey"]
+      changes = {"key": "F6", "ctrl": True, "open_mode": "PRESS"}
+      preview = pme.editing.update_hotkey(
+          pm_uid, changes, expected=before, dry_run=True,
+      )
+      if preview["status"] == "ready":
+          result = pme.editing.update_hotkey(pm_uid, changes, expected=before)
+          print(result["after"], result["registration"])
+
+   .. rubric:: 補足
+
+   * 項目は ``open_mode``、``chord``、その後ほかの項目を表の順に書き込みます。値が異なる項目だけを設定します。キーマップは、すべての項目を読み戻した後に一度だけ更新します。
+   * 最新かどうかは ``expected`` だけで確認します。ホットキーの変更は
+     ``read_pm()["version"]`` を変えません。
+   * ``ready``、``unchanged``、``rejected`` の結果では、``registration`` と衝突の警告は、``proposed`` ではなく保存された割り当てを示します。
+     ``update_hotkey(pm_uid, {}, dry_run=True)`` は、書き込まずに現在の登録を返します。
+   * この呼び出しは、衝突を調べる前に、Blender のユーザー keyconfig を最新の状態にします。
+     呼び出しの前にスクリプトがその keyconfig から得た ``KeyMapItem`` は、呼び出しの後では無効になる場合があります。
+   * 書き込みが例外を送出するか、読み戻した値が異なる場合、キーマップに触れる前に保存値を復元します。読み戻しの相違の後に復元を確認できた場合は、``hotkey_write_mismatch`` を含む ``rejected`` を返します。
+     書き込みが例外を送出した場合は、その例外が伝播します。復元を確認できない場合、復元の段階が *Hotkey
+     saved-value restoration is unconfirmed; host application has not
+     started* という note を付けて例外を送出します（値が異なる場合は
+     ``RuntimeError("hotkey_saved_value_restore_mismatch")``）。
+   * キーマップの更新または画面更新が例外を送出した場合、または最後の読み戻しが ``proposed`` と異なる場合
+     （``RuntimeError("hotkey_final_saved_value_mismatch")``）、例外が伝播します。例外には、読み戻した保存値、変更された項目、登録を示す
+     note が付きます。保存値はすでに変わっている場合があります。再試行の前にホットキーを読み直してください。
+   * 新しい ``key_mod`` のマウスボタン observer を登録できない場合、
+     ``key_mod`` を復元し、書き込んだほかの項目は新しい値のままです。
+     この復旧は ``key_mod`` だけが対象で、このとき登録は ``partial`` になる場合があります。
+   * この呼び出しは、選択中のメニューや Slot Editor で編集中の内容の変更、
+     Preferences のディスク保存、Undo ステップの追加、ホットキーの呼び出しを行いません。
+
+.. _authoring-hotkeys-registration:
+
+登録
+============================================================
+
+``registration`` は、このメニューについて PME が Blender のアドオン
+keyconfig に持つキーマップ項目を示します。ユーザーキーマップ間の最終的な優先順位、入力の配送、Poll、実行は証明しません。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 18 64
+
+   * - キー
+     - 型
+     - 値
+   * - ``status``
+     - str
+     - 下記を参照。
+   * - ``required``
+     - bool
+     - メニューの種類がホットキーを持ち、メニューが有効で、``key`` が
+       ``NONE`` でなく、Vector Menu では ``open_mode`` が ``CLICK`` でないときに ``True``。
+   * - ``lanes``
+     - list[dict]
+     - 期待するキーマップ項目ごとに一つのエントリ（``km_name`` の各キーマップ
+       × 各イベント）と、残ったキーマップ項目ごとに一つのエントリ。
+   * - ``diagnostics``
+     - list[dict]
+     - 観測の問題。``code`` と、得られる場合は ``keymap_name`` または
+       ``message`` を持ちます。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - ``status``
+     - 意味
+   * - ``not_required``
+     - 登録は不要で、残ったキーマップ項目もありません。
+   * - ``registered``
+     - 期待するキーマップ項目がすべて存在し、一致しています。
+   * - ``partial``
+     - 少なくとも一つの lane が ``reason`` を持ちます。キーマップ項目の欠落・相違・残留、またはマウスボタン observer が未確認の場合です。
+   * - ``unknown``
+     - 登録を完全には観測できませんでした。``diagnostics`` が原因を示します。
+
+Lane
+------------------------------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 18 62
+
+   * - キー
+     - 型
+     - 値
+   * - ``keymap_name``
+     - str
+     - キーマップ項目が属するキーマップ。
+   * - ``event_type``
+     - str
+     - キーマップ項目のイベントの種類。読めなかった残留キーマップ項目では
+       ``"UNKNOWN"``。
+   * - ``expected``
+     - dict or None
+     - PME が登録するキーマップ項目。``type``、``value``、``any``、
+       ``shift``、``ctrl``、``alt``、``oskey``、``hyper`` （``0`` または
+       ``1``）、``key_modifier``、``direction``、``active``、``repeat``、
+       ``idname`` （``"wm.pme_user_pie_menu_call"``）、``pie_menu_name``、
+       ``invoke_mode`` （``"HOTKEY"``）、``keymap``、``source_pm_mode`` を持ちます。残留キーマップ項目では ``None``。
+   * - ``observed``
+     - dict or None
+     - 実際のキーマップ項目から読んだ同じキー。キーマップ項目が存在しない場合は ``None``。
+   * - ``reason``
+     - str or None
+     - ``observed`` が ``expected`` と等しい場合は ``None``。それ以外は下記の理由のいずれか。
+   * - ``mouse_observer``
+     - dict
+     - ``key_mod`` がマウスボタンのときに存在します。``key``、``recorded``
+       （PME が observer を使用中として記録している）、``present`` （有効な
+       observer のキーマップ項目がキーマップに存在する）を持ちます。
+
+``key_mod`` のマウスボタンは observer が扱うため、このとき ``expected`` の
+``key_modifier`` は ``"NONE"`` です。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - ``reason``
+     - 意味
+   * - ``hotkey_kmi_missing``
+     - 期待するキーマップ項目が登録されていません。
+   * - ``hotkey_handle_missing_from_addon``
+     - PME の記録が、アドオン keyconfig にないキーマップ項目を指しています。
+   * - ``hotkey_projection_mismatch``
+     - キーマップ項目が ``expected`` と異なります。
+   * - ``mouse_modifier_observer_unconfirmed``
+     - ``key_mod`` のマウスボタン observer に使用記録がない、または observer
+       が存在しません。
+   * - ``hotkey_projection_unreadable``
+     - キーマップ項目を読めませんでした。``status`` は ``unknown`` です。
+   * - ``unexpected_hotkey_projection``
+     - PME が余分な項目、または同名でエディターや領域が異なるキーマップの項目を
+       追跡しています。後者では、本来の登録先に ``hotkey_kmi_missing`` も表示されます。
+   * - ``untracked_hotkey_projection``
+     - アドオン keyconfig に、PME の記録が追跡していない、このメニューのキーマップ項目があります。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - 登録の ``diagnostics`` のコード
+     - 原因
+   * - ``hotkey_owner_unavailable``
+     - 登録が必要ですが、PME にこのメニューの記録がありません。
+       ``status`` は ``unknown`` です。
+   * - ``hotkey_registration_unavailable``
+     - Blender のアドオン keyconfig を読めませんでした。``message`` にエラーが入ります。``status`` は ``unknown`` で、``lanes`` は期待するキーマップ項目だけを列挙します。
+   * - ``hotkey_projection_unreadable``
+     - キーマップ項目を読めませんでした。``message`` にエラーが入ります。
+   * - ``mouse_modifier_owner_remaining``
+     - 登録は不要ですが、マウスボタン observer の使用記録が残っています。
+       ``status`` は ``unknown`` です。
+
+無効なメニュー、``key`` が ``NONE`` のメニュー、``CLICK`` の Vector Menu は登録を必要としません。ステータスが ``not_required`` になるのは、キーマップ項目も observer の使用記録も残っていない場合だけです。
+
+.. _authoring-hotkeys-blender-items:
+
+同じスクリプトで Blender のキーマップ項目を変更する
+============================================================
+
+スクリプトは、メニューで置き換えるショートカットを無効にするなど、Blender 自身のキーマップ項目も変更できます。
+次の呼び出しは、メニューのキーマップ項目を変更する前と後に、Blender のキーマップを最新にします。
+
+* :py:func:`update_hotkey`
+* :py:func:`set_enabled`
+* :py:func:`delete_pms`
+* :py:func:`copy_pm_as`
+* 新しい ``name`` を渡した :py:func:`update_pm`
+* :py:func:`pme.import_menus`
+
+呼び出しの前に読んだ ``KeyMap`` と ``KeyMapItem`` のオブジェクトは、呼び出しの後では無効です。
+項目は呼び出しの後に取得してください。
+
+.. code-block:: python
+
+   pme.editing.set_enabled([pm_uid], True)
+   keymap = bpy.context.window_manager.keyconfigs.user.keymaps["Window"]
+   item = next(
+       i for i in keymap.keymap_items
+       if i.idname == "wm.call_menu" and i.type == "Q" and not i.ctrl
+   )
+   item.active = False
+
+``bpy.ops.wm.pm_import()`` などの PME のオペレーターは、この更新を Blender の次のイベントに任せます。
+キーマップ項目も変更するスクリプトでは、オペレーターの前と後に
+``bpy.context.window_manager.keyconfigs.update()`` を呼び出してください。
+呼び出さないと、Blender がメニューのキーを利用者による変更として保存し、再起動の後もそのキーでメニューが開かなくなる場合があります。
+
+:py:func:`read_hotkeys` は、そのようなメニューを ``hotkey_not_active`` として報告します。同じキーマップで別のキーに変えても直りません。
+**Preferences > Keymap** でそのキーマップを復元するか（利用者自身の変更もそのキーマップから消えます）、メニューの名前を変更してください。

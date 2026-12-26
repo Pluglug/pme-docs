@@ -1,0 +1,1196 @@
+(settings)=
+
+# Settings
+
+**Settings** は、Pie Menu Editor 全体の挙動を調整する設定画面です。Edit > Preferences > Add-ons から Pie Menu Editor を開き、画面上部の **Editor / Settings** タブの **Settings** 側で表示されます。
+
+左側のタブで 13 枚に分かれています。上の 6 タブが**全体に効く設定**、中央の 6 タブ（Pie Menu、Vector Menu、Regular Menu、Popup Dialog、Modal Operator、Stack Key）が**各エディター固有のデフォルト**、最下段が**開発者向け**です。
+
+---
+
+(settings-general)=
+
+## General
+
+PME 全体の使い勝手に関わる設定をまとめたタブです。エディター画面の見た目、メニューリストの幅・行数、自動バックアップやタグの自動付与、上級者向けトグルがここに集まります。各エディター固有のデフォルトは、後続のエディター別タブで設定します。
+
+**インターフェース**
+
+(setting-n-panel-preferences)=
+
+### N-Panel Preferences
+
+3D View の N-Panel に PME の設定を表示するかを切り替えます。有効にすると、3D View の N-Panel 内に **PME** タブが追加され、Preferences ウィンドウを開かなくても主要な設定にアクセスできます。
+
+(setting-expand-slot-tools)=
+
+### Expand Slot Tools
+
+オンにすると、行形式のスロット一覧を持つエディター（Pie Menu、Vector Menu、Regular Menu、Stack Key、Sticky Key、Macro Operator、Modal Operator、Side Panel、Property）で、各スロット右端のメニューにまとまっている操作が直接押せるアイコンとして並びます。
+
+スロットの内容や実行方法を変える設定ではなく、オフに戻すと右端のメニューにまとまります。ボタン形式で配置する Popup Dialog / Floating Panel エディターには影響しません。
+
+:::{image} /../../shared/_static/images/editors/common/slot_tools.png
+:class: img-shadow
+:alt: Slot Tools 展開時
+:width: 80%
+:align: center
+:::
+
+(setting-operator-editor)=
+
+### Operator Editor
+
+Command タブで **Operator Properties Editor**（Blender の F6 / Adjust Last Operation と同等の入力 UI）を使うかを切り替えます。Off にすると、Blender の汎用フィールド入力にフォールバックします。
+
+(setting-multiline-command-editor)=
+
+### Multi-line Command Editor
+
+```{versionadded} 2.4
+Blender 5.2 以上での複数行編集を追加。
+```
+
+```{versionchanged} 2.5
+既定をオンに変更。
+```
+
+Command と Custom のコードを複数行で編集します。Context Router の Target、Command スロットの説明式、{ref}`Property のコールバック <property-callbacks>`にも適用されます。Blender 5.2 以上で利用でき、既定ではオンです。それより前の Blender では設定が薄く表示されます。値は切り替えられますが、オンでも従来の1行欄を使います。
+
+JSON のインポートで改行入りの Command または Custom が追加・置換されると、この設定が自動でオンになり、INFO メッセージで通知します。Blender 5.2 未満でも設定はオンになりますが、欄は1行のままです。
+
+{kbd}`Shift+Enter` で改行し、{kbd}`Enter` で欄の編集を終えてから **OK** でスロットを保存します。Preferences ウィンドウでは、ポインターを欄外へ移して {kbd}`Enter` でも保存できます。ポインターが欄上に残っていると、Enter は欄の再編集になります。右下の角をドラッグすると欄の高さを変えられ、収まらない本文は欄内でスクロールします。PME の popup editor や Menu Map から開くスロットの編集など、PME の popup はこの設定が有効でも1行欄を使い、欄の下に注釈を表示します。複数行の編集には Preferences を開いてください。
+
+(setting-recent-menu-targets)=
+
+### Recent Menu Targets
+
+```{versionadded} 2.0.4
+```
+
+Widget Context Menu で、PME メニューへ要素を追加する際に、**最近呼んだメニュー**を追加先候補として表示するかを切り替えます。デフォルトで有効です。
+
+(setting-editor-link-buttons)=
+
+### Editor Link Buttons
+
+```{versionadded} 2.0.5
+```
+
+Popup Dialog / Floating Panel エディターの通常の Menu スロットで、参照先メニューへ直接ジャンプするリンクボタンを表示するかを切り替えます。同じ設定は Popup Dialog タブにもあります（[Popup Dialog 側の表示](#setting-popup-editor-link-buttons)）。
+
+オフにしても、スロットの操作メニューにある **Go to Linked Menu** から移動できます。Panel Row の本文のリンクボタンは、この設定によらず表示されます。{ref}`Popup Dialog のリンク操作 <popup-linked-menu>`を参照してください。
+
+(setting-persist-tree-state)=
+
+### Persist Tree State
+
+メニュー一覧のツリー表示で、展開/折りたたみの状態を Blender 終了後も保存するかを切り替えます。
+
+(setting-show-tree-group-counts)=
+
+### Show Tree Group Counts
+
+絞り込み後に各グループに属するメニュー数を見出しに表示します。たとえば、Spacebar を割り当てたメニューが2件あり、どちらも同じキー未設定のメニューを参照している場合、見出しは **2** です。
+
+見出しにカーソルを合わせるか、見出しをクリックして右側を見ると、リンク先を含む延べ行数も確認できます。この例では、同じリンク先がそれぞれの親の下に現れるので **4行** です。折りたたんでも件数は変わりません。
+
+(setting-list-width)=
+
+### List Width
+
+エディター画面左側のメニューリストの幅（%）を指定します。範囲は 1〜80、デフォルトは 40。
+
+(setting-list-rows)=
+
+### List Rows
+
+メニューリストに表示する行数を指定します。範囲は 5〜50、デフォルトは 10。
+
+(setting-pme-popup-width)=
+
+### PME Popup Width
+
+PME のポップアップエディターや、Menu Map から開くスロット編集ポップアップの横幅（ピクセル）を指定します。範囲は 400〜1600、既定値は 800 です。次にポップアップを開いたときに反映されます。
+
+(setting-search-keywords)=
+
+### Search Keywords
+
+メニューの Search / Select 機能で、メニュー名以外に検索対象に含めるトークンを選びます。以下から複数選択できます。
+
+- **Hotkey**：メニューに割り当てたホットキー文字列（例: `Ctrl+Shift+A`）
+- **Extend Target**：Extend Panel / Extend Menu の差し込み先クラス ID（例: `VIEW3D_MT_object`）
+- **UID**：PME 内部の UID 文字列
+
+デフォルトは Hotkey のみ。
+
+**Menu Map**
+
+(setting-menu-map-keep-open)=
+
+### Keep Open When Window Is Inactive
+
+```{versionadded} 2.5
+```
+
+別のウィンドウを前面にしても、[Menu Map](menu_map.md) を開いたままにします。開いている間、Blender は自動保存を先送りします。また、別のウィンドウからファイルを保存すると、Menu Map が隠している領域も隠れた状態で保存されます。初期設定はオフです。
+
+**Automation**
+
+(setting-auto-backup)=
+
+### Auto Backup
+
+PME の起動時、無効化したとき、Blender の終了時に、すべてのメニューとタグを自動でバックアップします。最新のバックアップと同じ内容なら、ファイルは作りません。途中の編集は含まれないため、大きな変更の前には手動でバックアップしてください。[Menu Backups / Logs](#setting-resources-save-locations) の **Menu Backups** にタイムスタンプ付きで保存し、新しい 20 個を残します。バックアップを 1 ファイルに上書きしたい場合は [Overwrite Backup File](#setting-overwrite-backup-file) を使います。
+
+Blender は、アドオンを無効化するとその設定を捨てます。同じ Blender のまま PME を有効化し直すと、メニューと PME の設定は元に戻ります。{guilabel}`Auto-Save Preferences` が有効(Blender の既定)のまま、有効化し直す前に Blender を終了すると、次に有効化したときには残っていません。メニューは次の手順でバックアップから戻せます。
+
+1. PME を有効化し、{guilabel}`Import` > {guilabel}`Replace if exists` を選びます。
+2. ファイルブラウザーで {guilabel}`Menu Backups` を選び、使っている Blender のバージョンのサブフォルダーを開いて、ファイルを選びます。
+
+一番新しいファイルは、メニューが消えた後に作られた、既定のメニューだけのバックアップのことがあります。その場合は 1 つ前のファイルを選んでください。メニューとタグ以外の PME の設定は、バックアップに含まれません。
+
+(setting-show-file-after-export)=
+
+### Show File After Export
+
+```{versionadded} 2.3
+Export 後にファイルブラウザーで書き出したファイルを選択表示する機能を追加。2.5 から既定をオンに変更。
+```
+
+メニューを書き出すと、OS のファイルブラウザーで書き出したファイルを選択します。選択できない環境では保存先のフォルダーが開きます。初期設定はオンです。
+
+(setting-auto-tag-new-menus)=
+
+### Auto-Tag New Menus
+
+Tree Mode で Group by Tag を使っている場合、新規メニューに選択行のグループのタグを付けます。同じメニューが複数グループに表示されていても、選択した側のタグひとつだけを引き継ぎます。`Untagged` グループを選択している場合は、タグを付けません。
+
+それ以外の表示では、タグフィルターが有効でタグをひとつだけ指定している場合（例: `Modeling` だけ表示中）に、そのタグを自動で割り当てます。
+
+(setting-scan-menus-on-startup)=
+
+### Scan Menus on Startup
+
+Blender 起動後にすべてのメニューを走査し、壊れた参照や存在しないオペレーターなどの問題、および [Dependencies](#settings-dependencies) のアドオン情報を自動で点検するかを切り替えます。右横の虫眼鏡ボタンから、いつでも手動で再走査できます。
+
+**パフォーマンス**
+
+(setting-cache-scripts)=
+
+### Cache Scripts
+
+Custom / Command スロットから読み込む外部 Python スクリプトをキャッシュするかを切り替えます。同じスクリプトを繰り返し評価するメニューで起動コストを下げます。
+
+**Expert**
+
+(setting-show-error-trace)=
+
+### Show Error Trace
+
+スロットの Python 式（Description / Poll / Custom / Command）で例外が出たときに、トレース情報を表示するかを切り替えます。
+
+(setting-persist-sidearea-tabs)=
+
+### Sidebar Tab Memory (Retired)
+
+PME 2.1 ではこの旧設定を表示・使用しません。Toggle Side Area は Sidebar のタブ名を別に読み書きして復元しません（Blender でタブ情報を直接読み取る経路が強制終了につながる場合があるためです）。**Preserve Side Area State** が対応するエディターの状態そのものを保持できた場合は、その一部として表示中のパネルが戻ることがあります。Sidebar の表示状態と、開いたエリアの幅または高さは、現在の Blender セッション中は引き続き記憶されます。既存の設定はそのまま読み込めます。
+
+(setting-show-command-tab-undo)=
+
+### Show Command Tab Undo
+
+Command タブに **Undo Previous Command** チェックボックスを表示するかを切り替えます。詳細は [Macro Operator Editor](./macro_operator_editor.md) と [Stack Key Editor](./stack_key_editor.md) を参照してください。
+
+(setting-preserve-side-area-space-state)=
+
+### Preserve Side Area State
+
+```{versionadded} 2.1
+```
+
+Toggle Side Area で閉じたり切り替えたりしたエディターの作業状態を、開き直したときに復元します。初期状態は OFF です。
+Outliner の検索・フィルター、Properties のコンテキスト、Node Editor のノードツリーなどが対象です。
+File Browser / Asset Browser は対象外で、記憶した状態は Blender の再起動後には引き継ぎません。
+
+:::{warning}
+実験的な機能のため、Blender が不安定になったり、バージョンによって復元できなかったりする場合があります。
+:::
+
+---
+
+(settings-resources)=
+
+## Resources
+
+:::{image} /../../shared/_static/images/editors/common/resources.png
+:alt: Resources 設定：スクリプト、カスタムアイコン、バックアップ、ログの保存先
+:::
+
+スクリプトとカスタムアイコンを読み込む場所、およびメニューバックアップとログの保存先を設定します。
+**Script Directories** にスクリプト、**Custom Icon Directories** にカスタムアイコンの場所を登録します。最下段の枠には **Menu Backups** と **Logs** があります。
+
+:::{versionchanged} 2.2.0
+複数のリソースフォルダーに対応し、メニューバックアップとログの保存先を独立した設定にしました。
+これらの場所は[起動設定ファイル](../reference/boot_options.md)に保存されます。
+:::
+
+(setting-resources-root-directory)=
+
+### Script Directories
+
+各行に、スクリプトを読み込むフォルダーを登録します。**+** からフォルダーを選ぶと、そのフォルダー名が **Name** に入ります。
+
+- **Name** — 一覧とファイル選択画面の **Quick Locations** に表示する名前。実際のフォルダー名は変わりません。
+- **Path** — 登録先のパス。欄を直接編集でき、絶対パスと 実行中の Blender の実行ファイル（Windows では `blender.exe`） があるフォルダーを基準とする相対パスを使えます。
+
+すべての登録先を利用します。`scripts/tool.py` のようなスクリプト参照は登録先からの相対パスです。フォルダー内の構成と既定の場所は、[保存先とフォルダ構成](../reference/file_locations.md)を参照してください。
+
+異なるファイルが同じスクリプトパスやアイコン名を持つ場合は、タブの上部にそのパスを一覧表示します。スクリプトの衝突は [Dependencies](#settings-dependencies) タブの上部にも表示します。名前が一意になるまで、それらのスクリプトとアイコンは使われません。ただし `scripts/autorun/`・`scripts/register/`・`scripts/unregister/` のスクリプトは例外で、同名でもすべて実行されるため一覧に表示しません。
+スクリプトの衝突は、登録先の追加・変更・削除のときに確認し、起動時には確認しません。Blender の再起動後や、Blender の外でファイルを追加・改名・移動した後は、Script Directories の **+** の左にある更新ボタンを押してください。
+
+(setting-resources-open-folder)=
+
+### 行末メニュー
+
+各行の右端から、その登録先のスクリプトの件数を確認し、次の操作を行えます。
+
+- **Open Folder** — 登録先を OS のファイルブラウザーで開きます。
+- **Choose Folder…** — ファイルブラウザーで登録先を選び直します。
+- **Create Subfolders** — 不足している `scripts/`・`exports/` を作成します。既存ファイルは保持します。
+- **Remove Resource Folder** — 確認後に登録を削除します。フォルダー内のファイルは残りますが、そのスクリプトを使うスロットからは見つからなくなります。アイコン用フォルダーの登録は残ります。最後の1件は削除できません。
+
+(setting-resources-icon-folders)=
+
+### Custom Icon Directories
+
+各行に、PNG ファイルをカスタムアイコンとして使うフォルダーを登録します。直下のファイルだけを読み込み、下位フォルダーは読み込みません。
+**+** から追加するか、**Path** を直接編集します。パスの規則（絶対パス・相対パス）はリソースフォルダーと同じです。
+Blender の外で PNG ファイルを追加・変更した後は、Custom Icon Directories の **+** の左にある更新ボタンで読み直します。
+
+行末メニューからアイコンの件数を確認し、**Open Folder**・**Choose Folder…**・**Remove Icon Folder** を行えます。
+一覧は0件にでき、その場合は同梱アイコンだけを使います。削除してもフォルダー内のファイルは残ります。
+
+(setting-resources-save-locations)=
+
+### Menu Backups / Logs
+
+**Menu Backups** はメニュー設定のバックアップ先、**Logs** は診断ログの保存先です。
+パス欄を直接編集するか、右端のフォルダーボタンから選び直します。
+リソースフォルダーと同じ場所の配下にも、別の場所にも指定できます。リソース一覧を変更しても、これらの出力先は変わりません。
+
+パスの変更は[起動設定ファイル](../reference/boot_options.md)へ保存され、**Save Preferences** は不要です。
+場所を変更しても既存ファイルは移動しません。
+
+関連: [保存先とフォルダ構成](../reference/file_locations.md)、[カスタムアイコン](./custom_icons.md)
+
+---
+
+(settings-dependencies)=
+
+## Dependencies
+
+```{versionadded} 2.5
+メニューが参照するスクリプトと外部アドオンを一覧確認できる Dependencies タブを追加。
+```
+
+メニューが PME の外に頼っているものを確認します。対象は、メニューが呼び出すスクリプトファイルと、オペレーター・パネル・メニュー・プロパティを提供するアドオンです。
+
+(setting-dependencies-scripts)=
+
+### Scripts
+
+[Script Directories](#setting-resources-root-directory) にあるファイルと、それを呼び出すスロットを一覧表示します。スクリプトファイルの作成・編集・削除もここで行います。操作は[スクリプトの管理](../reference/script_management.rst)を参照してください。
+
+異なるファイルが同じスクリプトパスを持つ場合は、Resources タブと同じ一覧をこの枠の上にも表示します。
+
+(setting-dependencies-addons)=
+
+### Add-ons
+
+メニューに外部アドオンのオペレーターやパネルを追加すると、提供元のアドオンがここに表示されます。一覧が空なら、使っているアドオンを有効にして右上の更新ボタンを押します。
+
+PME は、スロットを確定したときと、メニューをスキャンするとき（起動後、インポートの後、更新ボタン）に、スロットが名前で指しているオペレーター・パネル・メニュー・Python モジュール・プロパティを、どのアドオンが登録したかを調べます。この記録は PME の設定とともに保存し、エクスポートしたファイルとバックアップにも書き込みます。そのため、アドオンを無効にした後や削除した後、またメニューを別の Blender へインポートした後でも、PME はそのアドオンの名前を示せます。
+
+- **名前** — PME が最後に読み取ったアドオン名。
+- **状態** — Blender での現在の状態。
+  - **Enabled** — 読み込まれて動作しています。
+  - **Disabled** — インストール済みですが、無効になっています。
+  - **Not installed** — Blender がアドオンを置く場所に見つかりません。
+  - **Not enabled** — 有効ではなく、インストール済みかどうかを PME がまだ調べていません。このセッションでメニューをスキャンする前に表示されることがあります。
+  - **Enabled but not loaded** — Blender の Preferences では有効ですが、読み込まれていません。ファイルがないか、この Blender のバージョンで読み込みに失敗しています。
+  - **Installed in more than one place** — 同じパッケージ名のアドオンが複数の場所にあり、メニューが使っていたものを特定できません。
+- **N not found** — 有効なアドオンの行で、記録した名前の一部が現在登録されていないときに表示します。アドオン自身の設定でツールをオフにした場合や、新しいバージョンで名前が変わった場合などです。カーソルを重ねると名前を確認でき、クリックするとその名前を使うスロットへ移動します。
+- **Show in Add-ons**（歯車） — Blender の Add-ons 一覧を、このアドオンを検索して展開した状態で開きます。そこでアドオンの有効化や設定の変更ができます。PME の設定画面からは離れます。すべてのアドオンを再び表示するには、Add-ons 一覧の検索欄を消してください。インストールされていないアドオンの行には表示しません。
+- **Used by**（リンク） — このアドオンを使うスロットへ移動します。複数ある場合は一覧から選びます。カーソルを重ねると、記録した名前を確認できます。
+
+枠の右上の更新ボタンは、すべてのメニューをスキャンし直します。このセッションでまだスキャンしていない場合は、一覧の上にその旨を表示します。その間の一覧は保存済みの記録であり、どのメニューも使わなくなったアドオンを含むことがあります。
+
+一覧を読むときは、次の点に注意してください。
+
+- 一覧に表示されないアドオンでも、メニューから使われている場合があります。PME がアドオンを記録できるのは、そのアドオンが有効な間だけです。行は、そのアドオンが有効な状態でスロットを確定するか PME がメニューをスキャンした後、または記録を含むファイルからメニューをインポートした後に表示されます。
+- スロットが実行中に組み立てる名前は読み取れないため、記録しません。
+- Blender に同梱されているアドオンも、他のアドオンと同じように表示します。
+- **Unknown provider** は、アドオンやスクリプトが Blender に追加したプロパティのうち、追加元を Blender から特定できないものをまとめた行です。Blender 自身と Pie Menu Editor の行は、記録した名前が見つからないときだけ表示します。
+
+---
+
+(settings-hotkeys)=
+
+## Hotkeys
+
+PME 自体のホットキーと、共通のキー入力タイミングをまとめたタブです。PME の起動ホットキー、Widget Context Menu のホットキー、HOLD / CHORD / TWEAK の判定時間や距離をここで設定します。
+
+(setting-pme-hotkey)=
+
+### PME Hotkey
+
+{ref}`キャプチャーメニュー <capture-menu>`（Quick Capture）を開くホットキーです。初期設定は {kbd}`Ctrl+Shift+P`。Blender の **Screen Editing** キーマップに登録されます。
+
+直下の **Also Use Ctrl+Shift+\` (Grave Accent)**（既定オン）を有効にしておくと、旧版のショートカット（{kbd}`Ctrl+Shift+\``）でも引き続き Quick Capture を開けます。
+
+(setting-widget-context-menu-hotkey)=
+
+### Widget Context Menu
+
+Interactive Panels 経由でキャプチャした UI 要素（ボタン / プロパティ / パネル）に対するコンテキストメニューを呼び出すホットキーです。マウス下のウィジェットに対して、PME メニューへの追加・コピーなどの操作を出します。
+
+詳細は [Interactive Panels と Extend Panel](./interactive_panels.md) を参照してください。
+
+**Hotkey Modes**
+
+(setting-tweak-mode-threshold)=
+
+### Drag Thresholds
+
+Blenderの **Preferences → Input → Mouse** と同じ共通設定です。PMEの **Tweak** とBlenderネイティブのドラッグ操作に作用します。
+
+- **Mouse Drag Threshold**: マウスボタンを押したままドラッグするときの閾値。
+- **Tablet Drag Threshold**: マウスボタンを押したままペンでドラッグするときの閾値。
+- **Drag Threshold**: キーボードなど、マウスボタン以外を押したままドラッグするときの閾値。ペンやタブレットのボタンをキーボードキーへ割り当てた場合もこれを使います。
+
+これらの距離にはBlenderのUIスケールが反映されます。押下位置から横か縦の移動量が、補正後の閾値を超えたときにTweakが始まります。
+
+```{versionchanged} 2.1.1
+Tweakが入力別の閾値とBlenderのUIスケールを使うようになりました。従来はすべてのTweakで、スケール補正のない **Drag Threshold** を使い、設定欄では **Tweak Mode Threshold** と表示していました。既存の割当にも新しい計算が適用されるため、反応する距離が変わる場合があります。保存済みの設定値は書き換えません。
+```
+
+(setting-hold-mode-timeout)=
+
+### Hold Mode Timeout
+
+**HOLD モード**の判定時間（ミリ秒）です。キーを押してからこの時間を超えると HOLD 扱いになります。範囲は 50〜1000、デフォルトは 200。
+
+(setting-chord-mode-timeout)=
+
+### Chord Mode Timeout
+
+**CHORD モード**の判定時間（ミリ秒）です。最初のキーを押してからこの時間以内に次のキーを入力すると、CHORD として連続入力が成立します。範囲は 50〜1000、デフォルトは 300。
+
+(setting-show-next-key-chord)=
+
+### Show Next Key Chord
+
+CHORD 入力中に、次に押せるキーをヒントとして画面に表示するかを切り替えます。
+
+(setting-experimental-modes)=
+
+### Native Click / Click Drag
+
+Hotkey Modeのメニューに、Blender標準の**Click / Click Drag**を表示するかを切り替えます。標準では非表示です。すでにClick / Click Dragを選択したメニューでは、この設定をOFFにしても選択肢を表示します。
+
+同じキーのPressが入力を処理すると、Clickが成立しない場合があります。詳しくは{ref}`Clickを設定しても開かないとき <hotkey-mode-click-conflicts>`を参照してください。
+
+関連: {ref}`Hotkey 設定 <hotkey-editor>`
+
+---
+
+(settings-overlay)=
+
+## Overlay
+
+メニュー実行中に画面上に重ねて表示するオーバーレイ（Modal Operator の操作ガイド、各種ヒントメッセージ、{ref}`Slot Display <setting-overlay-stack-key-slot-display>` が Overlay Settings のときの Stack Key のスロット名）の見た目を調整するタブです。文字サイズ、色、位置、フェード時間をまとめて設定します。
+
+(setting-overlay-font-size)=
+
+### Font Size
+
+オーバーレイ全体のフォントサイズ（ピクセル）です。範囲は 10〜50、デフォルトは 24。Modal Operator のラベルと、Slot Display が Overlay Settings のときに表示する Stack Key のスロット名に使用されます。
+
+(setting-overlay-text-color)=
+
+### Text Color
+
+オーバーレイの主テキスト色です。RGBA で指定。Modal Operator の現在モードと、Slot Display が Overlay Settings のときに表示する Stack Key のスロット名に使われます。
+
+(setting-overlay-secondary-color)=
+
+### Secondary
+
+サブテキストの色です。RGBA で指定。Modal の値表示と、Slot Display が Overlay Settings のときに表示する Stack Key の補助テキストに使われます。
+
+(setting-overlay-background-color)=
+
+### Background
+
+オーバーレイの背景色です。RGBA で指定。[Use Background](#setting-overlay-use-background) が有効なときだけ描画に使われます。
+
+(setting-overlay-use-background)=
+
+### Use Background
+
+テキストの背景パネルを描画するかを切り替えます。
+
+(setting-overlay-use-shadow)=
+
+### Use Shadow
+
+テキストにドロップシャドウを乗せるかを切り替えます。デフォルトで有効です。
+
+(setting-overlay-alignment)=
+
+### Alignment
+
+オーバーレイの画面内アラインメント（上 / 中央 / 下 など）を指定します。
+
+(setting-overlay-offset-x)=
+
+### Offset X
+
+画面端からの横方向オフセット（ピクセル）です。
+
+(setting-overlay-offset-y)=
+
+### Offset Y
+
+画面端からの縦方向オフセット（ピクセル）です。
+
+(setting-overlay-duration)=
+
+### Duration
+
+オーバーレイの表示時間（秒）です。範囲は 1〜10、デフォルトは 2。
+
+---
+
+(settings-gpu-layout)=
+
+## GPU Layout
+
+:::{image} /../../shared/_static/images/editors/settings/gpu-layout.png
+:alt: GPU Layout の設定画面
+:loading: lazy
+:width: 25%
+:align: right
+:::
+
+[Floating Panel](floating_panel_editor.md) のタブや操作、Blender のパネルやメニューを開くボタンを設定します。**General** の設定は [Vector Menu](vector_menu_editor.md) にも適用されます。
+
+**General**
+
+(setting-show-unsupported-fpanel-ui)=
+
+### Show Experimental Options
+
+```{versionchanged} 2.5
+**Show Unsupported FPANEL UI** から名称を変更。
+```
+
+Floating Panel と Vector Menu で開発中の項目を表示します。{ref}`Menu Map でパネルごと取り込む <map-shading-panels>` ときや、[Interactive Panels](interactive_panels.md) から **Add as Button**、**Add as Popover**、**Add as Panel** で追加するときに使います。一部の操作には未対応です。
+
+(setting-show-unsupported-layout-notices)=
+
+### Show Unsupported Layout Notices
+
+```{versionadded} 2.5
+未対応レイアウト行を既定で非表示にし、確認したいときだけ表示できる設定を追加。
+```
+
+オンにすると、Floating Panel や Vector Menu の中で PME がまだ描画できない項目の位置に、赤い行を表示します。初期設定はオフです。エラーの行は常に表示します。
+
+(setting-tooltip-max-width)=
+
+### Tooltip Max Width
+
+長いツールチップを折り返す幅の上限です。初期値は拡大縮小前の **600 ピクセル** で、160〜1200 の範囲で設定できます。狭いエディターでは、設定値より手前で折り返します。
+
+**Floating Panels**
+
+```{versionadded} 2.5
+最小化アニメーション、ウィンドウ操作キー、Panel Toggles を追加。
+```
+
+(setting-fpanel-minimize-animation)=
+
+### Minimize Animation
+
+[Floating Panel](floating_panel_editor.md) を最小化するとボタンに向かって縮み、戻すときはボタンから広がります。オフにすると瞬時に切り替わります。
+
+(setting-fpanel-window-keys)=
+
+### Window Keys
+
+Floating Panel にポインターを合わせると、次のキーでウィンドウを操作できます。初期設定はオンです。文字入力中やパネルの外では、通常のキー操作が使えます。
+
+- {kbd}`G` を押しながら移動、{kbd}`S` を押しながら拡大・縮小します。キーを離すと確定します。押したまま右クリックか {kbd}`Esc` で元に戻せます。
+- {kbd}`M` で最小化、{kbd}`F` で中身の高さに合わせ、{kbd}`X` でウィンドウ全体を閉じます。複数のタブを縦に並べているときも、まとめて閉じます。
+
+拡大・縮小は {kbd}`Ctrl` ＋中ボタンドラッグと同じく、Blender の **Preferences → Navigation** のズーム設定に従います。上辺とポインターから遠い側の辺が固定され、中央から始めると中央が動きません。中身の倍率を保ってサイズを変えるには、枠をドラッグします。
+
+幅を狭めてタイトルバーのボタンやタブが隠れたら、バーをドラッグして移動できます。右クリックで **Fit**、**Minimize**、**Close** を選べます。
+
+(setting-fpanel-panel-toggles)=
+
+### Panel Toggles
+
+丸いボタンをエディターのどの辺に並べるかを選びます。初期値は **Bottom**（下辺）です。点灯中のボタンを押すと最小化し、もう一度押すと戻ります。複数のボタンをドラッグでなぞると、まとめて切り替えられます。
+
+**Tabs**
+
+```{versionadded} 2.5
+Floating Panel のタブ統合、Tab Style、Tab Drag を追加。
+```
+
+(setting-fpanel-tabs)=
+
+### Floating Panel Tabs
+
+同じエディターで Floating Panel を 2 枚開きます。片方のタイトルバーを右クリックし、**Add Tab** で相手のパネルを選ぶと、1 つのウィンドウにまとまります。分けるには **Detach Tab** を選びます。初期設定はオンです。オフにするとグループが解除され、手前のパネルだけが残ります。
+
+(setting-fpanel-tab-style)=
+
+### Tab Style
+
+1 つのウィンドウにまとめたパネルの切り替え方を選びます。
+
+:::::{grid} 1 1 3 3
+:gutter: 2
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/tabs.png
+:alt: 立方体とカメラのアイコン、選択中の Light タブが上部に並ぶ。
+:loading: lazy
+:width: 100%
+
+**Tabs**（初期値）
+
+タイトルバーのタブをクリックします。
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/dropdown.png
+:alt: Light の左の矢印を押すと、Mesh、Camera、Light の一覧が開く。
+:loading: lazy
+:width: 100%
+
+**Dropdown**
+
+パネル名の左の矢印を押して、一覧から選びます。
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/side-strip.png
+:alt: パネルの左端に立方体、カメラ、太陽のアイコンが縦に並ぶ。
+:loading: lazy
+:width: 100%
+
+**Side Strip**
+
+左端に並ぶタブをクリックします。
+:::
+::::
+:::::
+
+タイトルバーを右クリックすると、そのウィンドウだけ **Tabs** または **Side Strip** に変更できます。
+
+(setting-fpanel-tab-drag)=
+
+### Tab Drag
+
+- **Arrange**（初期値）ではクリックで切り替えます。タブをドラッグして並べ替えたり、外に引き出したり、別のウィンドウに移したりできます。タイトルバーを別のウィンドウに重ねると、パネルがまとまります。
+- **Switch** ではタブを押したままなぞると、通過したタブに切り替わります。並べ替えやウィンドウの結合は {kbd}`Ctrl` を押しながらドラッグします。
+
+どちらもタブの上でホイールを回すと切り替わります。
+
+**Blender UI (Beta)**
+
+```{versionadded} 2.5
+Blender のパネルやメニューをそのまま Floating Panel として開くグリップ・ボタンを追加。
+```
+
+(setting-fpanel-panel-entry)=
+
+### Show “Open as Floating Panel”
+
+Blender のパネルやメニューにある点の並んだグリップをクリックすると、操作項目を Floating Panel として開いたままにできます。表示先を聞かれたら、使いたいエディターをクリックします。初期設定はオンです。[Interactive Panels](interactive_panels.md) の使用中は **PME Interactive** から **Open as Floating Panel** を選びます。
+
+(setting-fpanel-entry-appearance)=
+
+### Appearance
+
+**Label** はアイコンと **Open as Floating Panel** の文字を表示します。**Grip**（初期値）は細い行に点だけを表示します。どちらをクリックしても同じパネルが開きます。
+
+(setting-fpanel-first-in-menus)=
+
+### First in Menus
+
+オン（初期設定）ではメニューの先頭にボタンが入り、数字キーで選ぶ項目が 1 つずれることがあります。従来の順番を保つにはオフにして末尾に置きます。フローティングサブメニューのグリップも移動します。Blender のパネル内では下端のままです。
+
+:::::{grid} 1 1 3 3
+:gutter: 2
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/label-first.png
+:alt: Clear メニューの Location の上に Open as Floating Panel の文字とアイコンを表示。
+:loading: lazy
+:width: 100%
+
+**Label**・先頭
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/grip-first.png
+:alt: Location の上に点の並んだグリップを表示。
+:loading: lazy
+:width: 100%
+
+**Grip**・先頭（初期設定）
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/grip-last.png
+:alt: First in Menus をオフにすると、グリップが Origin の下に移る。
+:loading: lazy
+:width: 100%
+
+**Grip**・末尾
+:::
+::::
+:::::
+
+**Debug（開発・検証向け）**
+
+普段の作業では使いません。Floating Panel のレイアウト比較や開発時の検証に使う設定です。
+
+(setting-sync-fpanel-to-dialog)=
+
+### Sync FPANEL to DIALOG
+
+レイアウトを比較できるよう、Floating Panel と並べて同じ内容の Popup Dialog を開きます。
+
+---
+
+(settings-pie)=
+
+## Pie Menu
+
+Pie Menu の見た目と既定動作をまとめたタブです。Pie タイトルの有無、マウス位置の復元、Pie 内の追加スロット間隔がここで決まります。半径やしきい値などは Blender 標準のキー操作設定と共通で、同じ値をこのタブから一緒に変更できます。
+
+(setting-show-title)=
+
+### Show Title
+
+Pie Menu の上部にメニュー名を見出しとして描画するかを切り替えます。デフォルトで有効。
+
+(setting-restore-mouse-position)=
+
+### Restore Mouse Position
+
+Pie Menu のホットキーを離した後に、マウス位置を起動時の位置に戻すかを切り替えます。オフにすると、選択したスロットの方向にマウスが残ります。
+
+(setting-extra-pie-slot-gap-size)=
+
+### Extra Pie Slot Gap Size
+
+Pie の 8 方向以外（**上** / **下** の追加スロット 2 個）の間隔を指定します。
+
+(setting-animation-timeout)=
+
+### Animation Timeout (Blender)
+
+Pie Menu が開くときのアニメーション時間です。Blender 標準のキー操作設定と共有しています。
+
+(setting-initial-timeout)=
+
+### Initial Timeout (Blender)
+
+Pie Menu を開いてから入力受付までの遅延時間です。Blender 標準のキー操作設定と共有しています。
+
+(setting-menu-radius)=
+
+### Menu Radius (Blender)
+
+Pie Menu の半径です。Blender 標準のキー操作設定と共有しています。Pie Menu Editor 側で個別に [Radius](./pie_menu_editor.md) を指定すると、そのメニューに限りこの値が上書きされます。
+
+(setting-menu-threshold)=
+
+### Menu Threshold (Blender)
+
+スロット選択のしきい値（フリック判定距離）です。Blender 標準のキー操作設定と共有しています。
+
+(setting-menu-confirm)=
+
+### Menu Confirm (Blender)
+
+フリック確定のしきい値です。Blender 標準のキー操作設定と共有しています。
+
+関連: [Pie Menu Editor](./pie_menu_editor.md)
+
+---
+
+(settings-vector-menu)=
+
+## Vector Menu
+
+```{versionadded} 2.1
+```
+
+すべての [Vector Menu](vector_menu_editor.md) に共通の設定です。次にメニューを開いたときに反映されます。
+
+(setting-vector-menu-show-title)=
+
+### Show Title
+
+初期設定では中央にメニュー名を表示します。
+
+(setting-vector-menu-display-scale)=
+
+### Display Scale
+
+```{versionadded} 2.4
+```
+
+次に開くときから文字、アイコン、余白、子メニューをまとめて拡大・縮小します。初期値は **1.00**（100%）です。**1.50** にすると 150% で表示します。
+
+(setting-vector-menu-panel-opacity)=
+
+### Panel Opacity
+
+```{versionadded} 2.5
+```
+
+パネルの背景と展開したメニューの枠の不透明度です。初期値は **94%** です。
+
+(setting-vector-menu-maximum-slot-width)=
+
+### Maximum Slot Width
+
+```{versionadded} 2.2
+```
+
+長い項目名が「…」で省略されたら、幅の上限を上げます。初期値は **スロットの高さの 15 倍** です。隣の方向との間隔によっては、その手前で幅が制限されます。
+
+:::::{grid} 1 1 2 2
+:gutter: 2
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/slot-width-5.png
+:alt: 右のスロットで Apply Rotation & Scale が Apply R… と省略される。
+:loading: lazy
+:width: 100%
+
+**5**・末尾を省略
+:::
+::::
+
+::::{grid-item}
+:::{figure} /../../shared/_static/images/editors/settings/slot-width-15.png
+:alt: 同じスロットで Apply Rotation & Scale が最後まで表示される。
+:loading: lazy
+:width: 100%
+
+**15**（初期値）・全文を表示
+:::
+::::
+:::::
+
+**Visual Mode Entry**
+
+(setting-vector-menu-hold-dwell)=
+
+### Hold Dwell (ms)
+
+呼び出しキーを押したままポインターを止めると、初期設定では **200 ms** でメニューが表示されます。子メニューの上で止めて中に入るときも同じ待ち時間です。ホットキーの Hold モードの待ち時間は [Hold Mode Timeout](#setting-hold-mode-timeout) で設定します。
+
+**Visual Navigation**
+
+(setting-vector-menu-visual-low-speed-path)=
+
+### Visual Low Speed Path (px)
+
+子メニューに入るためにポインターを止めたとき、どの程度の動きまで許容するかを決めます。初期値は **14 ピクセル**です。
+
+**Gesture**
+
+(setting-vector-menu-min-mark-distance)=
+
+### Min Mark Distance
+
+方向の入力を始めるために中心から移動する最小距離です。初期値は **15** です。
+
+(setting-vector-menu-notification-duration)=
+
+### Notification Duration (s)
+
+```{versionadded} 2.2.1
+```
+
+ジェスチャーの実行結果を表示する時間です。初期値はフェードアウトを含めて **0.70 秒**です。**0** にすると表示しません。
+
+**Visual Selection**
+
+(setting-vector-menu-select-button)=
+
+### Select Button
+
+表示された項目を選ぶボタンです。初期値は **Left Mouse**（左ボタン）です。
+
+**Enum Presentation**
+
+(setting-vector-menu-enum-strategy)=
+
+### Enum Strategy
+
+```{versionchanged} 2.5
+既定値を **Virtual Nest** に変更（2.4 で **Hover Menu** を **Slot Buttons** に名称変更）。
+```
+
+**Virtual Nest**（初期値）では子メニューが開き、選択肢が 1 方向に 1 つずつ並びます。**Slot Buttons** ではスロット内にボタンが並びます。各スロットの **Enum Presentation** で **Global** を選ぶと、この設定に従います。上下の追加スロットは常に **Slot Buttons** です。
+
+---
+
+(settings-menu)=
+
+## Regular Menu
+
+Regular Menu（ドロップダウンメニュー）の開き方の既定値をまとめたタブです。マウスホバーでサブメニューを開くか、その遅延時間をここで設定します。
+
+(setting-open-on-mouse-over)=
+
+### Open on Mouse Over (Blender)
+
+メニュー項目にマウスを乗せただけでサブメニューを開くかを切り替えます。Blender 標準のキー操作設定と共有しています。
+
+(setting-top-level)=
+
+### Top Level
+
+トップレベルメニューが開くまでの遅延時間です。[Open on Mouse Over](#setting-open-on-mouse-over) が有効なときだけ意味を持ちます。
+
+(setting-sub-level)=
+
+### Sub Level
+
+サブメニューが開くまでの遅延時間です。[Open on Mouse Over](#setting-open-on-mouse-over) が有効なときだけ意味を持ちます。
+
+関連: [Regular Menu Editor](./regular_menu_editor.md)
+
+---
+
+(settings-popup)=
+
+## Popup Dialog
+
+Popup Dialog の既定値をまとめたタブです。Spacer の扱い、ジャンプボタンの表示、新規ダイアログの初期モード、Toolbar モードの最大サイズがここで決まります。
+
+(setting-use-spacer-separator)=
+
+### Use 'Spacer' Separator by Default
+
+空スロット（中身が空のスロット）を、デフォルトで **Spacer**（柔軟な余白）として扱うかを切り替えます。Off の場合は固定幅のセパレータになります。
+
+(setting-popup-editor-link-buttons)=
+
+### Editor Link Buttons
+
+```{versionadded} 2.0.5
+```
+
+[General タブの Editor Link Buttons](#setting-editor-link-buttons) と同じ設定です。
+
+(setting-default-popup-mode)=
+
+### Default Mode
+
+新規 Popup Dialog の既定モードを **Pie Mode** / **Popup Mode** から選びます。
+
+(setting-toolbars-max-width)=
+
+### Max Width (Toolbars)
+
+縦型 Toolbar モードの最大幅（ピクセル）です。デフォルトは 60。
+
+(setting-toolbars-max-height)=
+
+### Max Height (Toolbars)
+
+横型 Toolbar モードの最大高さ（ピクセル）です。デフォルトは 60。
+
+関連: [Popup Dialog Editor](./popup_dialog_editor.md)
+
+---
+
+(settings-modal)=
+
+## Modal Operator
+
+Modal Operator のマウス動作と、各プロパティ型ごとの「動かしたときの単位」をまとめたタブです。マウスをどの方向にどれだけ動かすと値がどれだけ変わるか、ここで全エディター共通の既定が決まります。個別の Modal Operator 側で上書きしたい場合は、その Modal の詳細設定で同じ値を設定できます。
+
+(setting-mouse-movement-direction)=
+
+### Mouse Movement Direction
+
+マウスをどの方向に動かしたときに値を変えるかを選びます（縦 / 横 / 距離 など）。Modal Operator 全体に影響します。
+
+(setting-mouse-threshold-int)=
+
+### Mouse Threshold (Int)
+
+INT プロパティで、値を **1 変えるのに必要なマウス移動量**（ピクセル）です。小さくすると敏感に、大きくすると粗くなります。
+
+(setting-mouse-threshold-float)=
+
+### Mouse Threshold (Float)
+
+FLOAT プロパティの同上です。プロパティの step 値に対する 1 単位分のマウス移動量を指定します。
+
+(setting-mouse-threshold-bool)=
+
+### Mouse Threshold (Bool)
+
+BOOL プロパティのトグルしきい値です。左にあるトグルで「BOOL に対してもしきい値を使うか」を切り替え、その状態でフィールドが有効になります。
+
+(setting-mouse-threshold-enum)=
+
+### Mouse Threshold (Enum)
+
+ENUM プロパティの項目切替しきい値です。左にあるトグルで「ENUM に対してもしきい値を使うか」を切り替え、その状態でフィールドが有効になります。
+
+(setting-modal-modern-display)=
+
+### Modern Display (Beta)
+
+```{versionadded} 2.4.1
+```
+
+Modal Operator の実行中の表示を、従来のテキスト表から 1 枚のカード表示へ切り替えます（試験機能・既定はオフ）。オンの間は、エディターのヘッダーに確定・取消の案内を出さなくなります。
+
+カードには上から次の内容が並びます。
+
+- **メニュー名と操作中のプロパティ**：大きく表示される現在値と、範囲内での位置。
+- **スロットごとの行**：対応キー（Blender のステータスバーと同じマウス・キーアイコン）、名前、現在値。入力を受けている間は、該当キーが押し込まれた見た目でハイライトされます。
+- **修飾キーと確定・取消キー**：マウス移動で数値を変えるスロットがあるときは {kbd}`Shift`（Precision）と {kbd}`Ctrl`（Snap）も並び、押している間だけ点灯します。
+
+カードの配置は直下の 3 項目で指定します（Modal Operator を始めたエディター基準で、Overlay タブの Alignment / Offset とは別設定です）。
+
+- **Alignment**：カードを置く角または辺（既定は **Bottom Left**）。
+- **Offset X** / **Offset Y**：エディター端からの距離。UI スケールが掛かります（既定は 60 / 40。Offset X の既定値は 3D Viewport のツールバーを避ける幅です）。
+
+:::{dropdown} 値の可視化と表示サイズの細部
+- プロパティをそのまま読むスロットでは、範囲付き数値はゲージバー、Boolean はチェックボックス、Enum は項目名とドットで表示します。Custom の表示値を持つスロットはその文字列のみ表示します。
+- {kbd}`Shift` / {kbd}`Ctrl` の案内は、その修飾キーを自身のホットキーに使っていないマウス移動の数値スロットがあるときだけ表示されます。
+- 色と文字サイズは Blender テーマと UI スケールに従い、Overlay タブの Font Size・色は使いません。
+- 開始元のエディターがカードより小さい場合（低い Timeline など）は隣のエディターへはみ出してウィンドウ内に収まり、ウィンドウより高い場合は収まる行数と残り件数を表示します。
+:::
+
+関連: [Modal Operator Editor](./modal_operator_editor.md)
+
+---
+
+(settings-stack-key)=
+
+## Stack Key
+
+```{versionadded} 2.4.1
+カーソル横のスロット表示と Show List on Hold の設定を追加。
+```
+
+Stack Key の設定です。実行したスロットの表示（**Display**）と、{ref}`Show List on Hold <stack-advanced-settings>` の一覧（**Show List on Hold**）を調整します。設定値は Overlay の設定と一緒に保存されます。
+
+(setting-overlay-stack-key-slot-display)=
+
+### Slot Display
+
+Stack Key が実行したスロットを、どこに表示するかを選びます。
+
+- **Left of Cursor**（既定）/ **Right of Cursor**：カーソルの横に 3 行（前のスロット・実行したスロット・次のスロット）を表示します。行はカーソルに追従し、{ref}`Display Time <setting-overlay-stack-key-display-time>` の間表示されます（**Quick Repeat** では続け押しの受付時間が終わるまで表示されるため、見えている間に押せば必ず次へ進みます）。
+- **Overlay Settings**：実行したスロットだけを、Overlay タブの **Alignment** と **Offset** の位置に **Duration**（Quick Repeat では受付時間）の間表示します。
+
+前後の行はスロット並びの隣を示すだけで、次に押したときに実行されるスロットの予告ではありません。
+
+:::{dropdown} カーソル横 3 行表示の見た目と挙動の細部
+- **見た目と色**：幅はその Stack Key で最長のスロット名に固定されるため、押すたびに揺れません。背景は Blender のメニューテーマ色（半透明）、文字サイズは UI 基準で、Overlay タブの Font Size・色は使いません。実行したスロットはやや大きくアクセント色で強調され、消えるときは枠と前後の行が先に薄れます。
+- **狭いエディター・モーダル中**：キーを押したウィンドウ内で、ヘッダーとサイドバーを避けてカーソルに追従します。開始時に収まらないときは **Overlay Settings** と同じ表示へ切り替わり、表示中に狭いエディター上を通る間は一時的に隠れます。モーダルオペレーターの実行中はその場に留まります。
+:::
+
+(setting-overlay-stack-key-display-time)=
+
+### Display Time
+
+Stack Key がスロットを実行した後、カーソルの横の 3 行を表示しておく時間（ミリ秒）です。範囲は 300〜5000、既定値は 500。**Quick Repeat** では続け押しの受付時間が終わるまで表示されます。
+
+**Slot Display** が **Overlay Settings** のときは Overlay の {ref}`Duration <setting-overlay-duration>` が使われます（ただし {ref}`Sticky Key Display <setting-sticky-key-display>` のカードが薄くなるまでの時間にもこの値を使うため、Sticky Key Display がオンの間は編集可能です）。
+
+(setting-overlay-stack-key-list-rows)=
+
+### Rows
+
+{ref}`Show List on Hold <stack-advanced-settings>` を有効にした Stack Key の一覧が、一度に表示する行数の上限です。範囲は 3〜40、既定値は 12。カーソルがあるエディターに収まらないときは入る行数だけ表示し、2 行も入らないときは一覧を出さずにキー解放時の短押しスロットを実行します。
+
+有効なスロットが表示行数を超えるときは、まだ続きがある端の次の行が薄く覗きます。次の操作で 1 行ずつ送れます。
+
+- **ホイール / トラックパッド**：一覧の上でマウスホイールまたは 2 本指スクロール（トラックパッドは Menu Map と同じく指の動きに追従し、OS のスクロール方向設定に従います）。
+- **端へのホバー**：最初または最後の行の外側半分（またはそのすぐ外）にポインターを置きます。内側半分ではスクロールしないため、端の項目もそのまま選べます。ホイール・トラックパッド操作後は、ポインターを動かすまで端ホバーでの自動スクロールを再開しません。
+
+(setting-overlay-stack-key-list-delay)=
+
+### Delay
+
+Show List on Hold を有効にした Stack Key を押してから、一覧が開くまでの時間（ミリ秒）です。範囲は 50〜2000、既定値は 200。これより早く離すと短押しとして扱われます。Hotkey Mode が Hold の待ち時間（{ref}`Hold Mode Timeout <setting-hold-mode-timeout>`）とは別の設定です。
+
+(setting-overlay-stack-key-list-scroll-speed)=
+
+### Scroll Speed
+
+最初または最後の行の外側半分にポインターを置いている間に、一覧を送る速さ（1 秒あたりの行数）です。範囲は 2〜40、既定値は 10。
+
+---
+
+(settings-developer)=
+
+## Developer
+
+開発・診断向けの設定です。普段の編集では使いません。Boot Config（起動オプション）、Logger（ログ）、Backup / Export 用の開発フラグ、Keymap Doctor、試験機能がここに集まります。
+
+**Boot Config**
+
+(setting-boot-config-open-folder)=
+
+### Open Boot Config Folder
+
+Boot Config が保存されているフォルダーを OS のファイルブラウザーで開きます。
+
+(setting-enable-import-pme-alias)=
+
+### Enable import pme Alias
+
+`sys.modules['pme']` を登録するかを切り替えます。外部スクリプトやアドオンから `import pme` で PME の公開 API にアクセスしたいときに有効化します。次回起動から反映されます。
+
+(setting-enable-init-log)=
+
+### Enable Init Log
+
+アドオン起動時の init 診断ログを記録するかを切り替えます。次回起動から反映されます。
+
+(setting-use-bundled-loader-manifest)=
+
+### Use Bundled Loader Manifest
+
+同梱の loader manifest を使った高速起動を有効にするかを切り替えます。manifest が見つからない / 壊れている場合は、動的検出に自動でフォールバックします。次回起動から反映されます。デフォルトで有効。
+
+(setting-auto-save-candidate-on-startup)=
+
+### Auto-Save Candidate on Startup
+
+起動成功後に、動的検出で得たモジュール順を candidate manifest として `loader_manifest.json` の隣に自動保存するかを切り替えます。loader manifest の整備フローで使います。
+
+**Logger**
+
+(setting-logger-open-folder)=
+
+### Open Log Folder
+
+ログの出力フォルダーを OS のファイルブラウザーで開きます。
+
+(setting-logger-use-colors)=
+
+### Use Colors
+
+コンソール出力に色を付けるかを切り替えます。デフォルトで有効。
+
+(setting-logger-file-output)=
+
+### File Output (JSONL)
+
+セッションごとに JSONL ログファイルを書き出すかを切り替えます。
+
+(setting-logger-keep-last)=
+
+### Keep Last
+
+メモリ上のリングバッファに残す最近ログの件数です。範囲は 0〜5000、デフォルトは 200。
+
+(setting-logger-categories)=
+
+### Logger Categories
+
+カテゴリ別にログの有効/無効と Log Level を設定します。出荷時の既定では、内部・開発系カテゴリは Off、ユーザー向けの `user_exec` だけが On で警告／エラーを拾います。
+
+(setting-logger-apply-level)=
+
+### Apply Level / Apply to All
+
+選んだ Log Level を**すべてのカテゴリに一括適用**します。プルダウンでレベルを選び、`Apply to All` ボタンで反映します。
+
+**Backup**
+
+(setting-overwrite-backup-file)=
+
+### Overwrite Backup File
+
+[Auto Backup](#setting-auto-backup) で作るバックアップを、タイムスタンプ別ではなく**単一ファイルに上書き**する形で保存するかを切り替えます。
+
+**Export**
+
+(setting-sort-exported-menus)=
+
+### Sort Exported Menus by Name
+
+メニューを Export するときに、メニュー名でソートして書き出すかを切り替えます。Off の場合は PME 内部の順序を保ったまま書き出します。
+
+**Sticky Key**
+
+(setting-sticky-key-display)=
+
+### Sticky Key Display
+
+```{versionadded} 2.4.1
+```
+
+Sticky Key が実行したスロットを画面上のカードで表示します。キーを押した瞬間と離した瞬間が画面録画などでも確認できます（試験機能・既定はオフ）。
+
+- **押下時**：キーを押したエディター内（Overlay タブの {ref}`Alignment <setting-overlay-alignment>` と Offset X / Y の位置）に **On Press** のスロット名カードが押し込まれた形で現れ、押している間は右端のインジケーターが点灯します。
+- **保持中**：Stack Key の {ref}`Display Time <setting-overlay-stack-key-display-time>` を過ぎると半透明になり、作業を妨げません。
+- **解放時**：**On Release** のスロット名に切り替わって元の高さへ戻り、まもなく消えます。
+
+:::{dropdown} 表示形式と表示されない条件
+- 名前のないスロットではメニュー名を表示します。カードの形と色は Stack Key の行と共通で、Overlay タブの Font Size と色は使いません。
+- Macro Operator から実行したとき、Vector Menu のスロットから実行して Vector Menu が開いたままのとき（Vector Menu 側が表示するため）、および **On Press** が `return_value` で即時終了したときは表示しません。
+:::
+
+**Keymap Doctor**
+
+(setting-keymap-diagnostics)=
+
+### Keymap Doctor
+
+**Scan Keymaps** は、各 PME Hotkey を現在有効な Blender の user keymap と比較し、同じキーマップ内の競合を表示します。あわせて、空の PME キーマップ項目、`active` layer に焼き付いた可能性がある PME 項目、判定を完了できなかった Hotkey も確認できます。
+
+異なる Hotkey Mode、異なる CHORD、mouse modifier など、PME の dispatcher が意図どおり振り分ける組み合わせは競合件数に含めず、情報として区別します。同じ Hotkey Mode や同じ CHORD の重複、余分な ghost 項目は競合として残ります。
+
+スキャン、概要のコピー、レポートの出力はキーマップを変更しません。**Clean Up Empty Items** が削除するのは、空だと確認できた PME 項目だけです。競合項目は自動的に変更・削除されません。
+
+---
+
+## 参考
+
+- [エディターの共通要素](./editor_common_elements.md)
+- {ref}`Hotkey 設定 <hotkey-editor>`
+- [起動オプション](../reference/boot_options.md)
+- [Developer Options](../reference/developer_options.md)
+- [ファイルの保存場所](../reference/file_locations.md)

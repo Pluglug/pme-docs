@@ -1,0 +1,98 @@
+```{warning}
+このページの一部は[元のドキュメント](https://archive.blender.org/wiki/2015/index.php/User:Raa/Addons/Pie_Menu_Editor/)からの移植です。順次内容を更新しています。
+```
+
+(ui-customization)=
+
+# UI Customization
+
+## パネルをまとめる
+
+Popup Dialog や Blender の既存パネルを、指定したエディターのサイドバーにまとめられます。作成・配置・親子関係の設定は [Side Panel Editor](side_panel_editor.md) を参照してください。
+
+---
+
+## 不要なパネルを隠す
+
+既存のパネルをグループ単位で非表示にできます。対象の追加と元の表示への戻し方は [Hiding Unused Panels](hiding_unused_panels.md) を参照してください。
+
+---
+
+(pme-menu-panel-extension)=
+
+## Menu/Panel Extension
+
+Blender の既存メニュー・パネル・ヘッダーに、自分のメニューを差し込む機能です。  
+PME 2.0.0 で再設計され、差し込み先 (Target) / 位置 (Side) / 順序 (Order) を専用のプロパティで管理する形になりました。同じ Target に複数のメニューを重ねて Poll で出し分けることもできます。
+
+**機能の詳細・操作手順は [Interactive Panels と Extend Panel](interactive_panels.md) に集約しました。**
+
+- **Popup Dialog** の Extend 設定 → [Popup Dialog Editor](popup_dialog_editor.md)
+- **Regular Menu** の Extend 設定 → [Regular Menu Editor](regular_menu_editor.md)
+
+[roaoao の動画一覧](../reference/original_author_videos.md)より。旧版の UI・手順を扱う参考動画です。
+
+:::{dropdown} Extending Panels in Blender
+:open:
+
+<div class="video-container pme-reference-video">
+  <iframe src="https://www.youtube.com/embed/iO9PzLX6EDQ" title="Extending Panels in Blender" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Extending Panels in Blender — YouTube で開く](https://www.youtube.com/watch?v=iO9PzLX6EDQ)
+:::
+
+
+---
+
+(pme-toolbar)=
+
+## PME Toolbar
+
+```{admonition} 注意
+:class: warning
+
+Blender 4.3 以降では動作しなくなっています。現在修正を進めています。
+```
+
+PME では、*User Preferences* エリアの幅または高さを最小限に縮めることで、ツールバーとして利用できます。
+
+![PME Toolbar](/../../shared/_static/images/original/toolbars/pme_toolbars.gif)
+
+[roaoao の動画一覧](../reference/original_author_videos.md)より。旧版の UI・手順を扱う参考動画です。
+
+:::{dropdown} Toolbars in Blender 2.79
+
+<div class="video-container pme-reference-video">
+  <iframe src="https://www.youtube.com/embed/PB3wtlZ6AaM" title="Toolbars in Blender 2.79" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Toolbars in Blender 2.79 — YouTube で開く](https://www.youtube.com/watch?v=PB3wtlZ6AaM)
+:::
+
+
+### 命名規則
+
+ツールバーに表示する Popup Dialog は、メニュー名で指定します。
+
+```text
+Toolbar <Screen Name> <Position>
+```
+
+*Screen Name* と *Position* は省略可能です。*Position* には *Left*、*Right*、*Top*、*Bottom* のいずれかを指定します。
+
+### 設定例
+
+| 例 | 説明 |
+|---------|-------------|
+| `Toolbar Top` | 全スクリーン共通の上部ツールバー |
+| `Toolbar UV Editing Right` | *UV Editing* スクリーン専用の右ツールバー |
+| `Toolbar 3D View Full` | *3D View Full* スクリーン専用のツールバー（位置指定なし） |
+
+### 保存方法
+
+ツールバーの中身は *User Preferences* に、位置とサイズは `.blend` ファイルに保存されます。ツールバーを保持するには、Blender の Preferences 保存とスタートアップファイルの保存（{menuselection}`File --> Defaults --> Save Startup File`）の両方を行ってください。
+
+Blender は既定で `.blend` ファイル内の UI レイアウトを読み込みます。現在の UI（ツールバーを含む）を保ったままファイルを開くには、ファイル読み込み時の *Load UI* オプションをオフにします。
+
+![PME Load UI option](/../../shared/_static/images/original/toolbars/pme_load_ui.png)

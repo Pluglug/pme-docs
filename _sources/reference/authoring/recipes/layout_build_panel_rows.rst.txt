@@ -1,0 +1,64 @@
+:vocab: developer-facing
+
+.. _authoring-recipe-build-panel-rows:
+
+=================================
+Build a panel from a list of rows
+=================================
+
+.. py:currentmodule:: pme.editing
+
+Create a Floating Panel with two rows of buttons in one call, then add a row
+below them.
+
+.. code-block:: python
+
+   panel = pme.create_pm(pme.PmCreationSpec("FPANEL", name="View Tools")).pm_uid
+
+   # A new Floating Panel has one row with an empty button. The first row uses it.
+   built = pme.editing.add_rows(panel, [
+       [{"mode": "PROP", "name": "Snap", "prop": "C.scene.tool_settings.use_snap"}],
+       {"settings": {"size": "LARGE"}, "items": [
+           {"mode": "COMMAND", "name": "Frame", "cmd": "bpy.ops.view3d.view_selected()"},
+           "COLUMN",
+           {"mode": "COMMAND", "name": "All", "cmd": "bpy.ops.view3d.view_all()"},
+       ]},
+   ])
+   assert built["status"] == "committed", built["diagnostics"]
+
+   # The result has the UIDs for later changes.
+   frame_uid, all_uid = built["rows"][1]["slot_uids"]
+   pme.editing.add_rows(
+       panel, [[{"mode": "COMMAND", "name": "Camera", "cmd": "bpy.ops.view3d.view_camera()"}]],
+       after_row_ref=built["rows"][1]["row_ref"],
+   )
+
+Convert a dialog
+================
+
+The rows of a Pop-up Dialog have the same form, so they can be added to a
+Floating Panel. A row that cannot be copied exactly, such as a Layout Panel row,
+is marked ``unsupported``.
+
+.. code-block:: python
+
+   rows = pme.editing.read_row_inputs(dialog)["rows"]
+   not_copied = [row["unsupported"]["message"] for row in rows if "unsupported" in row]
+   copy = pme.create_pm(pme.PmCreationSpec("FPANEL", name="Dialog as Panel")).pm_uid
+   pme.editing.add_rows(copy, [row for row in rows if "unsupported" not in row])
+
+Check
+=====
+
+* ``pme.editing.read_pm(panel)["rows"]`` has three rows, and
+  ``pme.editing.read_row_inputs(panel)["rows"]`` returns them with their items.
+* Each :py:func:`add_rows` result has ``status == "committed"``. Its
+  ``diagnostics`` list values that the save did not keep.
+
+Functions used
+==============
+
+* :py:func:`pme.create_pm`
+* :py:func:`add_rows`, see :ref:`authoring-layout-row-inputs`
+* :py:func:`read_row_inputs`
+* :py:func:`read_pm`, see :ref:`authoring-layout-rows`

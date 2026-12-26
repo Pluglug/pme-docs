@@ -1,0 +1,344 @@
+(property-editor)=
+
+# Property Editor
+
+**Property Editor** defines values for checkboxes, number fields, text fields, and choices. A setting created here is called a **PME Property**. Use it to share menu state or calculate and display values from existing data.
+
+**One Property menu defines one property.** Create separate Property menus for separate values. Enum items and Getter / Setter fields all configure that same property.
+
+| Goal | Feature |
+|---|---|
+| Define your own Boolean, number, string, or choices | **Property Editor**, on this page |
+| Display an existing Blender setting in a menu | [Property slot](common/slot_types/property.md) |
+| Combine several settings or conditions in one switch | [Property Stack](property_stack_editor.md) |
+| Change displayed or executed content by mode or other conditions | [Context Router](context_router_editor.md) |
+
+For configurations migrated from 2.0 or earlier, also see {ref}`Property ID and migration <property-id>`.
+
+## Interface and editing workflow
+
+```{raw} html
+:file: common/_property_editor_overview_map.html
+```
+
+1. {ref}`Name and basic controls <property-basic>`
+2. {ref}`Advanced settings <property-advanced>`
+3. {ref}`Type and value settings <property-types>`
+4. {ref}`Preview / Property ID <property-id>`
+
+Choose a type and initial value; configure storage or Getter / Setter if needed. Finally, check the actual value and reference path in Preview.
+
+(property-basic)=
+
+## Name and basic controls
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 28;--crop-offset:-5.78661844%">
+<img src="../_static/images/editors/overview/property-bevel-weight-blender-5-2.png" width="663" height="553" alt="pp_mean_edge_bevel_weight name, enabled state, and advanced settings controls.">
+</div>
+<figcaption>Name and basic controls in this example.</figcaption>
+</figure>
+```
+
+Shared controls include enabled state, menu selection, name, tags, and advanced settings. See {ref}`selected menu settings <overview-selected>`. The display name is separate from Property ID. This type has no standalone hotkey settings.
+
+## Create and use a property
+
+1. Add **Property** from **＋** in PME's menu list.
+2. Choose a display name and type, then set **Default Value**. Getter / Setter are unnecessary for simple value storage.
+3. Edit the current value in **Preview**. Default Value is the initial value; Preview accesses the actual value.
+4. Copy the reference path with Preview's copy button. Lock the Property ID before using it in scripts to retain the same ID after renaming.
+5. Reference this Property from another menu's **Menu** tab, or use the copied path in a **Property** slot or script.
+
+For example, a Boolean named `My Toggle` with default storage may have the path `props().my_toggle`. Duplicates and other circumstances can change the actual ID, so **use Preview's path rather than guessing from the display name**.
+
+(property-advanced)=
+
+## Advanced settings
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 180;--crop-offset:-11.39240506%">
+<img src="../_static/images/editors/overview/property-bevel-weight-blender-5-2.png" width="663" height="553" alt="pp_mean_edge_bevel_weight advanced settings: storage, Getter / Setter code, and Property Size.">
+</div>
+<figcaption>Advanced settings in this example.</figcaption>
+</figure>
+```
+
+Configure storage, Restore Default Value, Getter / Setter / On Update / On Init, Property Size, and related settings. Available settings vary by type. See the detailed sections below for storage and execution behavior.
+
+(property-types)=
+
+## Property types
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 199;--crop-offset:-44.30379747%">
+<img src="../_static/images/editors/overview/property-bevel-weight-blender-5-2.png" width="663" height="553" alt="pp_mean_edge_bevel_weight type and value settings: initial value, range, and display. This example is Float.">
+</div>
+<figcaption>Type and value settings in this example.</figcaption>
+</figure>
+```
+
+| Type | Example values | Main settings |
+|---|---|---|
+| {guilabel}`Boolean` | `False` / `True` | Default Value |
+| {guilabel}`Int` | `0`, `12` | Default Value, Min Value, Max Value, Step, Subtype |
+| {guilabel}`Float` | `0.0`, `0.25` | Int settings plus Precision and Unit |
+| {guilabel}`String` | `""`, `"render"` | Default Value, Subtype |
+| {guilabel}`Enum` | Identifiers of defined items | Items, Default Value, Multi-Select, Expand, Horizontal Layout |
+
+### Numbers and vectors
+
+For Boolean / Int / Float, set {guilabel}`Property Size` in advanced settings to **1–32**. Size 1 is a scalar; larger sizes are vectors with that many components. A Float with Size 3, for example, has three components. String / Enum do not offer this setting.
+
+- **Min Value / Max Value** define the lower and upper bounds.
+- **Step** controls numeric input adjustment. For Float, it does not specify the number of decimal places displayed.
+- **Precision** sets Float display precision from **0–6**.
+- **Subtype / Unit** select display and units appropriate to the value's meaning. Choices vary by type.
+
+For colors or directions, combine Float component count with Subtype. Increasing the component count alone does not define the value's meaning. After changing type or Property Size, also check Default Value and the shape of values used in scripts.
+
+### Enum identifiers and display labels
+
+Add choices with {guilabel}`Add Slot` under {guilabel}`Items`. An item name can use `identifier|display label`.
+
+| Item name input | Value used in scripts | Display |
+|---|---|---|
+| `LOW` | `"LOW"` | LOW |
+| `HIGH\|High Quality` | `"HIGH"` | High Quality |
+
+Without `|`, the same string is used as identifier and label. Use short, unique identifiers without spaces, such as `LOW` / `HIGH`. Use the identifier (such as `"HIGH"` above), not the display label, when assigning values from scripts.
+
+With {guilabel}`Multi-Select` off, the value is one identifier; with it on, a set of identifiers. Selecting both items above gives `{"LOW", "HIGH"}`. {guilabel}`Expand` exposes the choices as individual controls; {guilabel}`Horizontal Layout` changes their arrangement.
+
+(property-id)=
+
+## Property ID and migration
+
+```{versionadded} 2.1
+Separated display names from Python **Property IDs**, with editing and locking in Preview.
+```
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 99;--crop-offset:-81.73598553%">
+<img src="../_static/images/editors/overview/property-bevel-weight-blender-5-2.png" width="663" height="553" alt="pp_mean_edge_bevel_weight Preview and Property ID: current value and script reference path.">
+</div>
+<figcaption>Preview / Property ID in this example.</figcaption>
+</figure>
+```
+
+The **display name** is shown to users; **Property ID** is used by Python. PME 2.1 distinguishes these for both PME Property and Property Stack.
+
+### Valid IDs
+
+| Constraint | Details |
+|---|---|
+| Length | **1–63 characters**. Only ASCII is allowed, so character and byte counts are equal |
+| First character | ASCII letter `A–Z` / `a–z` |
+| Later characters | ASCII letters, digits, or underscore `_` |
+| Reserved names | Python keywords such as `class`, plus `keys` / `values` / `items` / `get` |
+| Invalid examples | `1_toggle`, `_toggle`, `my-toggle`, `My Toggle`, `é_toggle` |
+| Valid examples | `my_toggle`, `quality2`, `MyToggle` |
+
+These are **Property ID restrictions**, separate from display-name or String-value rules. Display names can contain spaces and non-ASCII characters. An automatically generated ID is not necessarily a transliteration of that name.
+
+### Edit and Lock in Preview
+
+Use Preview's pencil button to open {guilabel}`Edit Property ID` and edit the ID and Lock state. Normally the ID follows display-name changes. **Lock an ID before using it in scripts or copied paths** to avoid later reference changes when renaming.
+
+```{figure} /../../shared/_static/images/editors/property_editor/property-id-locked.png
+:alt: Property Editor shows the display name Shared Toggle and the locked path props().my_toggle.
+:width: 480px
+
+Blender 5.1.0 / PME 2.1.0-beta.6. Locking My Toggle's ID before renaming it Shared Toggle keeps the reference path props().my_toggle. Preview is on while Default Value is off.
+```
+
+Lock prevents automatic ID changes; it does not prevent editing the value or display name. If you edit the ID itself, review copied paths and scripts. PME does not rewrite strings inside arbitrary Python code.
+
+### Configurations from 2.0 or earlier
+
+During migration, an old name that is valid as an ID is automatically locked to preserve references. If spaces or other characters require a new ID, update scripts to the current path shown in Preview.
+
+Older `props("display name")` examples may retain read compatibility in some cases, but cannot write by display name. New code should use the **current Property ID** for both reading and writing.
+
+## Value storage
+
+Click {guilabel}`Store in Addon Preferences` in advanced settings to choose a storage type.
+
+| Storage | Value owner | Use |
+|---|---|---|
+| {guilabel}`Store in Addon Preferences` | Shared PME storage | Share a setting across menus |
+| {guilabel}`Store in Scene Instances` | Each Scene | Keep separate values per Scene |
+| {guilabel}`Store in Object Instances` | Each Object | Keep separate values per Object |
+| Other types | Each data instance of the selected type | Choose an appropriate owner, such as Material or Mesh |
+
+Save Blender Preferences for Addon Preferences values, or the `.blend` containing Scene / Object data for values owned by that data. Exporting menu definitions as JSON backs up menu structure only, not the current values stored on Scenes or Objects.
+
+With Object or similar storage, Preview's path may point to a specific data item. Using that path edits that item. To operate on the active Object, check its existence and design target selection accordingly. Changing storage does not migrate existing values to the new owner; check the value again afterward.
+
+### Restore Default Value
+
+Available only for Addon Preferences storage. When enabled, PME initialization discards the saved value and starts from Default Value. When disabled, it uses the saved value. It does not reset the value every time you use Preview.
+
+### If Preview cannot show a value
+
+| Display | Check |
+|---|---|
+| `Property is disabled` | Enable the Property in the menu list |
+| `Property ID could not be registered` | Check ID restrictions and duplicates, type, and callback settings |
+| `Registered - preview path unavailable` | Check whether data for the selected storage exists. Registration can succeed without a suitable Preview target |
+| `Property ID is not registered` | Check enabled state and whether the Property ID registered successfully |
+
+IDs shown in these states cannot be used as reference paths yet; resolve the issue above before copying the path.
+
+## Use from menus or scripts
+
+The examples below assume an existing Boolean with Addon Preferences storage and Property ID `my_toggle`.
+
+Reference path for a **Property slot**:
+
+```python
+props().my_toggle
+```
+
+Turn the value on in a **Command slot**:
+
+```python
+props().my_toggle = True
+```
+
+Display a checkbox in a **Custom slot**:
+
+```python
+L.prop(props(), "my_toggle", text="Shared Toggle")
+```
+
+`props()` is a helper in PME's script environment. Pasting it into Blender's Python Console does not ensure that the same name is available.
+
+| Syntax | Meaning |
+|---|---|
+| `props()` | Gets the Addon Preferences value storage |
+| `props().my_toggle` | Reads the value with ID `my_toggle` |
+| `props().my_toggle = True` | Writes the value with ID `my_toggle` |
+| `props("my_toggle")` | Reads by ID string; returns `None` if not found |
+| `props("my_toggle", True)` | Writes by ID string; returns `True` when accepted, or `False` for cases such as an unregistered target |
+
+`props()` does not automatically locate Object / Scene values, nor does passing an unknown ID define a new property.
+
+When the second argument, `value`, is `None`, the operation reads rather than writes.
+Assignments of the wrong type can raise exceptions.
+When using a custom Setter, verify the resulting value at its storage location even when the call returns `True`.
+
+(property-callbacks)=
+
+## Getter / Setter / On Update / On Init
+
+```{versionadded} 2.4
+Setter and On Update can read the input event `E` when changing values from a Vector Menu or Floating Panel.
+```
+
+Open **Advanced Settings** (the gear) to see the four callbacks above **Preview**. Click a heading to expand it, or drag across the arrows to open or close several sections. A Python icon marks an existing callback. An empty circle means you can open the section and add one. Opening a section leaves the code unchanged.
+
+In Preferences on Blender 5.2 or later, enable {ref}`Multi-line Command Editor <setting-multiline-command-editor>` to edit multiple lines. Press {kbd}`Shift+Enter` for a new line, {kbd}`Enter` to apply the edit, or {kbd}`Esc` to cancel. Older versions, popup editors and the disabled setting use a single-line field.
+
+For a Boolean Getter that checks whether the active object is selected, paste the following code as written. Start at the left margin and indent only the body of the `if` statement.
+
+```python
+obj = C.active_object
+if obj is None:
+    return False
+return obj.select_get()
+```
+
+If you confirm code with a syntax error, PME keeps the text. Click the red warning on the heading to read the cause, even when the section is collapsed.
+
+Add callbacks in advanced settings only when reading or writing needs custom behavior. Callbacks also change how the value is stored.
+
+| Configuration | Use |
+|---|---|
+| No Getter / Setter | PME stores an ordinary value. Start here for a simple custom setting |
+| Getter only | Computes a value from other data; the property is read-only |
+| Getter and Setter | Defines custom read and write behavior |
+| Setter only | Not allowed; add a Getter first |
+
+Getter cannot be removed while Setter exists. Remove Setter first to return to standard storage behavior.
+
+### Calls and variables
+
+| Callback | Called when | Specific variables / return |
+|---|---|---|
+| **Getter** | Reading the value, including UI redraw | `self` is the value owner; use `return` to return the value |
+| **Setter** | Writing the value | `self` is the owner; `value` is the incoming value. No return value is needed |
+| **On Update** | Additional processing after a value update | `self` is the owner. Read needed values from it rather than assuming Setter's `value` is available |
+| **On Init** | Property initialization | No `self` / `value`. Runs after successful registration when the property is enabled |
+
+In these callbacks, `menu` is the **Property ID** and `pm_name` is the **current display name**.
+
+When a Vector Menu or Floating Panel writes the value in response to an input, Setter and On Update can read that input as `E`. For example, `E.shift` is `True` when Shift was held as the direction or button was confirmed. When Blender writes the value (such as from a Pie Menu, Popup Dialog, or Preview), PME has no input to pass, so `E` may be missing or reflect an earlier input. Read it with `globals().get('E')` if the same property is also used there. Because Getter runs on every redraw, avoid basing its result on `E`.
+
+### Example: store a Boolean yourself
+
+This minimal example reads and writes a Boolean using data on the same owner, without changing storage. For ordinary Boolean storage, leaving callbacks unset is simpler.
+
+Getter:
+
+```python
+return self.get(menu, False)
+```
+
+Setter:
+
+```python
+self[menu] = value
+```
+
+`self` is PME storage for Addon Preferences, or the relevant Object for Object storage. The pair above reads and writes the same key on the same owner.
+
+With Addon Preferences storage, reading `props(menu)` inside Getter or calling `props(menu, value)` inside Setter invokes the same property again. **Operate on stored data or another explicit target instead of recursively accessing the property itself.** With Object / Scene storage, `props()` does not read or write that owner's value either.
+
+### Return values and execution requirements
+
+Getter must return a value matching the configured type and component count.
+
+| Type | Getter return value |
+|---|---|
+| Boolean / Int / Float / String | A value compatible with `bool` / `int` / `float` / `str` |
+| Vector | A sequence of Property Size components, each matching the type |
+| Enum | A defined identifier or its corresponding integer value |
+| Multi-Select Enum | A set of defined identifiers or the corresponding bit value |
+
+`None` and unknown Enum identifiers are invalid. If Getter raises an error, returns an invalid value, or reads recursively, PME may display a fallback such as the default value. Check the console output to confirm Getter ran cleanly.
+
+Getter runs repeatedly on redraw, so keep it read-only instead of creating objects, switching modes, or writing files. If it requires an Object selection or specific editor, define a fallback result. **On Init** runs during initialization rather than a menu interaction, so avoid code that relies on an originating editor area.
+
+## Verify behavior
+
+- **Standard storage**: change Preview and check that referencing menus show the same value.
+- **Stable ID**: after Lock, rename the property and check that the copied path still reads the same value.
+- **Per-owner values**: create two Objects or Scenes and check that changing one does not unintentionally affect the other.
+- **Custom callbacks**: test normal operation, missing targets, and different modes. Verify Setter results at the storage location.
+- **Save and restart**: save Preferences or the `.blend`, then check that values after restart agree with Restore Default Value.
+
+```{admonition} Related pages
+:class: seealso
+
+- [Common Editor Elements](editor_common_elements.md)
+- [Property slot](common/slot_types/property.md)
+```
+
+## Reference videos (original author's channel)
+
+From [roaoao's videos](../reference/original_author_videos.md). These show an older interface and workflow.
+
+:::{dropdown} Property Editor for Blender
+:open:
+
+<div class="video-container pme-reference-video">
+  <iframe src="https://www.youtube.com/embed/xQ-ETd8xacA" title="Property Editor for Blender" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Property Editor for Blender — Open on YouTube](https://www.youtube.com/watch?v=xQ-ETd8xacA)
+:::
