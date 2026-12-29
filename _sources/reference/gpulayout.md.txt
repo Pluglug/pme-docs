@@ -1,0 +1,207 @@
+(gpulayout)=
+
+# GPULayout Members
+
+```{versionadded} 2.0
+Introduced GPULayout alongside Floating Panel, with supported members expanded across 2.1–2.5.
+```
+
+This page lists the [Blender `UILayout`](https://docs.blender.org/api/current/bpy.types.UILayout.html) members supported in {ref}`Floating Panels <floating-panel-editor>` and {ref}`Vector Menus <vector-menu-editor>`, including those available through `L` in Custom slots.
+
+Arguments and appearance may differ from Blender’s standard UI depending on placement and property type. To see where controls are missing, enable {ref}`Show Unsupported Layout Notices <setting-show-unsupported-layout-notices>`.
+
+(gpulayout-layout)=
+
+## Layout and spacing
+
+| Member | Use |
+|---|---|
+| [`row()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.row) | Arrange items horizontally. |
+| [`column()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.column) | Stack items vertically. |
+| [`column_flow()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.column_flow) | Fill columns from top to bottom. |
+| [`grid_flow()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.grid_flow) | Arrange items in a grid. |
+| [`box()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.box) | Group items in a box with padding. |
+| [`split()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.split) | Divide the available width by a given ratio. |
+| [`separator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.separator) | Insert a gap or a dividing line. |
+| [`menu_pie()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu_pie) | Spread up to eight items around a {ref}`Vector Menu using one directional slot <vector-pie-body>`. |
+
+(gpulayout-properties)=
+
+## Property controls
+
+| Member | Use |
+|---|---|
+| [`prop()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop) | Show a checkbox, number field, color swatch or other control based on the property type. See {ref}`gpulayout-property-shortcuts`. |
+| [`prop_search()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_search) | Search for a value in a collection. |
+| [`prop_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_enum) | Make a button for one enum choice. |
+| [`props_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.props_enum) | Show all enum choices as separate items. |
+| [`prop_menu_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_menu_enum) | Open the enum choices in a menu. |
+| [`prop_tabs_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_tabs_enum) | Switch between enum choices using tabs. |
+| [`prop_with_menu()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_with_menu) | Open a custom menu from a single-choice enum field. |
+| [`prop_with_popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_with_popover) | Open a panel from a single-choice enum field or a color swatch. |
+| [`prop_decorator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_decorator) | Place a keyframe button separately from the value field. |
+
+(gpulayout-property-shortcuts)=
+
+## Property controls and shortcuts
+
+In a Floating Panel or Vector Menu, hover over a field created with `L.prop()` or a Property slot.
+While typing, Backspace deletes text. Clear a number field and press Enter to reset just that component.
+
+### Shortcuts from Blender’s keymap
+
+The table shows the default Blender keymap. Change or disable these keyboard shortcuts in **Preferences → Keymap → User Interface**.
+
+| Default shortcut | Action on the field under the pointer |
+|---|---|
+| Backspace | Reset the field to its default. This includes all three Location components or the entire swatch with alpha. |
+| E | Start the eyedropper from a color swatch or an inline picker. |
+| Ctrl+Shift+C | Copy the data path. Hold Alt as well to copy the full path. |
+| I / Alt+I | Insert or update a keyframe / delete it at the current frame. Over Location X, this targets XYZ on that object only. |
+| Shift+Alt+I | Clear keyframes for this property across all frames. |
+| K / Alt+K | Add the property to an editable keying set / remove it. |
+| Ctrl+D / Ctrl+Alt+D | Add a driver and open its settings / remove the driver. |
+
+To reset only Location X, turn off **All** in the keymap entry for reset. You can do the same for keyframe insertion.
+
+### Built-in field controls
+
+These gestures depend on the field and whether you are editing it. To keep the arrows visible on number fields, enable **Preferences → Interface → Editors → Numeric Input Arrows**.
+
+| Gesture | Result |
+|---|---|
+| Enter over a field | Toggle a checkbox, open a dropdown or start editing a number or text field. |
+| Tab / Shift+Tab while typing | Confirm the edit and move to the next / previous editable number or text field in the same layout. |
+| Click the center of a number field or Ctrl-click a slider | Enter a value or expression such as `sqrt(9)` or `2m+30cm`. Enter confirms and Esc cancels. |
+| Click the ends of a number field | Step down or up. In Blender 5.3 and later, Shift reduces the step to one tenth (minimum 1 for integers) and Ctrl snaps floating-point values. In 5.2 and earlier, Ctrl-click enters text. Sliders have no arrows. Press Minus to reverse the sign. |
+| Drag a number horizontally | Hold Shift for finer control or press Ctrl during the drag to snap. |
+| Drag vertically across number fields | Release to type one value into all selected fields. Keep holding the button and drag horizontally to adjust values such as Scale proportionally. |
+| Ctrl+C / Ctrl+V | Copy / paste a value. Over Location Y this affects Y alone. Hold Alt as well for XYZ. While editing, the shortcuts act on the text selection. Cmd also works on macOS. |
+| Ctrl-scroll over a closed field | Step a number or filename sequence, toggle a checkbox, switch options or adjust a swatch’s brightness. List navigation takes precedence. |
+| Up/Down or scroll in an open dropdown | Move through the options. Home and End jump to the first and last. Press Enter or Space to confirm, or use a number or assigned letter to select directly. |
+| Click a collision collection | Select that collection alone. Hold Shift to add it to the selection or remove it. |
+| Drag across keyframe buttons | Insert or delete keys at the current frame, following the first button. On Blender 5.2, PME also follows the 5.3 behavior and skips unkeyed fields during deletion. |
+| Backspace over the color wheel / vertical bar | The wheel resets saturation and the bar resets brightness. Alpha stays the same. This shortcut is unavailable on square pickers. |
+
+In a Vector Menu, you can release the menu shortcut while typing in a field. The menu then closes when you confirm or cancel.
+
+### Editing several objects with Alt
+
+Try selecting two objects with X locations of 1 m and 4 m.
+
+- To **set the same value**, Ctrl+Alt-click the center of Location X and enter 7 m. Both objects move to 7 m.
+- To **keep the spacing**, Alt-drag by 1 m from the original positions. The objects move to 2 m and 5 m.
+- Alt-click a checkbox or dropdown. You can release Alt once the dropdown opens.
+- For text, hold Alt **when confirming** the edit. Blender adds a suffix such as `.001` when names must be unique. To clear object references across the selection, Alt-click the × button.
+
+### Drivers and search fields
+
+Type `#frame` into a single number field to create a driver. The next time you open that field, edit the expression directly, for example `frame+5`.
+Copying a field with a scripted driver copies its expression. You can paste a numeric expression that evaluates to a number into an existing scripted driver. Open the field to edit expressions that use `frame` or variables.
+
+Click a text field that supports suggestions to open Blender’s search field. If an empty object field shows an eyedropper, click it to open Blender’s own field. Click its eyedropper to pick from the 3D Viewport. You cannot drop an object directly onto the field from the Outliner.
+
+(gpulayout-operators)=
+
+## Operators and context
+
+| Member | Use |
+|---|---|
+| [`operator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator) | Add a button that runs an operator. Set its arguments on the returned object. |
+| [`operator_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_enum) | Add a button for each fixed choice of an operator’s enum argument. |
+| [`operator_menu_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_menu_enum) | Choose an enum argument from a menu and run the operator. |
+| [`operator_menu_hold()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_menu_hold) | Click to run the operator. In the main body of a Floating Panel, hold to open a menu. |
+| [`context_pointer_set()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.context_pointer_set) | Pass a named data reference to the context for subsequent controls. |
+
+(gpulayout-menus)=
+
+## Menus and panels
+
+| Member | Use |
+|---|---|
+| [`menu()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu) | Add a button that opens a registered menu. |
+| [`menu_contents()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu_contents) | Draw a registered menu’s items directly in the layout. |
+| [`popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.popover) | Add a button that opens a panel in a popover. |
+| [`popover_group()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.popover_group) | Add a popover button for each matching panel. |
+| [`panel()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.panel) | Create a full-width collapsible panel and track its open state by ID. |
+| [`panel_prop()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.panel_prop) | Bind a full-width panel’s open state to a Boolean property. |
+
+(gpulayout-labels)=
+
+## Labels and links
+
+| Member | Use |
+|---|---|
+| [`label()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.label) | Display text or an icon. |
+| [`link()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.link) | Add a button that opens a URL. Supply its label in `text`. |
+
+(gpulayout-templates)=
+
+## Templates
+
+| Member | Use |
+|---|---|
+| [`template_ID()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_ID) | Click the data-block field to open Blender’s controls for selecting or editing a data-block. |
+| [`template_asset_shelf_popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_asset_shelf_popover) | Open an asset shelf to choose a brush or another asset. Requires Blender’s Call Asset Shelf Popover operator. |
+| [`template_color_picker()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_color_picker) | Edit an RGB or RGBA color directly in a Floating Panel. |
+| [`template_icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_icon) | Display an icon at a chosen scale. |
+| [`template_icon_view()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_icon_view) | Preview the current enum value and pick another from a grid of icons. |
+| [`template_list()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_list) | Show a collection as a selectable list (`type='DEFAULT'`). |
+| [`template_palette()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_palette) | In a Floating Panel, click a swatch to set the paint color or Ctrl-click to edit the swatch. Use the buttons above the swatches to add, delete, move or sort colors in the active palette. For gradient brushes, select the color in Blender’s palette. |
+
+To keep the active object's display color in view, put this example in a Floating Panel's Custom slot.
+The picker follows Blender's color picker preference. As you widen the panel, the wheel grows to fill its column.
+
+```python
+if C.object is not None:
+    col = L.column()
+    col.template_color_picker(C.object, "color", value_slider=True)
+```
+
+Set `value_slider=True` to show a bar for the remaining color component.
+For a smaller wheel, set `col.scale_y = 0.65` before calling `template_color_picker()`.
+Use `L.prop(C.object, "color")` for a swatch that opens the picker in a subpanel.
+
+Hold Shift while dragging on the color surface or bar for finer control. When dragging hue, hold Ctrl for 30° steps or Ctrl+Shift for 15° steps.
+In the pop-up picker, use the mouse wheel to adjust brightness. If the picker is too tall to fit, the wheel scrolls the picker without changing the color.
+Esc during a drag cancels that drag and keeps any changes you already confirmed.
+
+Drag one Floating Panel swatch onto another to copy its color. This also works with `template_palette()` swatches and across Floating Panels in the same Blender window.
+Direct dragging to or from Blender’s standard swatches is unsupported. Copying RGB to RGBA keeps the destination's alpha.
+Press Esc or right-click to cancel before releasing the mouse button.
+If you overwrite a palette swatch, Blender's Undo keeps the new color.
+
+To sample a color, hover over a swatch or an inline picker and press the Eyedropper shortcut (E by default).
+You can also click the eyedropper in the picker that opens from a swatch.
+Click to choose a color or press Esc to keep the previous one.
+A Vector Menu closes when sampling starts. These controls require a color property that Blender can address by its data path.
+
+(gpulayout-queries)=
+
+## Icon and enum lookups
+
+| Member | Use |
+|---|---|
+| [`icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.icon) | Get the icon ID for a data item. Preview icons of materials, textures, images, worlds and lights are drawn as in Blender. |
+| [`enum_item_name()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_name) | Get the display name of an enum item by identifier. |
+| [`enum_item_description()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_description) | Get an enum item’s description. |
+| [`enum_item_icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_icon) | Get an enum item’s icon ID. |
+
+(gpulayout-settings)=
+
+## Layout settings and state
+
+| Member | Use |
+|---|---|
+| [`enabled`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enabled) | Set to `False` to gray out items and disable interaction. |
+| [`active`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.active) | Set to `False` to dim items while keeping them interactive. |
+| [`alert`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.alert) | Highlight items with the alert color. |
+| [`alignment`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.alignment) | Align items to the left, center or right, or expand them to fill the width. |
+| [`emboss`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.emboss) | Set the style of button borders and backgrounds. |
+| [`scale_x`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.scale_x), [`scale_y`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.scale_y) | Scale the layout horizontally or vertically. |
+| [`ui_units_x`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.ui_units_x), [`ui_units_y`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.ui_units_y) | Set the width or height in Blender UI units. |
+| [`use_property_split`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.use_property_split) | Put property labels and values in separate columns. |
+| [`use_property_decorate`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.use_property_decorate) | Reserve space for keyframe buttons in split property rows. |
+| [`operator_context`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_context) | Set how operators are called. The setting applies across the same root layout. |
+| [`direction`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.direction) | Read the layout direction (read-only). |
+| [`property_split_factor`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.property_split_factor) | Read the label-to-value split ratio when Blender exposes it (read-only). |

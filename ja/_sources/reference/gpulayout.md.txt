@@ -1,0 +1,207 @@
+(gpulayout)=
+
+# GPULayout の対応一覧
+
+```{versionadded} 2.0
+Floating Panel の導入にあわせて GPULayout を追加。対応メンバーは 2.1〜2.5 で順次拡張しています。
+```
+
+{ref}`Floating Panel <floating-panel-editor>` と {ref}`Vector Menu <vector-menu-editor>` の描画（Custom スロットの `L` を含む）で対応している、[Blender `UILayout`](https://docs.blender.org/api/current/bpy.types.UILayout.html) のメンバー一覧です。
+
+引数や表示は、配置先やプロパティの型によって Blender 標準の UI と異なる場合があります。描画されない箇所を確認したいときは、{ref}`Show Unsupported Layout Notices <setting-show-unsupported-layout-notices>` を有効にしてください。
+
+(gpulayout-layout)=
+
+## 配置と区切り
+
+| メンバー | できること |
+|---|---|
+| [`row()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.row) | 項目を横に並べる。 |
+| [`column()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.column) | 項目を縦に並べる。 |
+| [`column_flow()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.column_flow) | 項目を上から下へ並べ、複数の列に振り分ける。 |
+| [`grid_flow()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.grid_flow) | 項目を格子状に並べる。 |
+| [`box()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.box) | 背景と余白のある枠に項目をまとめる。 |
+| [`split()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.split) | 横幅を指定した比率で分ける。 |
+| [`separator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.separator) | 空白または区切り線を入れる。 |
+| [`menu_pie()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu_pie) | {ref}`Vector Menu の 1 つの方向スロット <vector-pie-body>` から最大 8 項目を放射状に並べる。 |
+
+(gpulayout-properties)=
+
+## プロパティの表示と編集
+
+| メンバー | できること |
+|---|---|
+| [`prop()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop) | 値の型に応じてチェックボックス、数値欄、色などを表示する。{ref}`欄の操作とショートカット <gpulayout-property-shortcuts>` |
+| [`prop_search()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_search) | 指定したコレクションから候補を検索する。 |
+| [`prop_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_enum) | 列挙型（Enum）の選択肢を 1 つだけボタンにする。 |
+| [`props_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.props_enum) | Enum の選択肢をすべて並べる。 |
+| [`prop_menu_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_menu_enum) | Enum の選択肢をメニューで開く。 |
+| [`prop_tabs_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_tabs_enum) | Enum の選択肢をタブで切り替える。 |
+| [`prop_with_menu()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_with_menu) | 単一選択の Enum 欄から指定したメニューを開く。 |
+| [`prop_with_popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_with_popover) | 単一選択の Enum 欄やカラー欄から指定したパネルを開く。 |
+| [`prop_decorator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.prop_decorator) | キーフレーム用のボタンを値の欄とは別に置く。 |
+
+(gpulayout-property-shortcuts)=
+
+## プロパティ欄の操作とショートカット
+
+Floating Panel と Vector Menu では、`L.prop()` や Property スロットの欄にポインターを合わせて操作します。
+文字の編集中は Backspace で文字を削除します。数値欄を空にして Enter を押すと、その成分だけが既定値に戻ります。
+
+### Blender のキー割り当てに従う操作
+
+表は Blender の標準キーマップの初期設定です。**プリファレンス → キーマップ → ユーザーインターフェイス** で各操作のキーを変更、無効化できます。
+
+| キー | ポインター下の欄での操作 |
+|---|---|
+| Backspace | 欄を既定値に戻す。位置は XYZ 全体、色見本は透明度も対象。 |
+| E | 色見本か本文のカラーピッカーからスポイトを起動する。 |
+| Ctrl＋Shift＋C | データパスをコピーする。Alt も押すと完全なパスになる。 |
+| I / Alt＋I | 現在のフレームにキーを挿入・更新する / 削除する。位置 X の上でも、そのオブジェクトの XYZ が対象。 |
+| Shift＋Alt＋I | そのプロパティの全フレームのキーを消去する。 |
+| K / Alt＋K | 編集可能なキーイングセットに追加する / そこから外す。 |
+| Ctrl＋D / Ctrl＋Alt＋D | ドライバーを追加して設定を開く / 削除する。 |
+
+位置 X だけを既定値に戻すには、キーマップでリセットの「すべて」をオフにします。キーの挿入でも同様に設定できます。
+
+### 欄に組み込まれた操作
+
+次の操作は欄の種類や編集状態で決まります。数値欄の矢印を常に表示するには、**プリファレンス → インターフェイス → エディター → 数値入力の矢印** をオンにします。
+
+| 操作 | 結果 |
+|---|---|
+| 欄の上で Enter | チェックを反転、選択肢を開く、または数値や文字の編集を開始。 |
+| 編集中に Tab / Shift＋Tab | 入力を確定し、同じ本文の次 / 前の編集可能な数値欄や文字欄に移動。 |
+| 数値欄の中央をクリック、またはスライダーで Ctrl＋左クリック | 値や式（`sqrt(9)`、`2m+30cm` など）を入力。Enter で確定、Esc で取消。 |
+| 数値欄の左右端をクリック | 1 段階ずつ増減。Blender 5.3 以降では Shift で刻みを 1/10（整数は最小 1）にし、小数の欄では Ctrl でスナップ。5.2 以前の Ctrl＋クリックは文字入力。スライダーには矢印がない。マイナスキーで符号を反転。 |
+| 数値欄を横にドラッグ | Shift で微調整。ドラッグ中に Ctrl でスナップ。 |
+| 数値欄を縦になぞる | ボタンを離すと複数欄に同じ値を入力。離さず横に動かすと、スケールなどでは比率を保って変更。 |
+| Ctrl＋C / Ctrl＋V | 値をコピー / 貼り付け。位置 Y では Y だけ、Alt も押すと XYZ 全体。編集中は選択した文字が対象。macOS では Cmd も使える。 |
+| 閉じた欄で Ctrl＋ホイール | 数値やファイル名の連番を増減、チェックを反転、選択肢を変更、色見本の明度を調整。リストの選択移動が優先。 |
+| 開いた選択肢で ↑↓ / ホイール | 候補を移動。Home / End で先頭 / 末尾へ。Enter か Space で確定。数字や割り当てられた英字なら直接選択。 |
+| 衝突コレクションのマスをクリック | そのマスだけを選択。Shift を押すと他の選択を保って追加・解除。 |
+| キーフレームのボタンをなぞる | 最初のボタンに合わせて、現在のフレームのキーを挿入または削除。PME では Blender 5.2 でも 5.3 と同じく、削除中は現在のフレームにキーがない欄を飛ばします。 |
+| 色の円 / 縦バーで Backspace | 円は彩度、縦バーは明度をリセット。透明度はそのまま。四角いピッカーではこの操作は使えません。 |
+
+Vector Menu では編集中に呼び出しキーを離しても入力を続けられます。その場合は確定または取消でメニューが閉じます。
+
+### 複数の対象を Alt で編集する
+
+位置 X が 1 m と 4 m のオブジェクトを選択して試せます。
+
+- **同じ値を設定**するには、位置 X の中央を Ctrl＋Alt＋左クリックして 7 m と入力します。両方が 7 m になります。
+- **間隔を保って移動**するには、元の位置から Alt＋ドラッグで 1 m 動かします。2 m と 5 m になります。
+- チェックやプルダウンは Alt＋クリックします。プルダウンを開いた後は Alt を離して選べます。
+- 文字列は**確定時**に Alt を押します。名前を重複できない場合、Blender が `.001` などを付けます。オブジェクト参照をまとめて解除するには × を Alt＋クリックします。
+
+### ドライバーと検索欄
+
+単一の数値欄に `#frame` と入力するとドライバーを作成できます。次にその欄を開いたときは `frame+5` のように式を直接編集します。
+スクリプト式で駆動する欄をコピーすると式が入ります。既存の式への貼り付けは、評価できる数値式に限ります。`frame` や変数を含む式は欄を開いて編集してください。
+
+候補検索に対応する文字欄をクリックすると、Blender の検索欄が開きます。空のオブジェクト参照欄にスポイトがある場合は、それを押し、開いた標準欄でもう一度スポイトを押して 3D ビューから選びます。アウトライナーから欄に直接ドロップする操作は未対応です。
+
+(gpulayout-operators)=
+
+## オペレーターとコンテキスト
+
+| メンバー | できること |
+|---|---|
+| [`operator()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator) | オペレーターを実行するボタンを置く。戻り値に引数を設定できる。 |
+| [`operator_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_enum) | オペレーターの Enum 引数の固定選択肢ごとにボタンを置く。 |
+| [`operator_menu_enum()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_menu_enum) | メニューで Enum 引数を選んで実行する。 |
+| [`operator_menu_hold()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_menu_hold) | クリックで実行する。Floating Panel の本文では長押しでメニューを開ける。 |
+| [`context_pointer_set()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.context_pointer_set) | 後続の操作で使うデータを名前付きでコンテキストに渡す。 |
+
+(gpulayout-menus)=
+
+## メニューとパネル
+
+| メンバー | できること |
+|---|---|
+| [`menu()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu) | 登録済みのメニューを開くボタンを置く。 |
+| [`menu_contents()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.menu_contents) | 登録済みのメニューの項目をその場に展開する。 |
+| [`popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.popover) | パネルをポップオーバーで開くボタンを置く。 |
+| [`popover_group()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.popover_group) | 条件に合うパネルのポップオーバーボタンを並べる。 |
+| [`panel()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.panel) | 全幅のレイアウトに折りたたみパネルを作る。ID ごとに開閉状態を記憶する。 |
+| [`panel_prop()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.panel_prop) | 全幅の折りたたみパネルの開閉をブールプロパティと連動させる。 |
+
+(gpulayout-labels)=
+
+## ラベルとリンク
+
+| メンバー | できること |
+|---|---|
+| [`label()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.label) | テキストやアイコンを表示する。 |
+| [`link()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.link) | 指定した URL を開くボタンを置く。表示名を `text` に指定する。 |
+
+(gpulayout-templates)=
+
+## テンプレート
+
+| メンバー | できること |
+|---|---|
+| [`template_ID()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_ID) | データブロック欄をクリックすると、Blender 標準の小窓でデータブロックを選択・編集できる。 |
+| [`template_asset_shelf_popover()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_asset_shelf_popover) | アセットシェルフを開いてブラシなどのアセットを選ぶ。Blender に Call Asset Shelf Popover オペレーターがある場合に使える。 |
+| [`template_color_picker()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_color_picker) | Floating Panel 内で RGB または RGBA の色を直接編集する。 |
+| [`template_icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_icon) | アイコンを指定した大きさで表示する。 |
+| [`template_icon_view()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_icon_view) | Enum の現在値をプレビューで表示し、アイコン一覧から選ぶ。 |
+| [`template_list()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_list) | コレクションを選択可能なリストで表示する（`type='DEFAULT'`）。 |
+| [`template_palette()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.template_palette) | Floating Panel では色をクリックすると描画色に反映し、Ctrl＋クリックするとその色を編集できる。上のボタンでアクティブなパレットの色を追加、削除、移動、並べ替えできる。グラデーションブラシの色は Blender 標準のパレットで選ぶ。 |
+
+アクティブオブジェクトの表示色を、Floating Panel の Custom スロットに常設する例です。
+カラーピッカーの形は Blender のプリファレンスに従います。パネルを横に広げると、配置した列の幅に合わせてホイールの直径も大きくなります。
+
+```python
+if C.object is not None:
+    col = L.column()
+    col.template_color_picker(C.object, "color", value_slider=True)
+```
+
+`value_slider=True` で、色面の残りの成分を操作するバーを表示します。
+ホイールを小さく収めたいときは、呼び出し前に `col.scale_y = 0.65` などを指定します。
+色見本をクリックしてサブパネルで編集する場合は、`L.prop(C.object, "color")` を使います。
+
+色面やバーを Shift＋ドラッグすると微調整できます。色相のドラッグでは Ctrl で 30° 刻み、Ctrl＋Shift で 15° 刻みになります。
+色見本から開いたピッカーでは、マウスホイールで明度を調整します。縦に収まらない場合は、色を変えずにスクロールします。
+ドラッグ中の Esc はそのドラッグだけを取り消します。すでに確定した色は残ります。
+
+Floating Panel の色見本を別の色見本にドラッグすると、離した先に色をコピーできます。同じ Blender ウィンドウ内の別の Floating Panel や `template_palette()` の色見本にも渡せます。
+Blender 標準の色見本との間ではドラッグできません。RGB から RGBA にコピーすると、コピー先の透明度は変わりません。
+取り消すには、マウスボタンを離す前に Esc を押すか右クリックします。
+パレットの色を上書きすると、Blender の「元に戻す」を実行しても新しい色が残ります。
+
+色見本や本文のカラーピッカーにカーソルを合わせて、スポイトのショートカット（初期設定は E）を押すと採色できます。
+色見本から開いたピッカーのスポイトボタンも使えます。
+色を選ぶにはクリックし、元の色に戻すには Esc を押します。
+Vector Menu は採色を始めると閉じます。スポイトは Blender がデータパスで参照できる色のプロパティで使えます。
+
+(gpulayout-queries)=
+
+## アイコンと Enum 情報の取得
+
+| メンバー | できること |
+|---|---|
+| [`icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.icon) | データに対応するアイコンの ID を取得する。 |
+| [`enum_item_name()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_name) | Enum の識別子から表示名を取得する。 |
+| [`enum_item_description()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_description) | Enum の選択肢の説明を取得する。 |
+| [`enum_item_icon()`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enum_item_icon) | Enum の選択肢のアイコン ID を取得する。 |
+
+(gpulayout-settings)=
+
+## レイアウトの設定と状態
+
+| メンバー | できること |
+|---|---|
+| [`enabled`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.enabled) | `False` で項目をグレー表示にし、操作を無効にする。 |
+| [`active`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.active) | `False` で項目をグレー表示にする。操作はできる。 |
+| [`alert`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.alert) | 警告色で強調する。 |
+| [`alignment`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.alignment) | 項目を左右や中央に寄せるか、幅いっぱいに広げる。 |
+| [`emboss`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.emboss) | ボタンの枠や背景のスタイルを変える。 |
+| [`scale_x`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.scale_x), [`scale_y`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.scale_y) | 横方向、縦方向の倍率を指定する。 |
+| [`ui_units_x`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.ui_units_x), [`ui_units_y`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.ui_units_y) | 幅、高さを Blender の UI 単位で指定する。 |
+| [`use_property_split`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.use_property_split) | プロパティ名と値を別々の列に並べる。 |
+| [`use_property_decorate`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.use_property_decorate) | 名前と値を分けた行にキーフレーム用の欄を設ける。 |
+| [`operator_context`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.operator_context) | オペレーターの呼び出し方を指定する。同じルートのレイアウト全体に適用される。 |
+| [`direction`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.direction) | 項目を並べる方向を読み取る（読み取り専用）。 |
+| [`property_split_factor`](https://docs.blender.org/api/current/bpy.types.UILayout.html#bpy.types.UILayout.property_split_factor) | Blender がこの値を公開している場合に、名前と値の分割比を取得する（読み取り専用）。 |

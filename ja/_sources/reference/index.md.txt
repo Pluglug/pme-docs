@@ -1,0 +1,32 @@
+---
+orphan: true
+html_title: Pie Menu Editor で Blender をカスタマイズする方法
+description: Blender でパイメニューを作る、モードごとにメニューを切り替える、パネルを開いたままにする、複数の操作を一度に実行するなど、目的に合った Pie Menu Editor の機能を探せます。
+---
+
+(reference-guide)=
+
+# やりたいことから探す
+
+初めて **Pie Menu Editor（PME）** を使う方は、[約 3 分のパイメニュー作成動画](../getting_started/basic_pie_menu.md) から始められます。普段のショートカットを変えたい方は [Menu Map](../editors/menu_map.md) を開いてみてください。
+
+## メニューと操作の設定
+
+- {ref}`Z キーでワイヤーフレームとソリッドを選べるパイメニューを作る <map-shading-pie>`。Blender の Shading メニューから 2 項目をドラッグします。
+- [ボタンや設定、F3 の検索結果をメニューに追加する](../editors/context_menu.md)。右クリックでキャプチャーメニューを開きます。
+- [スライダーやボタンをポップアップにまとめる](../editors/popup_dialog_editor.md)。作業中も表示しておくなら [フローティングパネル](../editors/floating_panel_editor.md) が使えます。
+- [複数の操作を順番に実行する](../editors/macro_operator_editor.md)。一連の操作をマクロにまとめます。
+
+## ショートカットと Blender の画面
+
+- **モードごとに切り替えたい** — Context Router を使うと、[同じキーで編集モードとスカルプトモードのメニューを切り替えられます](../editors/context_router_editor.md)。
+- **押し方で切り替えたい** — [短押し、長押し、ドラッグの違い](hotkey_modes.md) を確認できます。Vector Menu では [マウスを動かした方向で操作を選べます](../editors/vector_menu_editor.md)。
+- **別のメニューが開いてしまう** — ショートカットを使いたい [エディターやモードに合わせてキーマップを選びます](keymap_guide.md)。
+- **ヘッダーにボタンを置きたい** — [既存のパネル、メニュー、ヘッダーに操作を追加します](../editors/interactive_panels.md)。
+
+## スクリプトと設定
+
+- [メニューから Python を実行する](command_text.md) 方法と、[スクリプトでメニューを作る](authoring/recipes/index.rst) 例を紹介します。
+- [外部スクリプトを管理する](script_management.rst) 方法や [設定とバックアップの保存先](file_locations.md) を確認できます。
+
+[解説動画](original_author_videos.md) · {ref}`Pie Menu Editor Fork の入手方法 <get-pme>` · [インストール](../getting_started/installation.md)

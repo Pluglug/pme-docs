@@ -1,0 +1,385 @@
+(modal-operator-editor)=
+
+# Modal Operator Editor
+
+**Modal Operator** builds interactive tools that keep receiving input from invocation until confirmation or cancellation. Use mouse movement, the mouse wheel, and sub-hotkeys to continuously adjust properties or run actions.
+
+## Interface and editing workflow
+
+```{raw} html
+:file: common/_modal_operator_editor_overview_map.html
+```
+
+1. {ref}`Name and basic controls <modal-basic-settings>`
+2. {ref}`Advanced settings <modal-advanced-settings>`
+3. {ref}`Keymap / Hotkey <modal-hotkey-settings>`
+4. {ref}`Action and event slots <modal-slots>`
+
+
+Select a Modal Operator in the list, check its name and enabled state, then configure invocation and slots.
+See [Common Editor Elements](editor_common_elements.md) for lists, search, and tags;
+see {ref}`name <modal-basic-settings>`, {ref}`hotkeys <modal-hotkey-settings>`,
+{ref}`slots <modal-slots>`, and {ref}`advanced settings <modal-advanced-settings>` for each section.
+
+## How Modal Operator works
+
+From its trigger hotkey to confirmation or cancellation, a Modal Operator follows this sequence:
+
+```{mermaid}
+flowchart TD
+    A["Trigger key"] --> B["On Invoke"]
+    B --> C["Wait for input"]
+    C --> D["Matching Command / Property"]
+    D --> E["Corresponding On Update"]
+    E --> C
+    C --> F["Confirm: On Confirm"]
+    C --> G["Cancel: On Cancel"]
+```
+
+On Update runs in response to the corresponding action or value update, rather than before every event.
+Startup runs after input is received; save the runtime event and initial values you need.
+
+---
+
+(modal-basic-settings)=
+
+## Name and basic controls
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 28;--crop-offset:-9.27536232%">
+<img src="../_static/images/editors/overview/modal-operator-blender-5-2.png" width="663" height="345" alt="MD Focal Length name and enabled state for the interactive tool.">
+</div>
+<figcaption>Name and basic controls in this example.</figcaption>
+</figure>
+```
+
+Identify the configuration by its name and enabled state. For tags, renaming, references, and related controls,
+see {ref}`selected menu settings <overview-selected>`.
+This type has no menu preview button.
+
+(modal-hotkey-settings)=
+
+## Keymap / Hotkey
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 64;--crop-offset:-53.62318841%">
+<img src="../_static/images/editors/overview/modal-operator-blender-5-2.png" width="663" height="345" alt="MD Focal Length Keymap and Hotkey settings: Shift + Alt + F in 3D View.">
+</div>
+<figcaption>Keymap / Hotkey settings in this example.</figcaption>
+</figure>
+```
+
+Set where and how to invoke it. See the shared {ref}`Hotkey settings <hotkey-editor>` for input controls.
+
+This hotkey starts the entire modal tool. Configure sub-hotkeys separately on individual slots.
+
+(modal-slots)=
+
+## Slots
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 88;--crop-offset:-73.33333333%">
+<img src="../_static/images/editors/overview/modal-operator-blender-5-2.png" width="663" height="345" alt="MD Focal Length action and event slots, combining startup, focal length adjustment, and cancellation.">
+</div>
+<figcaption>Action and event slots in this example.</figcaption>
+</figure>
+```
+
+Slots are execution rules arranged from top to bottom. Each has:
+
+- A type: Command / Property / On Invoke / On Confirm / On Cancel / On Update.
+- A trigger: sub-hotkey, mouse movement, mouse wheel, or invocation/confirmation/cancellation.
+- Content: Python code or a property path.
+
+Slots can be added, removed, reordered, and disabled.
+
+### On Update scope depends on placement
+
+On Update applies to different inputs according to where it is placed.
+
+- Before all sub-hotkeys: runs for any sub-hotkey.
+- After a Command / Property: On Update slots up to the next Command / Property apply to the preceding item.
+
+A shared On Update at the top runs after the item's own On Update slots. It is not a timer monitoring every screen redraw.
+
+(modal-shared-variables)=
+
+### Share the starting value across slots
+
+**Remember on invocation, restore on cancellation.** Separate slots share variables during one interaction. For 3D Viewport focal length, the flow is:
+
+```{mermaid}
+:name: modal-value-memory
+:alt: Save the starting value 50, adjust to 80, then keep 80 on confirmation or restore 50 on cancellation.
+
+flowchart LR
+    A["Start<br/>Remember 50"] --> B["Adjust<br/>50 → 80"]
+    B --> C["Confirm<br/>Keep 80"]
+    B --> D["Cancel<br/>Restore 50"]
+    classDef remember fill:#e8f1fb,stroke:#4878aa,color:#172b43;
+    classDef keep fill:#e8f5ed,stroke:#45805d,color:#183f28;
+    classDef restore fill:#fff2df,stroke:#b77c28,color:#513512;
+    class A,B remember;
+    class C keep;
+    class D restore;
+```
+
+(modal-save-restore)=
+
+**1. On Invoke: save the target view and starting value**
+
+```python
+saved_view = C.space_data; start_lens = saved_view.lens
+```
+
+**2. Property: adjust focal length** (Mouse Wheel / Step: 1)
+
+```python
+saved_view.lens
+```
+
+**3. On Cancel: restore the saved value**
+
+```python
+saved_view.lens = start_lens
+```
+
+`saved_view` and `start_lens` are variable names you choose. `start_lens` could be `banana`; what matters is **using the same name in On Invoke and On Cancel**. Here, `start_lens` describes the value being saved.
+
+`start_lens` keeps the starting value throughout adjustment. **No On Confirm is needed because confirmation keeps the adjusted value.**
+
+Set Keymap to **3D View**, turn Confirm on Release **off**, and invoke in a perspective 3D Viewport. Adjust with the wheel, confirm with {kbd}`Enter` or a left-click, or cancel with {kbd}`Esc` or a right-click.
+
+(modal-user-data)=
+
+To pass values to a later invocation or another menu, use temporary shared storage {ref}`U (User Data) <scripting-user-data>`.
+
+:::{admonition} Shared scope and restoration requirements
+:class: note
+
+- **Lifetime**: from one invocation to confirmation/cancellation. On Invoke / Command / On Update / On Confirm / On Cancel and Property evaluation/updates share one Python namespace. The next invocation creates a new one.
+- **Example requirements**: `C.space_data` is the originating area's data. The target is 3D Viewport focal length, not a camera, and that view must remain available. Place an enabled On Invoke above Property to initialize the variables.
+- **PME-provided names**: choose variable names other than PME's built-in names such as `C`, `E`, `menu`, `slot`, `self`, `confirm`, and `cancel`.
+- **Restoration**: On Cancel writes the value back. Also write it in On Confirm if confirmation should restore it. If an error occurs during startup or restoration, or the exit slot is disabled, values are not restored automatically.
+
+:::
+
+(modal-advanced-settings)=
+(confirm-on-release)=
+
+## Advanced settings
+
+```{raw} html
+<figure class="pme-overview pme-overview--editor" style="--editor-width:663px">
+<div class="pme-overview__crop" style="--crop-ratio:663 / 115;--crop-offset:-18.84057971%">
+<img src="../_static/images/editors/overview/modal-operator-blender-5-2.png" width="663" height="345" alt="MD Focal Length advanced settings: description, availability, confirmation on release, UI blocking, and mouse wrapping.">
+</div>
+<figcaption>Advanced settings in this example.</figcaption>
+</figure>
+```
+
+Open these with the gear button. See the {ref}`shared advanced settings <editor-extra-settings>` for Description and Poll.
+
+:Confirm On Release:
+  When started by a press event, confirms when the trigger key is released. Off by default. Provide another confirmation method for invocation routes without a key release.
+
+:Block UI:
+  ```{versionadded} 2.4.1
+  Added view navigation with the middle mouse button, trackpad, and NDOF while a Modal Operator is running.
+  ```
+
+  Blocks input to other hotkeys while active (on by default). When off, unhandled events pass through to other handlers.
+
+  View navigation with the middle mouse button (orbit, pan, zoom), trackpad gestures, and NDOF devices passes through to the editor unless a slot uses that input with the same modifiers. Mouse movement during navigation does not change a **Mouse Move** value.
+
+  :::{dropdown} When view navigation is blocked
+  - While a Property slot's sub-hotkey is held, view navigation does not pass through.
+  - While **Confirm on Release** is waiting for the trigger key to be released, the middle mouse button stays blocked so view navigation does not consume the key release.
+  - On Wayland with **Lock Mouse** on, the middle mouse button also stays blocked because Blender's native cursor wrapping ends when the view operation finishes.
+  :::
+
+:Lock Mouse:
+  Wraps the cursor within the originating area when adjusting a property with the mouse (on by default). This lets you keep dragging past area borders; it does not lock the execution context.
+
+```{versionadded} 2.0.4
+Improved cursor return into the originating area during mouse-driven property adjustment with Lock Mouse enabled.
+```
+
+---
+
+## Modal-specific slot types
+
+### Command
+
+Write Python executed when the sub-hotkey is pressed. Assign one sub-hotkey for this slot in its Slot Editor.
+
+```python
+bpy.ops.transform.resize('INVOKE_DEFAULT')
+```
+
+```python
+C.scene.tool_settings.use_proportional_edit = not C.scene.tool_settings.use_proportional_edit
+```
+
+(modal-property-input)=
+
+### Property
+
+Specify a property path and choose how to adjust it. The Property tab offers three input modes.
+
+| Input mode | Behavior |
+|---|---|
+| **Hotkey** | Mouse movement changes the value while the sub-hotkey is held. |
+| **Mouse Move** | Mouse movement alone changes the value. While the sub-hotkey of another Property slot is held, that slot takes the mouse movement instead. Combine it with Confirm on Release to confirm by releasing the trigger key. |
+| **Mouse Wheel** | Wheel movement increments or decrements the value. Suits Enums and discrete values. Works alongside a Mouse Move slot. |
+
+**Min Value / Max Value / Step** apply to numeric properties only (not Booleans or Enums). Use them to adjust the range and increment, and click **Reset** to restore the referenced property's defaults.
+
+Mouse movement changes the value by one Step for each {ref}`Mouse Threshold <setting-mouse-threshold-float>` of distance, however fast the mouse moves. Modifier keys change numeric values as in Blender's transform tools:
+
+| Key | Change per Mouse Threshold |
+|---|---|
+| None | One Step |
+| {kbd}`Shift` | A tenth of a Step for finer control. Floats change smoothly; integers move one Step every ten thresholds. |
+| {kbd}`Ctrl` | Ten Steps, landing on multiples of ten Steps. |
+| {kbd}`Ctrl` + {kbd}`Shift` | One Step, landing on multiples of the Step. |
+
+```{versionchanged} 2.4.1
+Moved precision adjustment from Ctrl to Shift and aligned snap modifiers with Blender's transform tools.
+```
+
+An integer with a fractional Step snaps to the next mark that rounds to a different whole number. Modifier keys that belong to the slot's own hotkey (such as {kbd}`Shift` in a {kbd}`Shift` + {kbd}`X` sub-hotkey) do not change the precision. Enum and Boolean values and the Mouse Wheel input ignore these modifier keys.
+
+### On Invoke
+
+Write Python executed when the modal tool starts. Use it to save initial values, begin overlay drawing, or record the starting context.
+
+```python
+saved_view = C.space_data; start_lens = saved_view.lens
+```
+
+See the {ref}`shared starting-value example <modal-save-restore>` for the complete configuration.
+
+### On Confirm
+
+Write Python executed when the user confirms ({kbd}`Enter` / left-click / Confirm on Release / `confirm()`).
+
+A Modal Operator does not add an Undo step of its own when it ends. To make the adjustment a separate Undo step, add one here:
+
+```python
+bpy.ops.ed.undo_push(message="Adjust Focal Length")
+```
+
+### On Cancel
+
+Write Python executed when the user cancels ({kbd}`Esc` / right-click / `cancel()`). Restore any values here that should return to their original state on cancellation.
+
+### On Update
+
+Write code executed after the corresponding Command / Property action. See {ref}`slots <modal-slots>` for how placement determines scope.
+
+---
+
+## Confirm or cancel from Python
+
+Command and On Update slots can call functions to end the Modal Operator from Python.
+
+````{py:function} confirm()
+:noindex:
+
+Confirms and ends the Modal Operator, running On Confirm.
+
+:return: `True`
+````
+
+````{py:function} cancel()
+:noindex:
+
+Cancels and ends the Modal Operator, running On Cancel.
+
+:return: `True`
+````
+
+```python
+condition_met and confirm()
+```
+
+```python
+invalid_input and cancel()
+```
+
+`condition_met` / `invalid_input` are variables containing your own test results. `confirm()` and `cancel()` are available only while a Modal Operator is running.
+
+(modal-confirm-cancel-keys)=
+
+### Add or replace confirm and cancel keys
+
+To confirm or cancel with another key, add a Command slot, assign that key as its sub-hotkey, and write `confirm()` or `cancel()`. For example, a Command slot with the sub-hotkey {kbd}`Space` and the code below confirms with {kbd}`Space`, running On Confirm:
+
+```python
+confirm()
+```
+
+A Command slot's sub-hotkey is checked before the built-in confirm and cancel keys. Placing a Command slot on {kbd}`Enter`, left-click, {kbd}`Esc`, or right-click (with the same modifiers) runs its code instead of confirming or canceling, and the Modal Operator stays active. Write `pass` to suppress confirmation or cancellation on that key while keeping the other built-in keys active (applicable On Update slots still run). **Confirm on Release** follows the trigger key and cannot be replaced this way.
+
+---
+
+(modal-patterns)=
+
+## Usage patterns and conditions to check
+
+### Continuously adjust brush size with the mouse
+
+Bind brush size in a Property slot, set its input mode to **Mouse Move**, and enable **Confirm on Release**. Movement adjusts the value while the trigger key is held; release confirms it.
+
+### Switch adjustment targets with axis sub-hotkeys
+
+Create several Property slots with different sub-hotkeys, such as `X` / `Y` / `Z`. The key held during the modal operation selects which property to adjust.
+
+### Cycle an Enum with the mouse wheel
+
+Set a Property slot to an Enum such as `C.space_data.shading.type` and choose **Mouse Wheel**. Scrolling cycles through values.
+
+### Insert an interactive adjustment in a Macro
+
+Reference a Modal Operator from a Macro Operator Menu slot to add a step awaiting user input. The Macro does not advance to its next slot until confirmation.
+
+### Call a native Blender modal operator with `release_confirm`
+
+Operators with native `release_confirm`, such as Blender transforms, can be called directly from a Command slot to align their confirmation behavior with PME's.
+
+```python
+bpy.ops.transform.resize('INVOKE_DEFAULT', release_confirm=True)
+```
+
+```{admonition} Difference from Blender's Modal Map
+:class: note
+
+Modal Operator Editor does not directly edit Blender's internal **modal keymaps**, such as the key assignments within Transform or Knife. It builds small interactive tools using PME's modal system.
+```
+
+---
+
+```{admonition} Related pages
+:class: seealso
+
+- [Common Editor Elements](editor_common_elements.md)
+- [Poll Method](../reference/poll_method.md)
+- [Choosing a Keymap](../reference/keymap_guide.md)
+```
+
+## Reference videos (original author's channel)
+
+From [roaoao's videos](../reference/original_author_videos.md). These show an older interface and workflow.
+
+:::{dropdown} Modal Operator Editor for Blender
+
+<div class="video-container pme-reference-video">
+  <iframe src="https://www.youtube.com/embed/aDEX5bix384" title="Modal Operator Editor for Blender" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Modal Operator Editor for Blender — Open on YouTube](https://www.youtube.com/watch?v=aDEX5bix384)
+:::

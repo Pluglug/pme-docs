@@ -1,0 +1,32 @@
+---
+orphan: true
+html_title: Customize Blender with Pie Menu Editor
+description: Find the right Pie Menu Editor tool for the job. Build a custom pie, switch menus by mode, keep a panel open or run several Blender commands with one shortcut.
+---
+
+(reference-guide)=
+
+# Find a guide by task
+
+To try **Pie Menu Editor (PME)** for the first time, follow the [three-minute pie menu tutorial](../getting_started/basic_pie_menu.md). To change a shortcut you already use, start with [Menu Map](../editors/menu_map.md).
+
+## Menus and operations
+
+- {ref}`Put Wireframe and Solid on your own Z pie <map-shading-pie>` by dragging them out of Blender’s Shading menu.
+- [Add a button, setting or F3 search result to a menu](../editors/context_menu.md) with the Capture Menu.
+- [Group sliders and buttons in a popup](../editors/popup_dialog_editor.md) or [keep a floating panel open](../editors/floating_panel_editor.md) while you work.
+- [Run several commands in sequence](../editors/macro_operator_editor.md) with a single macro.
+
+## Shortcuts and Blender’s interface
+
+- **One key, different modes** — [Open a different menu in Edit Mode and Sculpt Mode](../editors/context_router_editor.md) with Context Router.
+- **One key, different gestures** — [Compare press, hold and drag](hotkey_modes.md), or [select commands by mouse direction](../editors/vector_menu_editor.md) with a Vector Menu.
+- **The wrong menu opens** — [Choose a keymap](keymap_guide.md) for the editor or mode where you want the shortcut to work.
+- **A button belongs in the header** — [Add controls to an existing Blender panel, menu or header](../editors/interactive_panels.md).
+
+## Scripts and settings
+
+- [Run Python from a menu](command_text.md) or [build menus from a script](authoring/recipes/index.rst).
+- [Manage external scripts](script_management.rst) and [locate your settings and backups](file_locations.md).
+
+[Video tutorials](original_author_videos.md) · {ref}`Get Pie Menu Editor Fork <get-pme>` · [Installation](../getting_started/installation.md)

@@ -1,0 +1,137 @@
+(undo-redo)=
+
+# Undo / Redo
+
+```{versionadded} 2.6
+```
+
+PME では、エディターと [Menu Map](menu_map.md) が全メニューの編集履歴を共有します。AI エージェントやスクリプトが {ref}`編集用 API <authoring-edit-history>` で加えた変更も、同じ履歴から **Undo / Redo** できます。
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="760" height="592"
+         poster="../_static/images/editors/undo-redo/move-bevel.webp" src="../_static/images/editors/undo-redo/move-bevel.mp4"
+         aria-label="Menu Map で Bevel を Mesh Tools から Edge Tools の末尾に移し、左上の矢印で元に戻してからやり直す。"></video>
+  <figcaption>Menu Map でのスロット移動と Undo / Redo <a href="../_static/images/editors/undo-redo/move-bevel.mp4">MP4 · 10秒</a></figcaption>
+</figure>
+```
+
+(undo-redo-controls)=
+
+## 基本操作
+
+左矢印の **Undo** で 1 ステップ戻し、右矢印の **Redo** でやり直します。どちらも長押しで[履歴一覧](#undo-redo-list)が開きます。
+
+| 画面 | ボタンの位置 | ショートカット |
+| --- | --- | --- |
+| エディター | **Editor / Settings** の右 | — |
+| Menu Map | 左上 | {kbd}`Ctrl+Z` / {kbd}`Ctrl+Shift+Z` |
+
+ショートカットは、ドラッグや画面の移動、スロットの編集を終えてから、ポインターを Menu Map 上に置いて使います。
+
+**Undo の後に新しい編集を確定すると、Redo の履歴は消えます。**
+
+(undo-redo-cross-menu)=
+
+### メニューをまたぐ操作
+
+次の対象が別のメニューにある場合、最初のクリックで対象を表示し、次のクリックで編集を元に戻します。Redo も同様です。Menu Map では、編集時のキーに切り替わることがあります。
+
+メニュー間でスロットを移動した場合は、移動元か移動先のどちらかを開いていれば、1 回の Undo で両方のメニューが元に戻ります。
+
+(undo-redo-list)=
+
+## 履歴一覧
+
+Undo の一覧で行を選ぶと、**先頭から選択行まで**の編集がすぐに取り消されます。別のメニューの編集も範囲に含まれます。Redo も同じ範囲をやり直します。
+
+```{figure} /../../shared/_static/images/editors/undo-redo/history.webp
+:alt: Undo の一覧。上から Clear Sharp の有効化、Subdivide の移動、Slide への改名。3行目の Slide → Edge Slide にポインターを合わせている。
+:width: 984px
+:loading: lazy
+
+3 行目を選んだ場合の Undo 範囲は、Clear Sharp から Slide までの 3 ステップです。
+```
+
+- 左端の **●** は次のステップ、行内の **→** は操作前後の変化を示します。
+- 区切り線の下から対象のメニューが変わります。
+- **API** アイコンは[編集用 API 経由の変更](#undo-redo-api)を示します。
+
+(undo-redo-steps)=
+
+## Undo の単位
+
+| 操作 | 履歴への記録 |
+| --- | --- |
+| ボタンの移動、メニュー名やホットキーの変更 | 確定した操作ごとに 1 ステップ |
+| メニュー間のスロット移動 | 移動元と移動先を合わせて 1 ステップ |
+| インポート、一括削除 | 対象のメニュー数にかかわらず 1 ステップ |
+| スロットの編集 | **OK** で保存内容が変わった場合に 1 ステップ |
+| Command の **Apply**、スロット編集の **Cancel** | 下書きの更新・破棄のみ。履歴には残らない |
+| メニューの選択、検索、絞り込み | 履歴には残らない |
+
+一括削除を元に戻すと、復元したメニューが開きます。
+
+(undo-redo-api)=
+
+## API 経由の編集
+
+履歴一覧で **API** アイコンの付いた行にポインターを合わせると、変更内容が表示されます。作業名がある場合は、同じ作業に含まれる編集も実行順に確認できます。
+
+```{figure} /../../shared/_static/images/editors/undo-redo/script.webp
+:alt: Slide → Edge Slide の行の説明。上には Undo の対象が3手とあり、下には Shorter edge labels で行った2件の改名が並ぶ。
+:width: 632px
+:align: center
+:loading: lazy
+
+**3 steps** は Undo の対象範囲。**Original API Changes**（API 実行時の変更）は、同じ作業で行った 2 件の改名。
+```
+
+この例で 3 行目まで戻すと、手動で行った 2 件の編集と **Slide** の改名が取り消されます。4 行目の **Bridge** の改名は残ります。
+
+**2 件の改名だけを戻す**には、編集用 API の {ref}`選択的な取り消し <authoring-revert-task>` を使います。作業 ID が付いていれば、競合を確認したうえで、手動の編集を残して **Shorter edge labels** の全部または一部を取り消せます。この取り消しも 1 ステップです。
+
+(undo-redo-limits)=
+
+## 履歴の上限と保存
+
+**Settings → General** の先頭で、{ref}`Undo Steps <setting-undo-steps>` と {ref}`Undo Memory Limit <setting-undo-memory-limit>` を設定します。
+
+```{figure} /../../shared/_static/images/editors/undo-redo/limits.webp
+:alt: General の先頭に並ぶ Undo Steps と Undo Memory Limit (MiB)。初期値は 32 と 16。
+:width: 990px
+:align: center
+:loading: lazy
+
+初期値は 32 ステップ、16 MiB。
+```
+
+上限の変更は、次にメニューの編集を確定した時点で反映されます。どちらかの上限を超えると、古い履歴から削除されます。大きなインポートなどで 1 回の変更が容量を超えても、最新の 1 ステップは残ります。
+
+履歴は別の `.blend` ファイルを開いても残ります。Blender の終了、PME の無効化、**Reload Scripts** の実行で消えます。Preferences に保存されるのは編集後のメニューです。変更前の構成を残すには、メニュー一覧の下の {ref}`Export <overview-manage>` で書き出します。
+
+(undo-redo-faq)=
+
+## Q&A
+
+:::{dropdown} Blender のシーンや実行済みのコマンドも元に戻りますか？
+PME の Undo の対象はメニューの編集です。Blender のシーン、実行済みのコマンドの結果、入力中のテキスト、外部ファイルは変わりません。
+:::
+
+:::{dropdown} スロットの編集中に Undo を使えますか？
+下書きが開いている間、メニューの Undo / Redo は無効です。**OK** で確定するか、**Cancel** で下書きを破棄します。
+
+編集画面を開く前に追加したスロットは **Cancel** 後も残ります。追加も取り消すには、直前の操作がスロットの追加であることを確認して **Undo** を押します。
+:::
+
+:::{dropdown} OK を押しても下書きが残るのはなぜですか？
+編集中にスクリプトなどが同じスロットの本文を変更すると、**OK** を押しても保存されず、下書きが残ります。必要な内容を控えてから **Cancel** で閉じ、開き直して保存済みの本文を確認します。
+:::
+
+:::{dropdown} 絞り込みを維持したまま Undo できますか？
+次の対象が隠れていると、クリックだけでは編集も絞り込みも変わりません。矢印を長押しし、履歴一覧で範囲を確認して行を選びます。絞り込みを調整して対象を表示すれば、通常のクリックでも戻せます。
+:::
+
+:::{dropdown} API のツールチップには何が表示されますか？
+指した行の変更を最大 3 項目、作業名がある場合は同じ作業の編集を最大 5 件表示します。すでに戻した編集には **Undone**（取り消し済み）と付きます。スクリプトの本文は表示されません。
+:::

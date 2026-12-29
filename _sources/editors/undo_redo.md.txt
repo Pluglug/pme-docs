@@ -1,0 +1,137 @@
+(undo-redo)=
+
+# Undo / Redo
+
+```{versionadded} 2.6
+```
+
+PME’s Editor and [Menu Map](menu_map.md) share one history across all menus. You can **undo and redo** your own edits and those made by AI agents and scripts through the {ref}`editing API <authoring-edit-history>`.
+
+```{raw} html
+<figure class="pme-overview pme-demo">
+  <video controls muted loop playsinline preload="none" width="760" height="592"
+         poster="../_static/images/editors/undo-redo/move-bevel.webp" src="../_static/images/editors/undo-redo/move-bevel.mp4"
+         aria-label="Move Bevel from Mesh Tools to the end of Edge Tools in Menu Map, then undo and redo the move with the arrows at the top left."></video>
+  <figcaption>Undoing and redoing a slot move in Menu Map. <a href="../_static/images/editors/undo-redo/move-bevel.mp4">MP4 · 10 s</a></figcaption>
+</figure>
+```
+
+(undo-redo-controls)=
+
+## Controls
+
+Click **Undo** (left arrow) or **Redo** (right arrow) for one step. Hold either arrow to open the [history list](#undo-redo-list).
+
+| View | Button location | Undo / Redo shortcuts |
+| --- | --- | --- |
+| Editor | Right of **Editor / Settings** | — |
+| Menu Map | Top left | {kbd}`Ctrl+Z` / {kbd}`Ctrl+Shift+Z` |
+
+To use the shortcuts, finish dragging, panning or editing a slot and place the pointer over Menu Map.
+
+**A new edit after Undo clears the redo history.**
+
+(undo-redo-cross-menu)=
+
+### Switching menus
+
+If the next edit is in a different menu, the first click shows that menu. The second click undoes the edit. Redo works the same way. Menu Map may also switch to the key you used for the edit.
+
+If you moved a slot between menus and either menu is open, one click restores both menus.
+
+(undo-redo-list)=
+
+## History list
+
+Selecting a row in Undo immediately reverses **every edit from the top through the selected row**, including edits in other menus. Redo reapplies edits over the same range.
+
+```{figure} /../../shared/_static/images/editors/undo-redo/history.webp
+:alt: Undo list with Clear Sharp, Subdivide and Slide at the top. The third row, Slide → Edge Slide, is highlighted.
+:width: 984px
+:loading: lazy
+
+Choosing the third row undoes three edits, from Clear Sharp through Slide.
+```
+
+- The dot **●** marks the next step. The arrow (→) in a row shows what will change.
+- A divider marks a change of menu.
+- The **API** icon marks [edits made through the API](#undo-redo-api).
+
+(undo-redo-steps)=
+
+## Undo steps
+
+| Action | History entry |
+| --- | --- |
+| Move a button, rename a menu or change a hotkey | One step per confirmed edit |
+| Move a slot between menus | One step for both menus |
+| Import or delete menus in bulk | One step for the entire operation |
+| Edit a slot | One step if **OK** saves a change |
+| Click **Apply** in the Command tab or **Cancel** in the slot editor | No step. **Apply** updates the draft and **Cancel** discards it. |
+| Select a menu, search or filter | No step |
+
+Undoing a bulk deletion brings a restored menu into view.
+
+(undo-redo-api)=
+
+## API edits
+
+Hover over a row with the **API** icon to inspect the changes. For a named task, the tooltip also lists edits from that task in the order they ran.
+
+```{figure} /../../shared/_static/images/editors/undo-redo/script.webp
+:alt: The Slide → Edge Slide tooltip shows three steps to undo and two renames under Shorter edge labels.
+:width: 632px
+:align: center
+:loading: lazy
+
+**3 steps** is the range Undo will cover. **Original API Changes** lists the two renames in the same task.
+```
+
+In this example, undoing through the third row reverses two manual edits and the rename to **Slide**. The rename to **Bridge** in the fourth row stays in place.
+
+To **reverse just the two renames**, use the editing API’s {ref}`selective revert <authoring-revert-task>`. If the edits have a task ID, you can check for conflicts and revert all or part of **Shorter edge labels** while keeping the manual edits. The revert itself counts as one step.
+
+(undo-redo-limits)=
+
+## History limits and storage
+
+Set {ref}`Undo Steps <setting-undo-steps>` and {ref}`Undo Memory Limit <setting-undo-memory-limit>` at the top of **Settings → General**.
+
+```{figure} /../../shared/_static/images/editors/undo-redo/limits.webp
+:alt: Undo Steps and Undo Memory Limit (MiB) at the top of General, set to their defaults of 32 and 16.
+:width: 990px
+:align: center
+:loading: lazy
+
+The defaults are 32 steps and 16 MiB.
+```
+
+The new limits take effect when you commit your next menu edit. Once you exceed either limit, PME removes the oldest steps first. It keeps the latest step even if that step alone exceeds the memory limit, as a large import might.
+
+History survives opening another `.blend` file. Quitting Blender, disabling PME or running **Reload Scripts** clears it. Saving Preferences keeps your edited menus. To keep a copy of the previous layout, use {ref}`Export <overview-manage>` below the menu list before editing.
+
+(undo-redo-faq)=
+
+## Q&A
+
+:::{dropdown} Does Undo affect my Blender scene or commands I’ve run?
+PME’s Undo applies to menu edits. It leaves the Blender scene, command results, text you’re typing and external files untouched.
+:::
+
+:::{dropdown} Can I use Undo while editing a slot?
+Menu Undo and Redo are disabled while a draft is open. Click **OK** to save or **Cancel** to discard the draft.
+
+If you added a slot before opening the editor, **Cancel** leaves it in place. To remove it, check that the addition is the next step and click **Undo**.
+:::
+
+:::{dropdown} Why does my draft stay open after I click OK?
+If a script or another editor changes the same slot’s contents while you work, **OK** leaves your draft open without saving it. Copy any text you want to keep, click **Cancel** and reopen the slot to check the saved contents.
+:::
+
+:::{dropdown} Can I undo an edit without changing my filter?
+If a filter hides the next menu, clicking the arrow leaves both the edit and the filter unchanged. Hold the arrow, check the range in the history list and choose a row. You can also adjust the filter to show the menu and then click the arrow.
+:::
+
+:::{dropdown} What does the API tooltip show?
+The tooltip shows up to three changes for the row under the pointer and up to five edits from the same named task. **Undone** marks edits you’ve reversed. Script contents stay hidden.
+:::

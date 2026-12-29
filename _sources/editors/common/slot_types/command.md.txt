@@ -1,0 +1,39 @@
+Sets the Python code evaluated when the item is executed.
+When calling an operator, use one that supports the current editor, mode, and selection.
+
+```python
+# Add a cube in the 3D Viewport's Object Mode
+bpy.ops.mesh.primitive_cube_add()
+```
+
+When **Apply** is highlighted, your edits to the argument fields are still pending.
+Click **Apply** to update the command text, check the text, then click **OK** to save.
+
+If you see **Could not load**, check the named arguments in the command text.
+For example, `bpy.ops.object.mode_set(mode='OLD')` shows **Could not load: mode**. The **Mode** field can show **Object Mode** while the text still says `'OLD'`.
+A Blender operator button may run with the default value in that case.
+
+Edit or remove the argument in the text. In this example, you can also choose a value in **Mode** and click **Apply** to update the text.
+Arguments that Blender could not load stay in the text even after you click **Clear**.
+**Cancel** discards the edits.
+
+:::{admonition} Writing commands
+:class: important
+
+PME imposes no fixed length limit on Command storage or execution through Blender's native UI.
+GPU menus (Floating Panel / Vector Menu) have a **4,096-character limit per string** (command body or string argument); longer strings are not executed and are reported as errors.
+Short simple statements can be joined with `;`. Move multi-line blocks such as conditionals or loops into an external script.
+See [Code Input and Execution](/reference/command_text.md) for input behavior and external scripts.
+
+:::
+
+:::{admonition} Global variables
+:class: hint
+
+**Examples of available globals:**
+- `C`: the context PME provides to scripts
+- `O`: bpy.ops (Blender operators)
+- `E`: event information
+
+See [Scripting Reference](/reference/scripting.rst) for details.
+:::

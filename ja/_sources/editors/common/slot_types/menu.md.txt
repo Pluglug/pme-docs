@@ -1,0 +1,10 @@
+PME 内で作成した別のメニューやプロパティを参照するスロットです。リンク先の種類や配置先のエディターによって、開く動作や展開オプションが変わります。
+
+- **Pie Menu / Vector Menu**：サブメニューとして開く（ネスト構成）。
+- **Popup Dialog / Floating Panel**：別のポップアップとして開くか、**Expand Popup Dialog** / **Expand Panel** で呼び出し元のレイアウト内へ展開する。
+- **Regular Menu**：サブメニューとして開く（配置先により **Open on Mouse Over** や **Expand Regular Menu** で展開可能）。
+- **Stack Key / Sticky Key / Macro Operator / Modal Operator**：ボタンからその処理や対話操作を実行する。
+- **Context Router**：実行時のモードや選択状態に応じて、一致した分岐のメニューやプロパティを表示・実行する。
+- **Property / Property Stack**：子メニューを開くのではなく、そのプロパティのウィジェットやスイッチを直接配置する。
+
+選択できる種類とオプションは、配置先のエディターによって異なります。

@@ -1,0 +1,32 @@
+**Description**
+
+Sets the text shown in a menu or slot's tooltip. For a Stack Key slot, it is shown beside the {ref}`Show List on Hold <stack-advanced-settings>` list instead.
+Enter plain text, or enable the script toggle {octicon}`code` on the right to enter
+**Python code that returns the description with `return`**.
+
+```python
+return f"Active: {C.active_object.name if C.active_object else '(none)'}"
+```
+
+This example displays the active object's name, or `(none)` when there is no active object.
+
+For a Command slot, enable {ref}`Multi-line Command Editor <setting-multiline-command-editor>` in Preferences on Blender 5.2 or later to edit a scripted description on multiple lines. Paste the example below, press {kbd}`Enter` to confirm and click **OK** to save the slot. The menu’s Description and Poll fields at the top of the editor still display one line.
+
+```python
+obj = C.active_object
+if obj is None:
+    return "Active: (none)"
+return f"Active: {obj.name}"
+```
+
+```{admonition} Returning a description from Python
+:class: tip
+
+- **`return` is required.** A string expression alone does not return a description.
+- The code runs when a description is requested, independently of the Command executed when an item is clicked.
+- Use it to read the current state. Put operations that add or remove objects, change settings, or otherwise modify data in Command.
+- Returning `None`, or an evaluation failure, falls back to the default tooltip. Errors are reported in the console.
+```
+
+In a plain-text description, `\n` inserts a line break in the tooltip.
+If a menu call has no description, the called menu's name is displayed.
